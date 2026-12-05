@@ -1,0 +1,58 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/javaser",
+    "crates/jboss-remoting",
+    "crates/xmage-proto",
+    "crates/xmage-client-core",
+    "crates/xmage-gpui",
+    "crates/xmage-server",
+    "crates/xmage-sync",
+    "crates/xmage-plugin-api",
+    "crates/xmage-config",
+    "crates/xmage-cards",
+]
+# The GPUI client is heavy to compile; `cargo build` without `-p` skips it.
+default-members = [
+    "crates/javaser",
+    "crates/jboss-remoting",
+    "crates/xmage-proto",
+    "crates/xmage-client-core",
+    "crates/xmage-server",
+    "crates/xmage-sync",
+    "crates/xmage-plugin-api",
+    "crates/xmage-config",
+    "crates/xmage-cards",
+]
+# WASM plugins are built for wasm32 in their own workspaces.
+exclude = ["plugins"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+rust-version = "1.85"
+
+[workspace.dependencies]
+javaser = { path = "crates/javaser" }
+jboss-remoting = { path = "crates/jboss-remoting" }
+xmage-proto = { path = "crates/xmage-proto" }
+xmage-client-core = { path = "crates/xmage-client-core" }
+xmage-plugin-api = { path = "crates/xmage-plugin-api" }
+xmage-config = { path = "crates/xmage-config" }
+xmage-cards = { path = "crates/xmage-cards" }
+
+anyhow = "1"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+toml = "0.8"
+flate2 = "1"
+uuid = { version = "1", features = ["v4"] }
+clap = { version = "4", features = ["derive"] }
+tokio = { version = "1", features = ["full"] }
+parking_lot = "0.12"
+crossbeam-channel = "0.5"
+hex = "0.4"

@@ -1,0 +1,13 @@
+/target
+/vendor
+/.ref
+# Raw wire captures (may hold session data)
+/captures/**/*.bin
+/plugins/*/target
+/plugins/*.wasm
+# Java tool build output
+/tools/*/target
+/tools/*/out
+*.class
+config.local.toml
+*.log

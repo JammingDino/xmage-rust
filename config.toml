@@ -1,0 +1,30 @@
+# Shared configuration for the Rust XMage tools.
+# Copy to config.local.toml to override without touching git.
+
+[server]
+# Where clients connect, and where xmage-server listens.
+host = "localhost"
+port = 17171
+
+[client]
+username = "rustplayer"
+password = ""
+
+[mage]
+# Updater-owned clone of github.com/magefree/mage (never your dev checkout).
+checkout = "vendor/mage"
+repo = "https://github.com/magefree/mage.git"
+branch = "master"
+# Optional tool paths; empty = look on PATH.
+maven = "../tools/apache-maven-3.9.11/bin/mvn.cmd"
+java_home = ""
+
+[plugins]
+dir = "plugins"
+
+[cards]
+# Card index written by `xmage-sync cards` from XMage's card db.
+index = "data/cards.idx"
+# The Java client's per-set image zips (<SET>.zip).
+images = "../xmage/mage-client/plugins/images"
+db = "../xmage/mage-server/db/cards.h2.mv.db"
