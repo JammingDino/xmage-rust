@@ -1,0 +1,57 @@
+<!doctype html>
+<html data-theme="dark"><head><meta charset="utf-8"><title>A · Classic rows</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .app { display: flex; flex-direction: column; height: 100vh; }
+  .main { flex: 1; display: grid; grid-template-columns: 190px 1fr 230px 280px; min-height: 0; }
+  body.log-collapsed .main { grid-template-columns: 190px 1fr 230px; }
+  .players { padding: 10px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; border-right: 1px solid var(--line); background: var(--panel); }
+  .players .pchip { flex-direction: column; text-align: center; }
+  .players .pside { display: flex; flex-direction: column; gap: 8px; align-items: stretch; }
+  .players .piles { justify-content: center; }
+  .board { display: flex; flex-direction: column; min-height: 0; background: var(--felt); }
+  .half { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 10px 14px; min-height: 0; }
+  .half.opp { flex-direction: column-reverse; border-bottom: 1px solid var(--line); }
+  .zone { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; min-height: 104px; }
+  .mid { display: flex; justify-content: center; padding: 6px; background: var(--panel); border-bottom: 1px solid var(--line); }
+  .stackcol { border-left: 1px solid var(--line); background: var(--panel); padding: 10px; overflow: auto; }
+  .bottom { display: flex; align-items: center; gap: 12px; padding: 8px 14px; background: var(--panel); border-top: 1px solid var(--line); }
+  .bottom .prompt { flex: 1; }
+  .hand { display: flex; gap: 6px; padding: 8px 14px; background: var(--panel2); border-top: 1px solid var(--line); overflow-x: auto; }
+</style></head>
+<body>
+<div class="app">
+  <div class="titlebar"><span class="title">XMage</span><span class="sub">Game · rustbot vs Computer 2 · Layout A: Classic rows</span><span class="spacer"></span><span class="wc">—</span><span class="wc">☐</span><span class="wc x">✕</span></div>
+  <div class="main">
+    <div class="players" id="players"></div>
+    <div class="board">
+      <div class="half opp">
+        <div><span class="zone-label">Lands</span><div class="zone" id="opp-lands"></div></div>
+        <div><span class="zone-label">Creatures & other</span><div class="zone" id="opp-crea"></div></div>
+      </div>
+      <div class="mid" id="phases"></div>
+      <div class="half">
+        <div><span class="zone-label">Creatures & other</span><div class="zone" id="my-crea"></div></div>
+        <div><span class="zone-label">Lands</span><div class="zone" id="my-lands"></div></div>
+      </div>
+    </div>
+    <div class="stackcol"><div class="zone-label" style="margin-bottom:6px">Stack (top first)</div><div id="stack"></div></div>
+    <div class="log" id="log"><header><b>Game log & chat</b><button class="collapse" title="Collapse">⟩</button></header><div class="lines" id="lines"></div><input placeholder="Say something…"></div>
+  </div>
+  <div class="bottom"><div id="prompt" style="flex:1"></div><div id="passes"></div></div>
+  <div class="hand" id="hand"></div>
+</div>
+<div class="logpill" id="pill">💬 Log <span class="n">0</span></div>
+<script src="common.js"></script>
+<script>
+  document.getElementById('players').innerHTML =
+    '<div class="pside">' + playerChip(STATE.opp) + piles(STATE.opp, 'xs') + '</div>' +
+    '<div style="text-align:center;color:var(--muted)">Turn 7 · <b style="color:var(--text)">rustbot</b>\'s turn</div>' +
+    '<div class="pside">' + piles(STATE.me, 'xs') + playerChip(STATE.me) + '</div>';
+  fill('#opp-lands', STATE.opp.lands); fill('#opp-crea', [...STATE.opp.creatures, ...STATE.opp.other]);
+  fill('#my-lands', STATE.me.lands); fill('#my-crea', [...STATE.me.creatures, ...STATE.me.other]);
+  phaseBar('#phases'); fillStack('#stack'); fillLog('#lines'); promptBar('#prompt'); passButtons('#passes');
+  fill('#hand', STATE.hand, 'l');
+  boot(); installLogToggle('#log', '#pill');
+</script>
+</body></html>

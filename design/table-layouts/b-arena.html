@@ -1,0 +1,95 @@
+<!doctype html>
+<html data-theme="arena"><head><meta charset="utf-8"><title>B · Arena-style centred</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .app { display: flex; flex-direction: column; height: 100vh; }
+  .table { flex: 1; position: relative; background: var(--felt); overflow: hidden; display: flex; }
+  .field { flex: 1; display: grid; grid-template-rows: 70px 110px 1fr 6px 1fr 110px 170px; justify-items: center; min-width: 0; }
+  .opp-hand { display: flex; margin-top: -30px; } .opp-hand .card { margin: 0 -10px; }
+  .lands, .crea { display: flex; gap: 8px; align-items: center; justify-content: center; }
+  .crea { align-self: end; padding-bottom: 6px; } .crea.mine { align-self: start; padding-top: 6px; }
+  .centerline { width: 70%; height: 1px; background: linear-gradient(90deg, transparent, var(--line), transparent); align-self: center; }
+  .avatar-top, .avatar-bot { position: absolute; left: 50%; transform: translateX(-50%); z-index: 5; }
+  .avatar-top { top: 34px; } .avatar-bot { bottom: 150px; }
+  .big-life { display: flex; flex-direction: column; align-items: center; }
+  .big-life .ring { width: 62px; height: 62px; border-radius: 50%; display: grid; place-items: center; font-size: 28px; background: var(--panel); border: 3px solid var(--line); }
+  .big-life.active .ring { border-color: var(--accent); box-shadow: 0 0 18px var(--accent); }
+  .big-life .lifebadge { margin-top: -14px; background: var(--accent); color: var(--on-accent); font-weight: 800; border-radius: 999px; padding: 1px 10px; font-size: 15px; }
+  .big-life small { color: var(--muted); font-size: 11px; margin-top: 2px; }
+  .side-other { position: absolute; left: 14px; display: flex; flex-direction: column; gap: 6px; }
+  .side-other.opp { top: 150px; } .side-other.me { bottom: 210px; }
+  .phase-dots { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; gap: 3px; font-size: 10px; }
+  .phase-dots span { color: var(--muted); } .phase-dots span.on { color: var(--accent); font-weight: 700; }
+  .stackfloat { position: absolute; right: 24px; top: 50%; transform: translateY(-50%); width: 230px; z-index: 6; }
+  .stackfloat .stack-item { background: color-mix(in srgb, var(--panel) 92%, transparent); backdrop-filter: blur(4px); }
+  .handfan { position: absolute; left: 50%; bottom: -40px; transform: translateX(-50%); height: 180px; width: 700px; z-index: 10; }
+  .handfan .card { position: absolute; bottom: 0; left: 50%; transform-origin: 50% 120%; transition: transform .18s, z-index 0s; }
+  .handfan .card:hover { z-index: 50 !important; }
+  .handcount { position: absolute; right: -36px; bottom: 50px; background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px; font-size: 11px; }
+  .passbig { position: absolute; right: 24px; bottom: 26px; z-index: 12; display: flex; flex-direction: column; gap: 8px; align-items: flex-end; }
+  .passbig .bigbtn { font-size: 16px; font-weight: 800; padding: 12px 26px; border-radius: 999px; background: var(--accent); color: var(--on-accent); border: none; box-shadow: 0 6px 18px rgba(0,0,0,.45); min-width: 150px; }
+  .passbig .passes button { border-radius: 999px; font-size: 11px; padding: 3px 10px; }
+  .promptline { position: absolute; left: 50%; bottom: 168px; transform: translateX(-50%); z-index: 11; background: color-mix(in srgb, var(--panel) 90%, transparent); padding: 6px 14px; border-radius: 999px; border: 1px solid var(--line); text-align: center; font-size: 12px; }
+  .promptline small { color: var(--muted); display: block; }
+  .log { width: 280px; }
+  .zpiles { position: absolute; left: calc(50% + 70px); z-index: 5; }
+  .zpiles.top { top: 34px; } .zpiles.bot { bottom: 150px; }
+</style></head>
+<body>
+<div class="app">
+  <div class="titlebar"><span class="title">XMage</span><span class="sub">Layout B: Arena-style centred</span><span class="spacer"></span><span class="wc">—</span><span class="wc">☐</span><span class="wc x">✕</span></div>
+  <div class="table">
+    <div class="field">
+      <div class="opp-hand" id="opp-hand"></div>
+      <div class="lands" id="opp-lands"></div>
+      <div class="crea" id="opp-crea"></div>
+      <div class="centerline"></div>
+      <div class="crea mine" id="my-crea"></div>
+      <div class="lands" id="my-lands"></div>
+      <div></div>
+    </div>
+    <div class="avatar-top" id="av-opp"></div>
+    <div class="avatar-bot" id="av-me"></div>
+    <div class="zpiles top" id="opp-piles"></div>
+    <div class="zpiles bot" id="my-piles"></div>
+    <div class="side-other opp" id="opp-other"></div>
+    <div class="side-other me" id="my-other"></div>
+    <div class="phase-dots" id="phasedots"></div>
+    <div class="stackfloat" id="stack"></div>
+    <div class="promptline" id="pline"></div>
+    <div class="handfan" id="hand"><span class="handcount">7 cards</span></div>
+    <div class="passbig"><div id="passes"></div><button class="bigbtn">Pass</button></div>
+    <div class="log" id="log"><header><b>Game log & chat</b><button class="collapse">⟩</button></header><div class="lines" id="lines"></div><input placeholder="Say something…"></div>
+  </div>
+</div>
+<div class="logpill" id="pill">💬 Log <span class="n">0</span></div>
+<script src="common.js"></script>
+<script>
+  const life = (p) => `<div class="big-life ${STATE.active === p.name ? 'active' : ''}"><div class="ring">${p.avatar}</div><div class="lifebadge">${p.life}</div><small>${p.name} · 📚${p.library} ⚰${p.graveyard}</small></div>`;
+  document.getElementById('av-opp').innerHTML = life(STATE.opp);
+  document.getElementById('av-me').innerHTML = life(STATE.me);
+  fillBacks('#opp-hand', STATE.opp.handCount, 's');
+  document.getElementById('opp-piles').innerHTML = piles(STATE.opp, 'xs');
+  document.getElementById('my-piles').innerHTML = piles(STATE.me, 'xs');
+  fill('#opp-lands', STATE.opp.lands, 's'); fill('#opp-crea', STATE.opp.creatures, 'l');
+  fill('#my-lands', STATE.me.lands, 's'); fill('#my-crea', STATE.me.creatures, 'l');
+  fill('#opp-other', STATE.opp.other, 's'); fill('#my-other', STATE.me.other, 's');
+  document.getElementById('phasedots').innerHTML = STATE.steps.map((s, i) => `<span class="${i === STATE.stepIndex ? 'on' : ''}">${i === STATE.stepIndex ? '● ' : '○ '}${s}</span>`).join('');
+  fillStack('#stack', 's');
+  document.getElementById('pline').innerHTML = `<b>${STATE.prompt.text}</b><small>${STATE.prompt.sub}</small>`;
+  passButtons('#passes', 'vertical');
+  // Fan the hand: overlap, rotate around a point below the cards, lift on hover.
+  const hand = document.getElementById('hand');
+  const n = STATE.hand.length, spread = 7, step = 62;
+  STATE.hand.forEach(([name, f], i) => {
+    const c = cardEl(name, f, '', 'xl');
+    const k = i - (n - 1) / 2;
+    const base = `translateX(calc(-50% + ${k * step}px)) translateY(${Math.abs(k) * 6}px) rotate(${k * spread / 2}deg)`;
+    c.style.transform = base; c.style.zIndex = i + 1;
+    c.addEventListener('mouseenter', () => c.style.transform = `translateX(calc(-50% + ${k * step}px)) translateY(-70px) scale(1.35)`);
+    c.addEventListener('mouseleave', () => c.style.transform = base);
+    hand.appendChild(c);
+  });
+  boot(); document.body.classList.add('log-collapsed'); installLogToggle('#log', '#pill');
+</script>
+</body></html>

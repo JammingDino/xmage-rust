@@ -1,0 +1,24 @@
+<!doctype html>
+<html data-theme="dark"><head><meta charset="utf-8"><title>Table layout demos</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  body { overflow: auto; padding: 24px; }
+  h1 { margin: 0 0 4px; } p { color: var(--muted); margin: 0 0 18px; max-width: 760px; }
+  .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .demo { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .demo iframe { width: 1440px; height: 860px; border: 0; transform: scale(.42); transform-origin: 0 0; pointer-events: none; }
+  .demo .frame { width: 100%; height: 362px; overflow: hidden; }
+  .demo .cap { padding: 10px 14px; border-top: 1px solid var(--line); }
+  .demo .cap a { color: var(--accent); font-weight: 700; text-decoration: none; font-size: 15px; }
+  .demo .cap div { color: var(--muted); margin-top: 4px; }
+</style></head>
+<body>
+<h1>Table layout demos</h1>
+<p>Same mock game in each (turn 7, declare blockers, two spells on the stack). Open one to try it: hover a card for the big preview, click a card to tap it, use the theme picker at the top, and collapse the log with ⟩. While the log is collapsed, a fake chat message arrives every 4 s to show the unread pill.</p>
+<div class="grid">
+  <div class="demo"><div class="frame"><iframe src="a-classic.html"></iframe></div><div class="cap"><a href="a-classic.html">A · Classic rows</a><div>XMage-like. Players on the left, rows of lands and creatures, a stack column, the prompt above a flat hand. Dense and familiar.</div></div></div>
+  <div class="demo"><div class="frame"><iframe src="b-arena.html"></iframe></div><div class="cap"><a href="b-arena.html">B · Arena-style centred</a><div>Avatars and life in the centre, creatures toward the middle line, lands behind them, a fanned hand, a floating stack and a big Pass button bottom-right. Log hidden by default.</div></div></div>
+  <div class="demo"><div class="frame"><iframe src="c-sidebar.html"></iframe></div><div class="cap"><a href="c-sidebar.html">C · Compact sidebar</a><div>All game state in one left sidebar (turn, prompt, phases, stack, pass buttons); the board gets the full width; overlapping land piles. Good on small screens.</div></div></div>
+  <div class="demo"><div class="frame"><iframe src="d-stack-focus.html"></iframe></div><div class="cap"><a href="d-stack-focus.html">D · Stack in focus</a><div>A centre band between the two boards shows the stack big, with the prompt under it and the pass buttons beside it. Lands are tucked into small grids at the side.</div></div></div>
+</div>
+</body></html>

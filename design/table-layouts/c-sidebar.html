@@ -1,0 +1,67 @@
+<!doctype html>
+<html data-theme="midnight"><head><meta charset="utf-8"><title>C · Compact sidebar</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .app { display: flex; flex-direction: column; height: 100vh; }
+  .main { flex: 1; display: grid; grid-template-columns: 240px 1fr 270px; min-height: 0; }
+  body.log-collapsed .main { grid-template-columns: 240px 1fr; }
+  .side { background: var(--panel); border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 10px; padding: 10px; min-height: 0; }
+  .side .turn { font-size: 15px; font-weight: 700; } .side .turn small { display: block; color: var(--muted); font-weight: 400; font-size: 11px; }
+  .side .sect { display: flex; flex-direction: column; gap: 4px; }
+  .side .phases.vertical span { padding: 2px 8px; }
+  .side #stack { overflow: auto; flex: 1; min-height: 0; }
+  .side .prompt { flex-direction: column; align-items: stretch; background: var(--panel2); padding: 8px; border-radius: 8px; border: 1px solid var(--accent); }
+  .side .prompt .ptext { margin: 0 0 6px; } .side .prompt button { width: 100%; }
+  .board { display: grid; grid-template-rows: auto 1fr 1fr auto; background: var(--felt); min-height: 0; }
+  .strip { display: flex; align-items: center; gap: 10px; padding: 6px 12px; background: color-mix(in srgb, var(--panel) 85%, transparent); }
+  .strip .pchip { padding: 3px 8px; border: none; background: transparent; }
+  .strip .pchip .avatar { width: 26px; height: 26px; font-size: 15px; }
+  .strip .pchip .life { font-size: 18px; }
+  .bf { display: flex; flex-direction: column; justify-content: center; gap: 6px; padding: 6px 12px; min-height: 0; }
+  .bf.opp { flex-direction: column-reverse; border-bottom: 1px dashed var(--line); }
+  .bf .row { flex-wrap: wrap; }
+  .lands .card { margin-right: -30px; } .lands .card:hover { z-index: 3; margin-right: 0; }
+  .bottom { display: grid; grid-template-columns: 1fr auto; align-items: end; gap: 10px; padding: 6px 12px; background: var(--panel); border-top: 1px solid var(--line); }
+  .hand { display: flex; gap: 4px; overflow-x: auto; }
+</style></head>
+<body>
+<div class="app">
+  <div class="titlebar"><span class="title">XMage</span><span class="sub">Layout C: Compact sidebar</span><span class="spacer"></span><span class="wc">—</span><span class="wc">☐</span><span class="wc x">✕</span></div>
+  <div class="main">
+    <div class="side">
+      <div class="turn">Turn 7 · rustbot<small>Declare blockers · you have priority</small></div>
+      <div id="prompt"></div>
+      <div class="sect"><span class="zone-label">Phase</span><div id="phases"></div></div>
+      <div class="sect" style="flex:1;min-height:0"><span class="zone-label">Stack (2)</span><div id="stack"></div></div>
+      <div id="passes"></div>
+    </div>
+    <div class="board">
+      <div class="strip" id="opp-strip"></div>
+      <div class="bf opp">
+        <div class="row lands" id="opp-lands"></div>
+        <div class="row" id="opp-crea"></div>
+      </div>
+      <div class="bf">
+        <div class="row" id="my-crea"></div>
+        <div class="row lands" id="my-lands"></div>
+      </div>
+      <div class="bottom">
+        <div><div class="strip" id="me-strip" style="background:transparent;padding:0 0 4px"></div><div class="hand" id="hand"></div></div>
+      </div>
+    </div>
+    <div class="log" id="log"><header><b>Game log & chat</b><button class="collapse">⟩</button></header><div class="lines" id="lines"></div><input placeholder="Say something…"></div>
+  </div>
+</div>
+<div class="logpill" id="pill">💬 Log <span class="n">0</span></div>
+<script src="common.js"></script>
+<script>
+  document.getElementById('opp-strip').innerHTML = playerChip(STATE.opp) + '<span class="zone-label">hand</span><div class="row" id="ohand"></div>';
+  fillBacks('#ohand', STATE.opp.handCount, 'xs');
+  document.getElementById('me-strip').innerHTML = playerChip(STATE.me) + '<span style="color:var(--muted);font-size:11px">Mana pool: <b style="color:var(--danger)">R 1</b></span>';
+  fill('#opp-lands', STATE.opp.lands, 's'); fill('#opp-crea', [...STATE.opp.creatures, ...STATE.opp.other], 'm');
+  fill('#my-lands', STATE.me.lands, 's'); fill('#my-crea', [...STATE.me.creatures, ...STATE.me.other], 'm');
+  phaseBar('#phases', true); fillStack('#stack', 'xs'); fillLog('#lines'); promptBar('#prompt'); passButtons('#passes', 'vertical');
+  fill('#hand', STATE.hand, 'm');
+  boot(); installLogToggle('#log', '#pill');
+</script>
+</body></html>

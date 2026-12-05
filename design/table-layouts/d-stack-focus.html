@@ -1,0 +1,74 @@
+<!doctype html>
+<html data-theme="forest"><head><meta charset="utf-8"><title>D · Stack in focus</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  .app { display: flex; flex-direction: column; height: 100vh; }
+  .main { flex: 1; display: flex; min-height: 0; }
+  .board { flex: 1; display: grid; grid-template-rows: auto 1fr auto 1fr auto; background: var(--felt); min-width: 0; }
+  .pbar { display: flex; align-items: center; gap: 14px; padding: 6px 14px; }
+  .pbar .zones { display: flex; gap: 6px; }
+  .pbar .zones span { background: var(--panel2); border: 1px solid var(--line); padding: 2px 8px; border-radius: 6px; font-size: 11px; color: var(--muted); }
+  .bf { display: grid; grid-template-columns: 1fr auto; gap: 10px; padding: 6px 14px; align-items: center; min-height: 0; }
+  .bf .crea { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+  .bf .lands { display: grid; grid-template-columns: repeat(3, auto); gap: 4px; }
+  .bf .other { display: flex; gap: 6px; }
+  .focus { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px; padding: 10px 20px; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--panel) 92%, transparent) 20%, color-mix(in srgb, var(--panel) 92%, transparent) 80%, transparent); border-block: 1px solid var(--line); }
+  .focus .stackrow { display: flex; gap: 10px; align-items: center; justify-content: center; }
+  .focus .stackrow .card { box-shadow: 0 6px 16px rgba(0,0,0,.5); }
+  .focus .stackrow .arrow { color: var(--muted); font-size: 18px; }
+  .focus .stacktext { font-size: 12px; max-width: 260px; }
+  .focus .stacktext b { font-size: 14px; display: block; }
+  .focus .center { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+  .focus .prompt { flex-direction: column; } .focus .prompt .ptext { align-items: center; text-align: center; margin: 0 0 4px; }
+  .focus .prompt .btns { display: flex; gap: 8px; }
+  .focus .right { justify-self: end; }
+  .handrow { display: flex; gap: 8px; justify-content: center; padding: 8px; background: var(--panel); border-top: 1px solid var(--line); }
+  .handrow .card { transition: transform .15s; } .handrow .card:hover { transform: translateY(-16px); }
+  /* Log as a bottom-right drawer */
+  .log { width: 300px; }
+  body.log-collapsed .log { display: none; }
+</style></head>
+<body>
+<div class="app">
+  <div class="titlebar"><span class="title">XMage</span><span class="sub">Layout D: Stack in focus</span><span class="spacer"></span><span class="wc">—</span><span class="wc">☐</span><span class="wc x">✕</span></div>
+  <div class="main">
+    <div class="board">
+      <div class="pbar" id="opp-bar"></div>
+      <div class="bf"><div class="crea" id="opp-crea"></div><div><div class="lands" id="opp-lands"></div><div class="other" id="opp-other"></div></div></div>
+      <div class="focus">
+        <div class="left" id="phase"></div>
+        <div class="center">
+          <div class="stackrow" id="stackrow"></div>
+          <div id="prompt"></div>
+        </div>
+        <div class="right" id="passes"></div>
+      </div>
+      <div class="bf"><div class="crea" id="my-crea"></div><div><div class="lands" id="my-lands"></div><div class="other" id="my-other"></div></div></div>
+      <div class="pbar" id="me-bar"></div>
+    </div>
+    <div class="log" id="log"><header><b>Game log & chat</b><button class="collapse">⟩</button></header><div class="lines" id="lines"></div><input placeholder="Say something…"></div>
+  </div>
+  <div class="handrow" id="hand"></div>
+</div>
+<div class="logpill" id="pill">💬 Log <span class="n">0</span></div>
+<script src="common.js"></script>
+<script>
+  const bar = p => playerChip(p) + `<div class="zones"><span>Graveyard ${p.graveyard}</span><span>Exile ${p.exile}</span><span>Library ${p.library}</span><span>Hand ${p.handCount}</span></div>`;
+  document.getElementById('opp-bar').innerHTML = bar(STATE.opp);
+  document.getElementById('me-bar').innerHTML = bar(STATE.me);
+  fill('#opp-crea', STATE.opp.creatures, 'l'); fill('#opp-lands', STATE.opp.lands, 'xs'); fill('#opp-other', STATE.opp.other, 'xs');
+  fill('#my-crea', STATE.me.creatures, 'l'); fill('#my-lands', STATE.me.lands, 'xs'); fill('#my-other', STATE.me.other, 'xs');
+  document.getElementById('phase').innerHTML = `<div style="font-size:15px;font-weight:700">Turn 7 · rustbot</div><div style="color:var(--accent)">${STATE.step}</div><div style="color:var(--muted);font-size:11px">Opponent's turn next: Computer 2</div>`;
+  const sr = document.getElementById('stackrow');
+  STATE.stack.forEach((s, i) => {
+    if (i) sr.insertAdjacentHTML('beforeend', '<span class="arrow">▶</span>');
+    sr.appendChild(cardEl(s.name, '', '', i === STATE.stack.length - 1 ? 'xl' : 'l'));
+  });
+  const top = STATE.stack[STATE.stack.length - 1];
+  sr.insertAdjacentHTML('beforeend', `<div class="stacktext"><b>${top.name}</b><span style="color:var(--muted)">${top.who} → ${top.target}</span><div>${top.text}</div></div>`);
+  document.getElementById('prompt').innerHTML = `<div class="prompt"><div class="ptext"><b>${STATE.prompt.text}</b><small>${STATE.prompt.sub}</small></div><div class="btns"><button class="primary">OK</button><button>Pass</button></div></div>`;
+  passButtons('#passes', 'vertical');
+  fillLog('#lines'); fill('#hand', STATE.hand, 'l');
+  boot(); installLogToggle('#log', '#pill');
+</script>
+</body></html>
