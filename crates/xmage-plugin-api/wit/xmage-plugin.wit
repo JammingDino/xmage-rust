@@ -1,0 +1,61 @@
+package xmage:plugin@0.1.0;
+
+/// Data types shared between the host and plugins.
+interface types {
+    /// Which process the plugin is running in.
+    enum side {
+        server,
+        client,
+    }
+
+    /// A chat message seen by the host.
+    record chat-event {
+        side: side,
+        chat-id: string,
+        user: string,
+        text: string,
+    }
+
+    /// Lobby happenings the host forwards to plugins.
+    variant lobby-event {
+        user-joined(string),
+        user-left(string),
+        table-created(string),
+        table-removed(string),
+    }
+
+    /// A chat command a plugin understands (`name` without the leading `/`).
+    record command-info {
+        name: string,
+        help: string,
+    }
+}
+
+/// Functions the host provides to plugins.
+interface host {
+    enum log-level {
+        trace,
+        debug,
+        info,
+        warn,
+        error,
+    }
+
+    log: func(level: log-level, msg: string);
+    now-millis: func() -> u64;
+}
+
+world xmage-plugin {
+    use types.{chat-event, lobby-event, command-info};
+
+    import host;
+
+    /// Human-readable plugin name.
+    export name: func() -> string;
+    /// Called for every chat message; returned strings are posted as replies into the same chat.
+    export on-chat: func(event: chat-event) -> list<string>;
+    /// Called for lobby events.
+    export on-lobby-event: func(event: lobby-event);
+    /// The chat commands this plugin handles.
+    export commands: func() -> list<command-info>;
+}

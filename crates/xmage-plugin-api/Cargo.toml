@@ -1,0 +1,37 @@
+[package]
+name = "xmage-plugin-api"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[features]
+default = ["host"]
+# WASM component host (wasmtime). Disable (`default-features = false`) for a
+# light, dependency-free crate exposing only the plain event types.
+host = ["dep:wasmtime", "dep:wasmtime-wasi", "dep:anyhow", "dep:tracing"]
+
+[dependencies]
+anyhow = { workspace = true, optional = true }
+tracing = { workspace = true, optional = true }
+# wasmtime 48 is the newest release whose MSRV (1.95) matches our toolchain.
+wasmtime = { version = "48", optional = true, default-features = false, features = [
+    "std",
+    "anyhow",
+    "runtime",
+    "cranelift",
+    "component-model",
+] }
+# Plugins built for wasm32-wasip2 import a few WASI interfaces via std; p2 only.
+wasmtime-wasi = { version = "48", optional = true, default-features = false, features = ["p2"] }
+
+[dev-dependencies]
+anyhow = { workspace = true }
+tracing-subscriber = { workspace = true }
+
+[[example]]
+name = "plugin-cli"
+required-features = ["host"]
+
+[[test]]
+name = "hello_plugin"
+required-features = ["host"]
