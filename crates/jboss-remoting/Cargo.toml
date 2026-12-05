@@ -1,0 +1,13 @@
+[package]
+name = "jboss-remoting"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+javaser.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+uuid.workspace = true
+parking_lot.workspace = true
+crossbeam-channel.workspace = true
