@@ -1,0 +1,10 @@
+[package]
+name = "xmage-cards"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "XMage card index (exported from the H2 card db by `xmage-sync cards`) and card image lookup in the client's per-set zips"
+
+[dependencies]
+flate2.workspace = true
+zip = { version = "2", default-features = false, features = ["deflate-miniz"] }
