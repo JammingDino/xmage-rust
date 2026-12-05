@@ -1,0 +1,1319 @@
+{
+  "generatedFrom": "jboss-remoting-2.5.4.SP5.jar, jboss-serialization-4.2.2.GA.jar, mage-1.4.63.jar, mage-common-1.4.63.jar, mage-player-ai-1.4.63.jar, mage-server-1.4.63.jar, mage-sets-1.4.63.jar, jdk 25.0.5",
+  "mageVersion": "1.4.63",
+  "classCount": 175,
+  "classes": [
+    { "name": "[B", "suid": -5984413125824719648, "flags": 2, "super": null, "genericSuper": null, "abstract": false, "enum": false, "externalizable": false, "array": true, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "[Ljava.lang.Object;", "suid": -8012369246846506644, "flags": 2, "super": null, "genericSuper": null, "abstract": false, "enum": false, "externalizable": false, "array": true, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "[Ljava.lang.StackTraceElement;", "suid": 163864874655228473, "flags": 2, "super": null, "genericSuper": null, "abstract": false, "enum": false, "externalizable": false, "array": true, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "[Ljava.lang.String;", "suid": -5921575005990323385, "flags": 2, "super": null, "genericSuper": null, "abstract": false, "enum": false, "externalizable": false, "array": true, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "[Ljava.util.concurrent.ConcurrentHashMap$Segment;", "suid": 5942287782593116532, "flags": 2, "super": null, "genericSuper": null, "abstract": false, "enum": false, "externalizable": false, "array": true, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "[Lmage.players.PlayerType;", "suid": 8659914676422937808, "flags": 2, "super": null, "genericSuper": null, "abstract": false, "enum": false, "externalizable": false, "array": true, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.io.IOException", "suid": 7818375828146090155, "flags": 2, "super": "java.lang.Exception", "genericSuper": "java.lang.Exception", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.lang.Boolean", "suid": -3665804199014368530, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "value", "code": "Z", "sig": null, "generic": "boolean" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.lang.Byte", "suid": -7183698231559129828, "flags": 2, "super": "java.lang.Number", "genericSuper": "java.lang.Number", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "value", "code": "B", "sig": null, "generic": "byte" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.lang.Character", "suid": 3786198910865385080, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "value", "code": "C", "sig": null, "generic": "char" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.lang.Class", "suid": 3206093459760846163, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.lang.Double", "suid": -9172774392245257468, "flags": 2, "super": "java.lang.Number", "genericSuper": "java.lang.Number", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "value", "code": "D", "sig": null, "generic": "double" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.lang.Enum", "suid": 0, "flags": 18, "super": null, "genericSuper": "java.lang.Object", "abstract": true, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": [], "hasWriteObject": false, "hasReadObject": true, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.lang.Exception", "suid": -3387516993124229948, "flags": 2, "super": "java.lang.Throwable", "genericSuper": "java.lang.Throwable", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.lang.Float", "suid": -2671257302660747028, "flags": 2, "super": "java.lang.Number", "genericSuper": "java.lang.Number", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "value", "code": "F", "sig": null, "generic": "float" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.lang.Integer", "suid": 1360826667806852920, "flags": 2, "super": "java.lang.Number", "genericSuper": "java.lang.Number", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "value", "code": "I", "sig": null, "generic": "int" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.lang.Long", "suid": 4290774380558885855, "flags": 2, "super": "java.lang.Number", "genericSuper": "java.lang.Number", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "value", "code": "J", "sig": null, "generic": "long" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.lang.Number", "suid": -8742448824652078965, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": true, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.lang.RuntimeException", "suid": -7034897190745766939, "flags": 2, "super": "java.lang.Exception", "genericSuper": "java.lang.Exception", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.lang.Short", "suid": 7515723908773894738, "flags": 2, "super": "java.lang.Number", "genericSuper": "java.lang.Number", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "value", "code": "S", "sig": null, "generic": "short" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.lang.StackTraceElement", "suid": 6992337162326171013, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "format", "code": "B", "sig": null, "generic": "byte" },
+        { "name": "lineNumber", "code": "I", "sig": null, "generic": "int" },
+        { "name": "classLoaderName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "declaringClass", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "fileName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "methodName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "moduleName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "moduleVersion", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.lang.String", "suid": -6849794470754667710, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.lang.Throwable", "suid": -3042686055658047285, "flags": 3, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "cause", "code": "L", "sig": "Ljava/lang/Throwable;", "generic": "java.lang.Throwable" },
+        { "name": "detailMessage", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "stackTrace", "code": "[", "sig": "[Ljava/lang/StackTraceElement;", "generic": "java.lang.StackTraceElement[]" },
+        { "name": "suppressedExceptions", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.lang.Throwable>" }
+      ], "enumConstants": null, "hasWriteObject": true, "hasReadObject": true, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.net.Inet4Address", "suid": 3286316764910316507, "flags": 2, "super": "java.net.InetAddress", "genericSuper": "java.net.InetAddress", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": true, "hasReadResolve": false },
+    { "name": "java.net.InetAddress", "suid": 3286316764910316507, "flags": 3, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "address", "code": "I", "sig": null, "generic": "int" },
+        { "name": "family", "code": "I", "sig": null, "generic": "int" },
+        { "name": "hostName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": true, "hasReadObject": true, "hasWriteReplace": false, "hasReadResolve": true },
+    { "name": "java.util.ArrayList", "suid": 8683452581122892189, "flags": 3, "super": null, "genericSuper": "java.util.AbstractList<E>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "size", "code": "I", "sig": null, "generic": "int" }
+      ], "enumConstants": null, "hasWriteObject": true, "hasReadObject": true, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.Arrays$ArrayList", "suid": -2764017481108945198, "flags": 2, "super": null, "genericSuper": "java.util.AbstractList<E>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "a", "code": "[", "sig": "[Ljava/lang/Object;", "generic": "E[]" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.Collections$EmptyList", "suid": 8842843931221139166, "flags": 2, "super": null, "genericSuper": "java.util.AbstractList<E>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": true },
+    { "name": "java.util.Collections$EmptyMap", "suid": 6428348081105594320, "flags": 2, "super": null, "genericSuper": "java.util.AbstractMap<K, V>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": true },
+    { "name": "java.util.Collections$EmptySet", "suid": 1582296315990362920, "flags": 2, "super": null, "genericSuper": "java.util.AbstractSet<E>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": true },
+    { "name": "java.util.Collections$SingletonList", "suid": 3093736618740652951, "flags": 2, "super": null, "genericSuper": "java.util.AbstractList<E>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "element", "code": "L", "sig": "Ljava/lang/Object;", "generic": "E" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.Collections$SynchronizedCollection", "suid": 3053995032091335093, "flags": 3, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "c", "code": "L", "sig": "Ljava/util/Collection;", "generic": "java.util.Collection<E>" },
+        { "name": "mutex", "code": "L", "sig": "Ljava/lang/Object;", "generic": "java.lang.Object" }
+      ], "enumConstants": null, "hasWriteObject": true, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.Collections$SynchronizedList", "suid": -7754090372962971524, "flags": 3, "super": "java.util.Collections$SynchronizedCollection", "genericSuper": "java.util.Collections$SynchronizedCollection<E>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "list", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<E>" }
+      ], "enumConstants": null, "hasWriteObject": true, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": true },
+    { "name": "java.util.Collections$SynchronizedRandomAccessList", "suid": 1530674583602358482, "flags": 2, "super": "java.util.Collections$SynchronizedList", "genericSuper": "java.util.Collections$SynchronizedList<E>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": true, "hasReadResolve": false },
+    { "name": "java.util.Collections$UnmodifiableCollection", "suid": 1820017752578914078, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "c", "code": "L", "sig": "Ljava/util/Collection;", "generic": "java.util.Collection<? extends E>" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.Collections$UnmodifiableList", "suid": -283967356065247728, "flags": 2, "super": "java.util.Collections$UnmodifiableCollection", "genericSuper": "java.util.Collections$UnmodifiableCollection<E>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "list", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<? extends E>" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": true },
+    { "name": "java.util.Collections$UnmodifiableMap", "suid": -1034234728574286014, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "m", "code": "L", "sig": "Ljava/util/Map;", "generic": "java.util.Map<? extends K, ? extends V>" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.Collections$UnmodifiableRandomAccessList", "suid": -2542308836966382001, "flags": 2, "super": "java.util.Collections$UnmodifiableList", "genericSuper": "java.util.Collections$UnmodifiableList<E>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": true, "hasReadResolve": false },
+    { "name": "java.util.Collections$UnmodifiableSet", "suid": -9215047833775013803, "flags": 2, "super": "java.util.Collections$UnmodifiableCollection", "genericSuper": "java.util.Collections$UnmodifiableCollection<E>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.Date", "suid": 7523967970034938905, "flags": 3, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": true, "hasReadObject": true, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.EnumMap", "suid": 458661240069192865, "flags": 3, "super": null, "genericSuper": "java.util.AbstractMap<K, V>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "keyType", "code": "L", "sig": "Ljava/lang/Class;", "generic": "java.lang.Class<K>" }
+      ], "enumConstants": null, "hasWriteObject": true, "hasReadObject": true, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.EnumSet", "suid": 1009687484059888093, "flags": 2, "super": null, "genericSuper": "java.util.AbstractSet<E>", "abstract": true, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": true, "hasWriteReplace": true, "hasReadResolve": false },
+    { "name": "java.util.HashMap", "suid": 362498820763181265, "flags": 3, "super": null, "genericSuper": "java.util.AbstractMap<K, V>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "loadFactor", "code": "F", "sig": null, "generic": "float" },
+        { "name": "threshold", "code": "I", "sig": null, "generic": "int" }
+      ], "enumConstants": null, "hasWriteObject": true, "hasReadObject": true, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.HashSet", "suid": -5024744406713321676, "flags": 3, "super": null, "genericSuper": "java.util.AbstractSet<E>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": true, "hasReadObject": true, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.Hashtable", "suid": 1421746759512286392, "flags": 3, "super": null, "genericSuper": "java.util.Dictionary<K, V>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "loadFactor", "code": "F", "sig": null, "generic": "float" },
+        { "name": "threshold", "code": "I", "sig": null, "generic": "int" }
+      ], "enumConstants": null, "hasWriteObject": true, "hasReadObject": true, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.LinkedHashMap", "suid": 3801124242820219131, "flags": 2, "super": "java.util.HashMap", "genericSuper": "java.util.HashMap<K, V>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "accessOrder", "code": "Z", "sig": null, "generic": "boolean" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.LinkedHashSet", "suid": -2851667679971038690, "flags": 2, "super": "java.util.HashSet", "genericSuper": "java.util.HashSet<E>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.LinkedList", "suid": 876323262645176354, "flags": 3, "super": null, "genericSuper": "java.util.AbstractSequentialList<E>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": true, "hasReadObject": true, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.Properties", "suid": 4112578634029874840, "flags": 2, "super": "java.util.Hashtable", "genericSuper": "java.util.Hashtable<java.lang.Object, java.lang.Object>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "defaults", "code": "L", "sig": "Ljava/util/Properties;", "generic": "java.util.Properties" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.RegularEnumSet", "suid": 3411599620347842686, "flags": 2, "super": "java.util.EnumSet", "genericSuper": "java.util.EnumSet<E>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "elements", "code": "J", "sig": null, "generic": "long" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": true, "hasReadResolve": false },
+    { "name": "java.util.TreeMap", "suid": 919286545866124006, "flags": 3, "super": null, "genericSuper": "java.util.AbstractMap<K, V>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "comparator", "code": "L", "sig": "Ljava/util/Comparator;", "generic": "java.util.Comparator<? super K>" }
+      ], "enumConstants": null, "hasWriteObject": true, "hasReadObject": true, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.TreeSet", "suid": -2479143000061671589, "flags": 3, "super": null, "genericSuper": "java.util.AbstractSet<E>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": true, "hasReadObject": true, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.UUID", "suid": -4856846361193249489, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "leastSigBits", "code": "J", "sig": null, "generic": "long" },
+        { "name": "mostSigBits", "code": "J", "sig": null, "generic": "long" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.concurrent.ConcurrentHashMap", "suid": 7249069246763182397, "flags": 3, "super": null, "genericSuper": "java.util.AbstractMap<K, V>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "segmentMask", "code": "I", "sig": null, "generic": "int" },
+        { "name": "segmentShift", "code": "I", "sig": null, "generic": "int" },
+        { "name": "segments", "code": "[", "sig": "[Ljava/util/concurrent/ConcurrentHashMap$Segment;", "generic": "[Ljava.util.concurrent.ConcurrentHashMap$Segment;" }
+      ], "enumConstants": null, "hasWriteObject": true, "hasReadObject": true, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.concurrent.ConcurrentHashMap$Segment", "suid": 2249069246763182397, "flags": 2, "super": "java.util.concurrent.locks.ReentrantLock", "genericSuper": "java.util.concurrent.locks.ReentrantLock", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "loadFactor", "code": "F", "sig": null, "generic": "float" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.concurrent.ConcurrentLinkedQueue", "suid": 196745693267521676, "flags": 3, "super": null, "genericSuper": "java.util.AbstractQueue<E>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": true, "hasReadObject": true, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.concurrent.CopyOnWriteArrayList", "suid": 8673264195747942595, "flags": 3, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": true, "hasReadObject": true, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.concurrent.locks.AbstractOwnableSynchronizer", "suid": 3737899427754241961, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": true, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.concurrent.locks.AbstractQueuedSynchronizer", "suid": 7373984972572414691, "flags": 2, "super": "java.util.concurrent.locks.AbstractOwnableSynchronizer", "genericSuper": "java.util.concurrent.locks.AbstractOwnableSynchronizer", "abstract": true, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "state", "code": "I", "sig": null, "generic": "int" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.concurrent.locks.ReentrantLock", "suid": 7373984872572414699, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "sync", "code": "L", "sig": "Ljava/util/concurrent/locks/ReentrantLock$Sync;", "generic": "java.util.concurrent.locks.ReentrantLock$Sync" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "java.util.concurrent.locks.ReentrantLock$Sync", "suid": -5179523762034025860, "flags": 2, "super": "java.util.concurrent.locks.AbstractQueuedSynchronizer", "genericSuper": "java.util.concurrent.locks.AbstractQueuedSynchronizer", "abstract": true, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": true, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.MageException", "suid": 8340806803178193696, "flags": 2, "super": "java.lang.Exception", "genericSuper": "java.lang.Exception", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.MageInt", "suid": -4385436666329469819, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "baseValue", "code": "I", "sig": null, "generic": "int" },
+        { "name": "boostedValue", "code": "I", "sig": null, "generic": "int" },
+        { "name": "modifiedBaseValue", "code": "I", "sig": null, "generic": "int" },
+        { "name": "cardValue", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.ObjectColor", "suid": -5512159609934249432, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "black", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "blue", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "green", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "red", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "white", "code": "Z", "sig": null, "generic": "boolean" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.abilities.icon.CardIconImpl", "suid": -1695310090987306554, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "cardIconType", "code": "L", "sig": "Lmage/abilities/icon/CardIconType;", "generic": "mage.abilities.icon.CardIconType" },
+        { "name": "hint", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "text", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.abilities.icon.CardIconType", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.abilities.icon.CardIconType>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["PLAYABLE_COUNT", "ABILITY_FLYING", "ABILITY_DEFENDER", "ABILITY_DEATHTOUCH", "ABILITY_LIFELINK", "ABILITY_DOUBLE_STRIKE", "ABILITY_FIRST_STRIKE", "ABILITY_CREW", "ABILITY_TRAMPLE", "ABILITY_HEXPROOF", "ABILITY_INFECT", "ABILITY_INDESTRUCTIBLE", "ABILITY_VIGILANCE", "ABILITY_CLASS_LEVEL", "ABILITY_REACH", "OTHER_FACEDOWN", "OTHER_COST_X", "OTHER_HAS_RESTRICTIONS", "OTHER_HAS_TARGETS", "RINGBEARER", "COMMANDER", "DRAFT_PICK_SUGGEST", "SYSTEM_COMBINED", "SYSTEM_DEBUG"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.abilities.icon.system.CombinedCountIcon", "suid": 642893402372793774, "flags": 2, "super": "mage.abilities.icon.CardIconImpl", "genericSuper": "mage.abilities.icon.CardIconImpl", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.abilities.icon.system.PlayableCountIcon", "suid": 9220254135798775435, "flags": 2, "super": "mage.abilities.icon.CardIconImpl", "genericSuper": "mage.abilities.icon.CardIconImpl", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.cards.ArtRect", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.cards.ArtRect>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["NORMAL", "RETRO", "AFTERMATH_TOP", "AFTERMATH_BOTTOM", "SPLIT_LEFT", "SPLIT_RIGHT", "SPLIT_FUSED", "FULL_LENGTH_LEFT", "FULL_LENGTH_RIGHT"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.cards.FrameStyle", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.cards.FrameStyle>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["M15_NORMAL", "BFZ_FULL_ART_BASIC", "KLD_INVENTION", "ZEN_FULL_ART_BASIC", "MPRP_FULL_ART_BASIC", "MPOP_FULL_ART_BASIC", "UNH_FULL_ART_BASIC", "UGL_FULL_ART_BASIC", "UST_FULL_ART_BASIC", "ANA_FULL_ART_BASIC", "LEA_ORIGINAL_DUAL_LAND_ART_BASIC", "RETRO", "FUTURE"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.cards.decks.Deck", "suid": 7603560771746445647, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "cards", "code": "L", "sig": "Ljava/util/Set;", "generic": "java.util.Set<mage.cards.Card>" },
+        { "name": "cardsLayout", "code": "L", "sig": "Lmage/cards/decks/DeckCardLayout;", "generic": "mage.cards.decks.DeckCardLayout" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "sideboard", "code": "L", "sig": "Ljava/util/Set;", "generic": "java.util.Set<mage.cards.Card>" },
+        { "name": "sideboardLayout", "code": "L", "sig": "Lmage/cards/decks/DeckCardLayout;", "generic": "mage.cards.decks.DeckCardLayout" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.cards.decks.DeckCardInfo", "suid": -1163245942570572372, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "amount", "code": "I", "sig": null, "generic": "int" },
+        { "name": "cardName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "cardNumber", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "setCode", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.cards.decks.DeckCardLists", "suid": -6156803895543885381, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "author", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "cardLayout", "code": "L", "sig": "Lmage/cards/decks/DeckCardLayout;", "generic": "mage.cards.decks.DeckCardLayout" },
+        { "name": "cards", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.cards.decks.DeckCardInfo>" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "sideboard", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.cards.decks.DeckCardInfo>" },
+        { "name": "sideboardLayout", "code": "L", "sig": "Lmage/cards/decks/DeckCardLayout;", "generic": "mage.cards.decks.DeckCardLayout" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.choices.ChoiceBasicLandType", "suid": 7767422342995532716, "flags": 2, "super": "mage.choices.ChoiceImpl", "genericSuper": "mage.choices.ChoiceImpl", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.choices.ChoiceCardType", "suid": -5504399959826139408, "flags": 2, "super": "mage.choices.ChoiceImpl", "genericSuper": "mage.choices.ChoiceImpl", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.choices.ChoiceColor", "suid": 8172145651889718372, "flags": 2, "super": "mage.choices.ChoiceImpl", "genericSuper": "mage.choices.ChoiceImpl", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.choices.ChoiceColorOrArtifact", "suid": 43298652760934261, "flags": 2, "super": "mage.choices.ChoiceColor", "genericSuper": "mage.choices.ChoiceColor", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.choices.ChoiceCreatureType", "suid": -5322252235112343083, "flags": 2, "super": "mage.choices.ChoiceImpl", "genericSuper": "mage.choices.ChoiceImpl", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.choices.ChoiceHintType", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.choices.ChoiceHintType>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["TEXT", "CARD", "CARD_DUNGEON", "GAME_OBJECT"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.choices.ChoiceImpl", "suid": 1699999514787206061, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "chosenNormal", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "chosenSpecial", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "manaColorChoice", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "required", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "searchEnabled", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "specialCanBeEmpty", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "specialEnabled", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "choice", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "choiceKey", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "choices", "code": "L", "sig": "Ljava/util/Set;", "generic": "java.util.Set<java.lang.String>" },
+        { "name": "hintData", "code": "L", "sig": "Ljava/util/Map;", "generic": "java.util.Map<java.lang.String, java.util.List<java.lang.String>>" },
+        { "name": "hintType", "code": "L", "sig": "Lmage/choices/ChoiceHintType;", "generic": "mage.choices.ChoiceHintType" },
+        { "name": "keyChoices", "code": "L", "sig": "Ljava/util/Map;", "generic": "java.util.Map<java.lang.String, java.lang.String>" },
+        { "name": "message", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "searchText", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "sortData", "code": "L", "sig": "Ljava/util/Map;", "generic": "java.util.Map<java.lang.String, java.lang.Integer>" },
+        { "name": "specialHint", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "specialText", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "subMessage", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.choices.ChoiceLandType", "suid": 8061789127991264099, "flags": 2, "super": "mage.choices.ChoiceImpl", "genericSuper": "mage.choices.ChoiceImpl", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.choices.ChoiceLeftOrRight", "suid": 2631877164759701670, "flags": 2, "super": "mage.choices.ChoiceImpl", "genericSuper": "mage.choices.ChoiceImpl", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.choices.ChoicePlaneswalkerType", "suid": -3688609359854466991, "flags": 2, "super": "mage.choices.ChoiceImpl", "genericSuper": "mage.choices.ChoiceImpl", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.constants.AbilityType", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.constants.AbilityType>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["PLAY_LAND", "SPELL", "STATIC", "EVASION", "ACTIVATED_NONMANA", "ACTIVATED_MANA", "TRIGGERED_NONMANA", "TRIGGERED_MANA", "SPECIAL_ACTION", "SPECIAL_MANA_PAYMENT"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.constants.CardType", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.constants.CardType>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["ARTIFACT", "BATTLE", "CONSPIRACY", "CREATURE", "DUNGEON", "ENCHANTMENT", "INSTANT", "LAND", "PHENOMENON", "PLANE", "PLANESWALKER", "SCHEME", "SORCERY", "KINDRED", "VANGUARD"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.constants.MageObjectType", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.constants.MageObjectType>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["ABILITY_STACK_FROM_CARD", "ABILITY_STACK_FROM_TOKEN", "CARD", "COPY_CARD", "TOKEN", "SPELL", "PERMANENT", "DUNGEON", "EMBLEM", "COMMANDER", "DESIGNATION", "PLANE", "NULL"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.constants.ManaType", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.constants.ManaType>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["BLACK", "BLUE", "GREEN", "RED", "WHITE", "GENERIC", "COLORLESS"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.constants.MatchBufferTime", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.constants.MatchBufferTime>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["NONE", "SEC__01", "SEC__02", "SEC__03", "SEC__05", "SEC__10", "SEC__15", "SEC__20", "SEC__25", "SEC__30"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.constants.MatchTimeLimit", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.constants.MatchTimeLimit>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["NONE", "MIN___5", "MIN__10", "MIN__15", "MIN__20", "MIN__25", "MIN__30", "MIN__35", "MIN__40", "MIN__45", "MIN__50", "MIN__55", "MIN__60", "MIN__90", "MIN_120"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.constants.MultiplayerAttackOption", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.constants.MultiplayerAttackOption>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["MULTIPLE", "LEFT", "RIGHT"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.constants.PhaseStep", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.constants.PhaseStep>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["UNTAP", "UPKEEP", "DRAW", "PRECOMBAT_MAIN", "BEGIN_COMBAT", "DECLARE_ATTACKERS", "DECLARE_BLOCKERS", "FIRST_COMBAT_DAMAGE", "COMBAT_DAMAGE", "END_COMBAT", "POSTCOMBAT_MAIN", "END_TURN", "CLEANUP"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.constants.PlayerAction", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.constants.PlayerAction>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["PASS_PRIORITY_UNTIL_MY_NEXT_TURN", "PASS_PRIORITY_UNTIL_TURN_END_STEP", "PASS_PRIORITY_UNTIL_NEXT_MAIN_PHASE", "PASS_PRIORITY_UNTIL_NEXT_TURN", "PASS_PRIORITY_UNTIL_NEXT_TURN_SKIP_STACK", "PASS_PRIORITY_UNTIL_STACK_RESOLVED", "PASS_PRIORITY_UNTIL_END_STEP_BEFORE_MY_NEXT_TURN", "PASS_PRIORITY_CANCEL_ALL_ACTIONS", "TRIGGER_AUTO_ORDER_ABILITY_FIRST", "TRIGGER_AUTO_ORDER_NAME_FIRST", "TRIGGER_AUTO_ORDER_ABILITY_LAST", "TRIGGER_AUTO_ORDER_NAME_LAST", "TRIGGER_AUTO_ORDER_RESET_ALL", "ROLLBACK_TURNS", "UNDO", "CONCEDE", "MANA_AUTO_PAYMENT_ON", "MANA_AUTO_PAYMENT_OFF", "MANA_AUTO_PAYMENT_RESTRICTED_ON", "MANA_AUTO_PAYMENT_RESTRICTED_OFF", "USE_FIRST_MANA_ABILITY_ON", "USE_FIRST_MANA_ABILITY_OFF", "RESET_AUTO_SELECT_REPLACEMENT_EFFECTS", "REVOKE_PERMISSIONS_TO_SEE_HAND_CARDS", "REQUEST_PERMISSION_TO_SEE_HAND_CARDS", "REQUEST_PERMISSION_TO_ROLLBACK_TURN", "ADD_PERMISSION_TO_SEE_HAND_CARDS", "ADD_PERMISSION_TO_ROLLBACK_TURN", "DENY_PERMISSION_TO_ROLLBACK_TURN", "PERMISSION_REQUESTS_ALLOWED_ON", "PERMISSION_REQUESTS_ALLOWED_OFF", "REQUEST_AUTO_ANSWER_ID_YES", "REQUEST_AUTO_ANSWER_ID_NO", "REQUEST_AUTO_ANSWER_TEXT_YES", "REQUEST_AUTO_ANSWER_TEXT_NO", "REQUEST_AUTO_ANSWER_RESET_ALL", "CLIENT_DOWNLOAD_SYMBOLS", "CLIENT_QUIT_TOURNAMENT", "CLIENT_QUIT_DRAFT_TOURNAMENT", "CLIENT_CONCEDE_GAME", "CLIENT_CONCEDE_MATCH", "CLIENT_STOP_WATCHING", "CLIENT_DISCONNECT_FULL", "CLIENT_DISCONNECT_KEEP_GAMES", "CLIENT_EXIT_FULL", "CLIENT_EXIT_KEEP_GAMES", "CLIENT_REMOVE_TABLE", "CLIENT_DOWNLOAD_CARD_IMAGES", "CLIENT_RECONNECT", "CLIENT_REPLAY_ACTION", "HOLD_PRIORITY", "UNHOLD_PRIORITY", "VIEW_LIMITED_DECK", "VIEW_SIDEBOARD", "TOGGLE_RECORD_MACRO"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.constants.RangeOfInfluence", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.constants.RangeOfInfluence>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["ONE", "TWO", "ALL"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.constants.Rarity", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.constants.Rarity>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["LAND", "COMMON", "UNCOMMON", "RARE", "MYTHIC", "SPECIAL", "BONUS"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.constants.SkillLevel", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.constants.SkillLevel>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["BEGINNER", "CASUAL", "SERIOUS"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.constants.SubType", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.constants.SubType>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["ADVENTURE", "ARCANE", "LESSON", "OMEN", "TRAP", "VENGEANCE", "SIEGE", "FOREST", "ISLAND", "MOUNTAIN", "PLAINS", "SWAMP", "CAVE", "DESERT", "DIMENSION", "GATE", "LAIR", "LOCUS", "MINE", "PLANET", "POWER_PLANT", "SPHERE", "TOWER", "TOWN", "URZAS", "AURA", "BACKGROUND", "CARTOUCHE", "CASE", "CLASS", "CURSE", "PLAN", "ROLE", "ROOM", "RUNE", "SAGA", "SHARD", "SHRINE", "ATTRACTION", "BLOOD", "BOBBLEHEAD", "BOOK", "CLUE", "COMMUNICATOR", "CONTRAPTION", "EQUIPMENT", "FOOD", "FORTIFICATION", "GOLD", "HEARTWOOD", "INCUBATOR", "INFINITY", "JUNK", "LANDER", "MAP", "MUTAGEN", "POWERSTONE", "SPACECRAFT", "STONE", "TREASURE", "VEHICLE", "VIBRANIUM", "ADVISOR", "AENAR", "AETHERBORN", "ALIEN", "ALLY", "ANDORIAN", "ANDROID", "ANGEL", "ANTELOPE", "ANZELLAN", "APE", "AQUALISH", "ARCHER", "ARCHON", "ARCONA", "ARMADILLO", "ARMY", "ARTIFICER", "ASSASSIN", "ASSEMBLY_WORKER", "ASTARTES", "ATAT", "ATHLETE", "ATOG", "AUROCHS", "AUTOBOT", "AVATAR", "AZRA", "BADGER", "BAJORAN", "BALLOON", "BARABEL", "BARBARIAN", "BARD", "BASILISK", "BAT", "BEAR", "BEAST", "BEAVER", "BEEBLE", "BEHOLDER", "BERSERKER", "BETAZOID", "BIRD", "BISON", "BITH", "BLINKMOTH", "BOAR", "BOLIAN", "BORG", "BRAINIAC", "BRIKAR", "BRINGER", "BRUSHWAGG", "CTAN", "CAITIAN", "CALAMARI", "CAMARID", "CAMEL", "CAPYBARA", "CARDASSIAN", "CARIBOU", "CARRIER", "CAT", "CENTAUR", "CEREAN", "CHILD", "CHIMERA", "CHISS", "CITIZEN", "CLAMFOLK", "CLERIC", "CLOWN", "COCKATRICE", "CONSTRUCT", "COW", "COWARD", "COYOTE", "CRAB", "CROCODILE", "CROLUTE", "CUSTODES", "CYBERMAN", "CYBORG", "CYCLOPS", "DALEK", "DATHOMIRIAN", "DAUTHI", "DEMIGOD", "DEMON", "DENOBULAN", "DESERTER", "DETECTIVE", "DEVIL", "DINOSAUR", "DJINN", "DOCTOR", "DOG", "DRAGON", "DRAKE", "DREADNOUGHT", "DRIX", "DROID", "DRONE", "DRUID", "DRYAD", "DWARF", "ECHIDNA", "EDOSIAN", "EFREET", "EGG", "EL_AURIAN", "ELDER", "ELDRAZI", "ELEMENTAL", "ELEPHANT", "ELF", "ELK", "EMPLOYEE", "ETERNAL", "EWOK", "EXPANSION_SYMBOL", "EXCALBIAN", "EYE", "FAERIE", "FERENGI", "FERRET", "FISH", "FLAGBEARER", "FOX", "FRACTAL", "FROG", "FUNGUS", "GAMER", "GAMMA", "GAMORREAN", "GAND", "GARGOYLE", "GERM", "GIANT", "GIRAFFE", "GITH", "GLIMMER", "GNOLL", "GNOME", "GOAT", "GOBLIN", "GOD", "GOLEM", "GORGON", "GORN", "GRAVEBORN", "GREMLIN", "GRIFFIN", "GUEST", "GUNGAN", "HAG", "HALFLING", "HAMSTER", "HARPY", "HEDGEHOG", "HELLION", "HERO", "HIPPO", "HIPPOGRIFF", "HIROGEN", "HOMARID", "HOMUNCULUS", "HORROR", "HORSE", "HUMAN", "HUNTER", "HUTT", "HYDRA", "HYENA", "ILLUSION", "ILLYRIAN", "IMP", "INCARNATION", "INHUMAN", "INKLING", "INQUISITOR", "INSECT", "ITHORIAN", "JACKAL", "JAWA", "JEDI", "JELLYFISH", "JEMHADAR", "JUGGERNAUT", "KALEESH", "KANGAROO", "KAVU", "KELDOR", "KELPIEN", "KILLBOT", "KIRIN", "KITHKIN", "KLINGON", "KNIGHT", "KOBOLD", "KOORIVAR", "KOR", "KRAKEN", "KREE", "KWEJIAN", "LADYOFPROPERETIQUETTE", "LAMIA", "LAMMASU", "LANTHANITE", "LEECH", "LEMUR", "LEVIATHAN", "LHURGOYF", "LICID", "LIZARD", "LLAMA", "LOBSTER", "MANTELLIAN", "MANTICORE", "MASTICORE", "MEDUSAN", "MELKOTIAN", "MERCENARY", "MERFOLK", "METATHRAN", "MINION", "MINDLESS_ONE", "MINOTAUR", "MIRIALAN", "MITE", "MOLE", "MONGER", "MONGOOSE", "MONK", "MONKEY", "MOOGLE", "MOONFOLK", "MOUNT", "MOUSE", "MUTANT", "MYR", "MYSTIC", "NAKUHL", "NAUTILUS", "NAUTOLAN", "NECRON", "NEIMOIDIAN", "NEPHILIM", "NIGHTMARE", "NIGHTSTALKER", "NINJA", "NOBLE", "NOGGLE", "NOMAD", "NYMPH", "OCAMPA", "OCTOPUS", "OFFICER", "OGRE", "OOZE", "ORB", "ORC", "ORGG", "ORION", "ORTOLAN", "OTTER", "OUPHE", "OX", "OYSTER", "PANGOLIN", "PEASANT", "PEGASUS", "PENTAVITE", "PERFORMER", "PEST", "PHELDDAGRIF", "PHOENIX", "PHYREXIAN", "PILOT", "PINCHER", "PIRATE", "PLANT", "PLATYPUS", "PORCUPINE", "POSSUM", "PRAETOR", "PRIMARCH", "PRISM", "PROCESSOR", "PUREBLOOD", "Q", "QU", "QUARREN", "RABBIT", "RACCOON", "RAIDER", "RANGER", "RAT", "REBEL", "REFLECTION", "RHINO", "RIGGER", "ROBOT", "RODIAN", "ROGUE", "ROMULAN", "SABLE", "SALAMANDER", "SAMURAI", "SAND", "SAPROLING", "SATYR", "SCARECROW", "SCIENTIST", "SCION", "SCORPION", "SCOUT", "SCULPTURE", "SEAL", "SERF", "SERPENT", "SERVO", "SHADE", "SHAMAN", "SHAPESHIFTER", "SHARK", "SHEEP", "SHIAR", "SIREN", "SITH", "SKELETON", "SKRULL", "SKUNK", "SLITH", "SLIVER", "SLOTH", "SLUG", "SNAIL", "SNAKE", "SOLDIER", "SOLTARI", "SORCERER", "SPAWN", "SPECTER", "SPELLSHAPER", "SPHINX", "SPIDER", "SPIKE", "SPIRIT", "SPLINTER", "SPLITTER", "SPONGE", "SPY", "SQUID", "SQUIRREL", "STARFISH", "STARSHIP", "SULLUSTAN", "SURRAKAR", "SURVIVOR", "SYMBIOTE", "SYNTH", "TALAXIAN", "TALOSIAN", "TAMARIAN", "TELLARITE", "TENTACLE", "TETRAVITE", "THALAKOS", "THOLIAN", "THOPTER", "THRULL", "TIEFLING", "TIME_LORD", "TOSK", "TOY", "TRANDOSHAN", "TREEFOLK", "TRIBBLE", "TRILL", "TRILOBITE", "TRISKELAVITE", "TROLL", "TROOPER", "TURTLE", "TUSKEN", "TWILEK", "TYRANID", "UGNAUGHT", "UNICORN", "UTROM", "VAMPIRE", "VARMINT", "VAU_NAKAT", "VEDALKEN", "VILLAIN", "VOLVER", "VORTA", "VULCAN", "WALL", "WALRUS", "WARLOCK", "WARRIOR", "WEASEL", "WEEQUAY", "WEIRD", "WEREWOLF", "WHALE", "WIZARD", "WOLF", "WOLVERINE", "WOMBAT", "WOOKIEE", "WORM", "WRAITH", "WURM", "XINDI", "YETI", "ZABRAK", "ZOMBIE", "ZUBERA", "AJANI", "AMINATOU", "ANGRATH", "ARLINN", "ARZAKON", "ASHIOK", "AURRA", "BAHAMUT", "BASRI", "BOLAS", "CALIX", "CHANDRA", "COMET", "DACK", "DAKKON", "DARETTI", "DAVRIEL", "DELLIAN", "DIHADA", "DOMRI", "DOOKU", "DOVIN", "DYFED", "ELLYWICK", "ELMINSTER", "ELSPETH", "ESTRID", "FEROZ", "FREYALISE", "GARRUK", "GIDEON", "GREENSLEEVES", "GRIST", "GUFF", "HUATLI", "INZERVA", "JACE", "JARED", "JAYA", "JESKA", "KAITO", "KARN", "KASMINA", "KAYA", "KIORA", "KOTH", "LILIANA", "LOLTH", "LUKE", "LUKKA", "MINSC", "MORDENKAINEN", "NAHIRI", "NARSET", "NIKO", "NISSA", "NIXILIS", "OBI_WAN", "OKO", "QUINTORIUS", "RAL", "REY", "ROWAN", "SAHEELI", "SAMUT", "SARKHAN", "SERRA", "SIDIOUS", "SIFA", "SIVITRI", "SNOKE", "SORIN", "SZAT", "TAMIYO", "TASHA", "TEFERI", "TEYO", "TEZZERET", "TIBALT", "TYVAR", "UGIN", "URZA", "VENSER", "VIVIEN", "VRASKA", "VRONOS", "WILL", "WINDGRACE", "WORZEL", "WRENN", "XENAGOS", "YANGGU", "YANLING", "YODA", "ZARIEL"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.constants.SuperType", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.constants.SuperType>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["BASIC", "ELITE", "LEGENDARY", "ONGOING", "SNOW", "WORLD"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.constants.TableState", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.constants.TableState>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["WAITING", "READY_TO_START", "STARTING", "DRAFTING", "CONSTRUCTING", "DUELING", "SIDEBOARDING", "FINISHED"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.constants.TurnPhase", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.constants.TurnPhase>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["BEGINNING", "PRECOMBAT_MAIN", "COMBAT", "POSTCOMBAT_MAIN", "END"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.constants.Zone", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.constants.Zone>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["HAND", "GRAVEYARD", "LIBRARY", "BATTLEFIELD", "STACK", "EXILED", "ALL", "OUTSIDE", "COMMAND"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.game.GameException", "suid": 269115234654247486, "flags": 2, "super": "mage.MageException", "genericSuper": "mage.MageException", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.game.draft.DraftPickSuggest", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "rank", "code": "I", "sig": null, "generic": "int" },
+        { "name": "cardId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "info", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "source", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.game.match.MatchOptions", "suid": -6545123451908010934, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "customStartHandSize", "code": "I", "sig": null, "generic": "int" },
+        { "name": "customStartHandSizeEnabled", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "customStartLife", "code": "I", "sig": null, "generic": "int" },
+        { "name": "customStartLifeEnabled", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "edhPowerLevel", "code": "I", "sig": null, "generic": "int" },
+        { "name": "freeMulligans", "code": "I", "sig": null, "generic": "int" },
+        { "name": "limited", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "minimumRating", "code": "I", "sig": null, "generic": "int" },
+        { "name": "multiPlayer", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "planeChase", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "quitRatio", "code": "I", "sig": null, "generic": "int" },
+        { "name": "rated", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "rollbackTurnsAllowed", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "spectatorsAllowed", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "winsNeeded", "code": "I", "sig": null, "generic": "int" },
+        { "name": "attackOption", "code": "L", "sig": "Lmage/constants/MultiplayerAttackOption;", "generic": "mage.constants.MultiplayerAttackOption" },
+        { "name": "bannedUsers", "code": "L", "sig": "Ljava/util/Set;", "generic": "java.util.Set<java.lang.String>" },
+        { "name": "deckType", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "gameType", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "globalEmblemCards", "code": "L", "sig": "Ljava/util/Collection;", "generic": "java.util.Collection<mage.cards.decks.DeckCardInfo>" },
+        { "name": "matchBufferTime", "code": "L", "sig": "Lmage/constants/MatchBufferTime;", "generic": "mage.constants.MatchBufferTime" },
+        { "name": "matchTimeLimit", "code": "L", "sig": "Lmage/constants/MatchTimeLimit;", "generic": "mage.constants.MatchTimeLimit" },
+        { "name": "mulliganType", "code": "L", "sig": "Lmage/game/mulligan/MulliganType;", "generic": "mage.game.mulligan.MulliganType" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "password", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "perPlayerEmblemCards", "code": "L", "sig": "Ljava/util/Collection;", "generic": "java.util.Collection<mage.cards.decks.DeckCardInfo>" },
+        { "name": "playerTypes", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.players.PlayerType>" },
+        { "name": "range", "code": "L", "sig": "Lmage/constants/RangeOfInfluence;", "generic": "mage.constants.RangeOfInfluence" },
+        { "name": "skillLevel", "code": "L", "sig": "Lmage/constants/SkillLevel;", "generic": "mage.constants.SkillLevel" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.game.mulligan.MulliganType", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.game.mulligan.MulliganType>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["GAME_DEFAULT", "VANCOUVER", "PARIS", "LONDON", "SMOOTHED_LONDON", "CANADIAN_HIGHLANDER"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.game.tournament.LimitedOptions", "suid": 2437240595919470543, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "constructionTime", "code": "I", "sig": null, "generic": "int" },
+        { "name": "isJumpstart", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "isRandom", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "isReshuffled", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "isRichMan", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "numberBoosters", "code": "I", "sig": null, "generic": "int" },
+        { "name": "cubeFromDeck", "code": "L", "sig": "Lmage/cards/decks/Deck;", "generic": "mage.cards.decks.Deck" },
+        { "name": "draftCube", "code": "L", "sig": "Lmage/game/draft/DraftCube;", "generic": "mage.game.draft.DraftCube" },
+        { "name": "draftCubeName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "jumpstartPacks", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "sets", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.lang.String>" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.game.tournament.TournamentOptions", "suid": -2893955903920171664, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "minimumRating", "code": "I", "sig": null, "generic": "int" },
+        { "name": "numberRounds", "code": "I", "sig": null, "generic": "int" },
+        { "name": "planeChase", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "quitRatio", "code": "I", "sig": null, "generic": "int" },
+        { "name": "watchingAllowed", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "limitedOptions", "code": "L", "sig": "Lmage/game/tournament/LimitedOptions;", "generic": "mage.game.tournament.LimitedOptions" },
+        { "name": "matchOptions", "code": "L", "sig": "Lmage/game/match/MatchOptions;", "generic": "mage.game.match.MatchOptions" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "password", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "playerTypes", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.players.PlayerType>" },
+        { "name": "tournamentType", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.interfaces.ServerState", "suid": 4667972120827050517, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "cardsContentVersion", "code": "J", "sig": null, "generic": "long" },
+        { "name": "expansionsContentVersion", "code": "J", "sig": null, "generic": "long" },
+        { "name": "testMode", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "deckTypes", "code": "[", "sig": "[Ljava/lang/String;", "generic": "java.lang.String[]" },
+        { "name": "draftCubes", "code": "[", "sig": "[Ljava/lang/String;", "generic": "java.lang.String[]" },
+        { "name": "gameTypes", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.view.GameTypeView>" },
+        { "name": "playerTypes", "code": "[", "sig": "[Lmage/players/PlayerType;", "generic": "mage.players.PlayerType[]" },
+        { "name": "tournamentTypes", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.view.TournamentTypeView>" },
+        { "name": "version", "code": "L", "sig": "Lmage/utils/MageVersion;", "generic": "mage.utils.MageVersion" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.interfaces.callback.ClientCallback", "suid": 7535595468072591350, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "messageId", "code": "I", "sig": null, "generic": "int" },
+        { "name": "data", "code": "L", "sig": "Ljava/lang/Object;", "generic": "java.lang.Object" },
+        { "name": "method", "code": "L", "sig": "Lmage/interfaces/callback/ClientCallbackMethod;", "generic": "mage.interfaces.callback.ClientCallbackMethod" },
+        { "name": "objectId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.interfaces.callback.ClientCallbackMethod", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.interfaces.callback.ClientCallbackMethod>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["CHATMESSAGE", "SHOW_USERMESSAGE", "SERVER_MESSAGE", "JOINED_TABLE", "START_TOURNAMENT", "TOURNAMENT_INIT", "TOURNAMENT_UPDATE", "TOURNAMENT_OVER", "START_DRAFT", "SIDEBOARD", "CONSTRUCT", "DRAFT_OVER", "DRAFT_INIT", "DRAFT_PICK", "DRAFT_UPDATE", "SHOW_TOURNAMENT", "WATCHGAME", "VIEW_LIMITED_DECK", "VIEW_SIDEBOARD", "USER_REQUEST_DIALOG", "GAME_REDRAW_GUI", "START_GAME", "GAME_INIT", "GAME_UPDATE_AND_INFORM", "GAME_INFORM_PERSONAL", "GAME_ERROR", "GAME_UPDATE", "GAME_TARGET", "GAME_CHOOSE_ABILITY", "GAME_CHOOSE_PILE", "GAME_CHOOSE_CHOICE", "GAME_ASK", "GAME_SELECT", "GAME_PLAY_MANA", "GAME_PLAY_XMANA", "GAME_GET_AMOUNT", "GAME_GET_MULTI_AMOUNT", "GAME_OVER", "END_GAME_INFO", "REPLAY_GAME", "REPLAY_INIT", "REPLAY_UPDATE", "REPLAY_DONE"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.players.PlayableObjectRecord", "suid": 3742240574740107254, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "id", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "value", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.players.PlayableObjectStats", "suid": 1069098853864265007, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "basicCastAbilities", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.players.PlayableObjectRecord>" },
+        { "name": "basicManaAbilities", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.players.PlayableObjectRecord>" },
+        { "name": "basicPlayAbilities", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.players.PlayableObjectRecord>" },
+        { "name": "other", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.players.PlayableObjectRecord>" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.players.PlayableObjectsList", "suid": 1361739965570770990, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "objects", "code": "L", "sig": "Ljava/util/Map;", "generic": "java.util.Map<java.util.UUID, mage.players.PlayableObjectStats>" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.players.PlayerType", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.players.PlayerType>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["HUMAN", "COMPUTER_DRAFT_BOT", "COMPUTER_MONTE_CARLO", "COMPUTER_MAD"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.players.net.SkipPrioritySteps", "suid": 5491183930562050813, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "beforeCombat", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "draw", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "endOfCombat", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "endOfTurn", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "main1", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "main2", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "upkeep", "code": "Z", "sig": null, "generic": "boolean" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.players.net.UserData", "suid": 5771622118371664150, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "allowRequestShowHandCards", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "askMoveToGraveOrder", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "autoOrderTrigger", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "autoTargetLevel", "code": "I", "sig": null, "generic": "int" },
+        { "name": "avatarId", "code": "I", "sig": null, "generic": "int" },
+        { "name": "confirmEmptyManaPool", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "constructedRating", "code": "I", "sig": null, "generic": "int" },
+        { "name": "generalRating", "code": "I", "sig": null, "generic": "int" },
+        { "name": "groupId", "code": "I", "sig": null, "generic": "int" },
+        { "name": "limitedRating", "code": "I", "sig": null, "generic": "int" },
+        { "name": "manaPoolAutomatic", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "manaPoolAutomaticRestricted", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "matchQuitRatio", "code": "I", "sig": null, "generic": "int" },
+        { "name": "passPriorityActivation", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "passPriorityCast", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "tourneyQuitRatio", "code": "I", "sig": null, "generic": "int" },
+        { "name": "useFirstManaAbility", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "useSameSettingsForReplacementEffects", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "flagName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "matchHistory", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "requestedHandPlayersList", "code": "L", "sig": "Ljava/util/Map;", "generic": "java.util.Map<java.util.UUID, java.util.Set<java.util.UUID>>" },
+        { "name": "tourneyHistory", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "userIdStr", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "userSkipPrioritySteps", "code": "L", "sig": "Lmage/players/net/UserSkipPrioritySteps;", "generic": "mage.players.net.UserSkipPrioritySteps" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.players.net.UserSkipPrioritySteps", "suid": -4979555152002764915, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "stopOnAllEndPhases", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "stopOnAllMainPhases", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "stopOnDeclareAttackers", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "stopOnDeclareBlockersWithAnyPermanents", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "stopOnDeclareBlockersWithZeroPermanents", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "stopOnStackNewObjects", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "opponentTurn", "code": "L", "sig": "Lmage/players/net/SkipPrioritySteps;", "generic": "mage.players.net.SkipPrioritySteps" },
+        { "name": "yourTurn", "code": "L", "sig": "Lmage/players/net/SkipPrioritySteps;", "generic": "mage.players.net.SkipPrioritySteps" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.remote.traffic.ZippedObjectImpl", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "data", "code": "[", "sig": "[B", "generic": "byte[]" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.util.MultiAmountMessage", "suid": 6565992534595280212, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "defaultValue", "code": "I", "sig": null, "generic": "int" },
+        { "name": "max", "code": "I", "sig": null, "generic": "int" },
+        { "name": "min", "code": "I", "sig": null, "generic": "int" },
+        { "name": "message", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.util.SubTypes", "suid": -3983690218515912903, "flags": 2, "super": "java.util.ArrayList", "genericSuper": "java.util.ArrayList<mage.constants.SubType>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "isAllCreatureTypes", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "isAllNonbasicLandTypes", "code": "Z", "sig": null, "generic": "boolean" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.utils.MageVersion", "suid": -5872491576857560039, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "major", "code": "I", "sig": null, "generic": "int" },
+        { "name": "minor", "code": "I", "sig": null, "generic": "int" },
+        { "name": "release", "code": "I", "sig": null, "generic": "int" },
+        { "name": "buildTime", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "releaseInfo", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.AbilityPickerView", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "choices", "code": "L", "sig": "Ljava/util/Map;", "generic": "java.util.Map<java.util.UUID, java.lang.String>" },
+        { "name": "gameView", "code": "L", "sig": "Lmage/view/GameView;", "generic": "mage.view.GameView" },
+        { "name": "message", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.AbilityView", "suid": 1, "flags": 2, "super": "mage.view.CardView", "genericSuper": "mage.view.CardView", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "sourceCard", "code": "L", "sig": "Lmage/view/CardView;", "generic": "mage.view.CardView" },
+        { "name": "sourceName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.CardView", "suid": 1, "flags": 2, "super": "mage.view.SimpleCardView", "genericSuper": "mage.view.SimpleCardView", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "canAttack", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "canBlock", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "controlledByOwner", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "extraDeckCard", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "faceDown", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "flipCard", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "hideInfo", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "imageNumber", "code": "I", "sig": null, "generic": "int" },
+        { "name": "inViewerOnly", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "isAbility", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "isDoubleFacedCard", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "isSplitCard", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "isToken", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "manaValue", "code": "I", "sig": null, "generic": "int" },
+        { "name": "originalIsCopy", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "paid", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "rotate", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "transformable", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "transformed", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "ability", "code": "L", "sig": "Lmage/view/CardView;", "generic": "mage.view.CardView" },
+        { "name": "abilityType", "code": "L", "sig": "Lmage/constants/AbilityType;", "generic": "mage.constants.AbilityType" },
+        { "name": "alternateName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "artRect", "code": "L", "sig": "Lmage/cards/ArtRect;", "generic": "mage.cards.ArtRect" },
+        { "name": "bandedCards", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.util.UUID>" },
+        { "name": "cardIcons", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.abilities.icon.CardIcon>" },
+        { "name": "cardTypes", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.constants.CardType>" },
+        { "name": "color", "code": "L", "sig": "Lmage/ObjectColor;", "generic": "mage.ObjectColor" },
+        { "name": "counters", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.view.CounterView>" },
+        { "name": "defense", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "displayFullName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "displayName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "frameColor", "code": "L", "sig": "Lmage/ObjectColor;", "generic": "mage.ObjectColor" },
+        { "name": "frameStyle", "code": "L", "sig": "Lmage/cards/FrameStyle;", "generic": "mage.cards.FrameStyle" },
+        { "name": "imageFileName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "leftSplitCostsStr", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "leftSplitName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "leftSplitRules", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.lang.String>" },
+        { "name": "leftSplitTypeLine", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "loyalty", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "mageObjectType", "code": "L", "sig": "Lmage/constants/MageObjectType;", "generic": "mage.constants.MageObjectType" },
+        { "name": "manaCostLeftStr", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.lang.String>" },
+        { "name": "manaCostRightStr", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.lang.String>" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "originalColorIdentity", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "originalPower", "code": "L", "sig": "Lmage/MageInt;", "generic": "mage.MageInt" },
+        { "name": "originalToughness", "code": "L", "sig": "Lmage/MageInt;", "generic": "mage.MageInt" },
+        { "name": "pairedCard", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "parentId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "power", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "rarity", "code": "L", "sig": "Lmage/constants/Rarity;", "generic": "mage.constants.Rarity" },
+        { "name": "rightSplitCostsStr", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "rightSplitName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "rightSplitRules", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.lang.String>" },
+        { "name": "rightSplitSpellType", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "rightSplitTypeLine", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "rules", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.lang.String>" },
+        { "name": "secondCardFace", "code": "L", "sig": "Lmage/view/CardView;", "generic": "mage.view.CardView" },
+        { "name": "startingDefense", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "startingLoyalty", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "subTypes", "code": "L", "sig": "Lmage/util/SubTypes;", "generic": "mage.util.SubTypes" },
+        { "name": "superTypes", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.constants.SuperType>" },
+        { "name": "targets", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.util.UUID>" },
+        { "name": "toughness", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "zone", "code": "L", "sig": "Lmage/constants/Zone;", "generic": "mage.constants.Zone" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.CardsView", "suid": -3542144635559460613, "flags": 2, "super": "java.util.LinkedHashMap", "genericSuper": "java.util.LinkedHashMap<java.util.UUID, mage.view.CardView>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.ChatMessage", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "color", "code": "L", "sig": "Lmage/view/ChatMessage$MessageColor;", "generic": "mage.view.ChatMessage$MessageColor" },
+        { "name": "message", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "messageType", "code": "L", "sig": "Lmage/view/ChatMessage$MessageType;", "generic": "mage.view.ChatMessage$MessageType" },
+        { "name": "soundToPlay", "code": "L", "sig": "Lmage/view/ChatMessage$SoundToPlay;", "generic": "mage.view.ChatMessage$SoundToPlay" },
+        { "name": "time", "code": "L", "sig": "Ljava/util/Date;", "generic": "java.util.Date" },
+        { "name": "turnInfo", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "username", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.ChatMessage$MessageColor", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.view.ChatMessage$MessageColor>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["BLACK", "RED", "GREEN", "BLUE", "ORANGE", "YELLOW"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.ChatMessage$MessageType", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.view.ChatMessage$MessageType>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["USER_INFO", "STATUS", "GAME", "TALK", "WHISPER_FROM", "WHISPER_TO"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.ChatMessage$SoundToPlay", "suid": 0, "flags": 18, "super": "java.lang.Enum", "genericSuper": "java.lang.Enum<mage.view.ChatMessage$SoundToPlay>", "abstract": false, "enum": true, "externalizable": false, "array": false, "fields": [], "enumConstants": ["PlayerLeft", "PlayerQuitTournament", "PlayerSubmittedDeck", "PlayerWhispered"], "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.CombatGroupView", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "isBlocked", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "attackers", "code": "L", "sig": "Lmage/view/CardsView;", "generic": "mage.view.CardsView" },
+        { "name": "blockers", "code": "L", "sig": "Lmage/view/CardsView;", "generic": "mage.view.CardsView" },
+        { "name": "defenderId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "defenderName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.CommanderView", "suid": 763609913775586196, "flags": 2, "super": "mage.view.CardView", "genericSuper": "mage.view.CardView", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.CounterView", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "count", "code": "I", "sig": null, "generic": "int" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.DeckView", "suid": 4224028933477468170, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "cards", "code": "L", "sig": "Lmage/view/SimpleCardsView;", "generic": "mage.view.SimpleCardsView" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "sideboard", "code": "L", "sig": "Lmage/view/SimpleCardsView;", "generic": "mage.view.SimpleCardsView" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.DraftClientMessage", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "draftPickView", "code": "L", "sig": "Lmage/view/DraftPickView;", "generic": "mage.view.DraftPickView" },
+        { "name": "draftView", "code": "L", "sig": "Lmage/view/DraftView;", "generic": "mage.view.DraftView" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.DraftPickView", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "picking", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "timeout", "code": "I", "sig": null, "generic": "int" },
+        { "name": "booster", "code": "L", "sig": "Lmage/view/SimpleCardsView;", "generic": "mage.view.SimpleCardsView" },
+        { "name": "pickSuggests", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.game.draft.DraftPickSuggest>" },
+        { "name": "picks", "code": "L", "sig": "Lmage/view/SimpleCardsView;", "generic": "mage.view.SimpleCardsView" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.DraftView", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "boosterNum", "code": "I", "sig": null, "generic": "int" },
+        { "name": "cardNum", "code": "I", "sig": null, "generic": "int" },
+        { "name": "isCube", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "players", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.lang.String>" },
+        { "name": "setCodes", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.lang.String>" },
+        { "name": "setNames", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.lang.String>" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.DungeonView", "suid": -5261522842914782798, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "imageNumber", "code": "I", "sig": null, "generic": "int" },
+        { "name": "expansionSetCode", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "id", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "imageFileName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "playableStats", "code": "L", "sig": "Lmage/players/PlayableObjectStats;", "generic": "mage.players.PlayableObjectStats" },
+        { "name": "rules", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.lang.String>" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.EmblemView", "suid": -6976463031470951147, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "imageNumber", "code": "I", "sig": null, "generic": "int" },
+        { "name": "usesVariousArt", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "cardNumber", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "expansionSetCode", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "id", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "imageFileName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "playableStats", "code": "L", "sig": "Lmage/players/PlayableObjectStats;", "generic": "mage.players.PlayableObjectStats" },
+        { "name": "rules", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.lang.String>" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.ExileView", "suid": 1, "flags": 2, "super": "mage.view.CardsView", "genericSuper": "mage.view.CardsView", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "id", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.GameClientMessage", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "flag", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "max", "code": "I", "sig": null, "generic": "int" },
+        { "name": "min", "code": "I", "sig": null, "generic": "int" },
+        { "name": "cardsView1", "code": "L", "sig": "Lmage/view/CardsView;", "generic": "mage.view.CardsView" },
+        { "name": "cardsView2", "code": "L", "sig": "Lmage/view/CardsView;", "generic": "mage.view.CardsView" },
+        { "name": "choice", "code": "L", "sig": "Lmage/choices/Choice;", "generic": "mage.choices.Choice" },
+        { "name": "gameView", "code": "L", "sig": "Lmage/view/GameView;", "generic": "mage.view.GameView" },
+        { "name": "message", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "messages", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.util.MultiAmountMessage>" },
+        { "name": "options", "code": "L", "sig": "Ljava/util/Map;", "generic": "java.util.Map<java.lang.String, java.io.Serializable>" },
+        { "name": "targets", "code": "L", "sig": "Ljava/util/Set;", "generic": "java.util.Set<java.util.UUID>" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.GameEndView", "suid": 6881988264274364339, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "loses", "code": "I", "sig": null, "generic": "int" },
+        { "name": "wins", "code": "I", "sig": null, "generic": "int" },
+        { "name": "winsNeeded", "code": "I", "sig": null, "generic": "int" },
+        { "name": "won", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "additionalInfo", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "clientPlayer", "code": "L", "sig": "Lmage/view/PlayerView;", "generic": "mage.view.PlayerView" },
+        { "name": "endTime", "code": "L", "sig": "Ljava/util/Date;", "generic": "java.util.Date" },
+        { "name": "gameInfo", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "matchInfo", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "matchView", "code": "L", "sig": "Lmage/view/MatchView;", "generic": "mage.view.MatchView" },
+        { "name": "players", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.view.PlayerView>" },
+        { "name": "startTime", "code": "L", "sig": "Ljava/util/Date;", "generic": "java.util.Date" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.GameTypeView", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "maxPlayers", "code": "I", "sig": null, "generic": "int" },
+        { "name": "minPlayers", "code": "I", "sig": null, "generic": "int" },
+        { "name": "numTeams", "code": "I", "sig": null, "generic": "int" },
+        { "name": "playersPerTeam", "code": "I", "sig": null, "generic": "int" },
+        { "name": "useAttackOption", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "useRange", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.GameView", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "bufferTime", "code": "I", "sig": null, "generic": "int" },
+        { "name": "gameCycle", "code": "I", "sig": null, "generic": "int" },
+        { "name": "priorityTime", "code": "I", "sig": null, "generic": "int" },
+        { "name": "rollbackTurnsAllowed", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "special", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "totalEffectsCount", "code": "I", "sig": null, "generic": "int" },
+        { "name": "totalErrorsCount", "code": "I", "sig": null, "generic": "int" },
+        { "name": "turn", "code": "I", "sig": null, "generic": "int" },
+        { "name": "activePlayerId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "activePlayerName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "canPlayObjects", "code": "L", "sig": "Lmage/players/PlayableObjectsList;", "generic": "mage.players.PlayableObjectsList" },
+        { "name": "combat", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.view.CombatGroupView>" },
+        { "name": "companion", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.view.RevealedView>" },
+        { "name": "exiles", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.view.ExileView>" },
+        { "name": "lookedAt", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.view.LookedAtView>" },
+        { "name": "myHand", "code": "L", "sig": "Lmage/view/CardsView;", "generic": "mage.view.CardsView" },
+        { "name": "myHelperEmblems", "code": "L", "sig": "Lmage/view/CardsView;", "generic": "mage.view.CardsView" },
+        { "name": "myPlayerId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "opponentHands", "code": "L", "sig": "Ljava/util/Map;", "generic": "java.util.Map<java.lang.String, mage.view.SimpleCardsView>" },
+        { "name": "phase", "code": "L", "sig": "Lmage/constants/TurnPhase;", "generic": "mage.constants.TurnPhase" },
+        { "name": "players", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.view.PlayerView>" },
+        { "name": "priorityPlayerName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "revealed", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.view.RevealedView>" },
+        { "name": "stack", "code": "L", "sig": "Lmage/view/CardsView;", "generic": "mage.view.CardsView" },
+        { "name": "step", "code": "L", "sig": "Lmage/constants/PhaseStep;", "generic": "mage.constants.PhaseStep" },
+        { "name": "watchedHands", "code": "L", "sig": "Ljava/util/Map;", "generic": "java.util.Map<java.lang.String, mage.view.SimpleCardsView>" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.LookedAtView", "suid": 8626362867298478203, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "cards", "code": "L", "sig": "Lmage/view/SimpleCardsView;", "generic": "mage.view.SimpleCardsView" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.ManaPoolView", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "black", "code": "I", "sig": null, "generic": "int" },
+        { "name": "blue", "code": "I", "sig": null, "generic": "int" },
+        { "name": "colorless", "code": "I", "sig": null, "generic": "int" },
+        { "name": "green", "code": "I", "sig": null, "generic": "int" },
+        { "name": "red", "code": "I", "sig": null, "generic": "int" },
+        { "name": "white", "code": "I", "sig": null, "generic": "int" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.MatchView", "suid": -294697495608883183, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "isTournament", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "rated", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "replayAvailable", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "deckType", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "endTime", "code": "L", "sig": "Ljava/util/Date;", "generic": "java.util.Date" },
+        { "name": "gameType", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "games", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.util.UUID>" },
+        { "name": "matchId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "matchName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "players", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "result", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "startTime", "code": "L", "sig": "Ljava/util/Date;", "generic": "java.util.Date" },
+        { "name": "tableId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.MutateView", "suid": 1, "flags": 2, "super": "mage.view.CardsView", "genericSuper": "mage.view.CardsView", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "id", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.PermanentView", "suid": 1, "flags": 2, "super": "mage.view.CardView", "genericSuper": "mage.view.CardView", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "attachedControllerDiffers", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "attachedToPermanent", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "cloaked", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "controlled", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "copy", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "damage", "code": "I", "sig": null, "generic": "int" },
+        { "name": "disguised", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "flipped", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "manifested", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "morphed", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "mutated", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "phasedIn", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "summoningSickness", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "tapped", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "attachedTo", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "attachments", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.util.UUID>" },
+        { "name": "mutateView", "code": "L", "sig": "Lmage/view/MutateView;", "generic": "mage.view.MutateView" },
+        { "name": "nameController", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "nameOwner", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "original", "code": "L", "sig": "Lmage/view/CardView;", "generic": "mage.view.CardView" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.PlaneView", "suid": 3075486074834033910, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "imageNumber", "code": "I", "sig": null, "generic": "int" },
+        { "name": "expansionSetCode", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "id", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "imageFileName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "playableStats", "code": "L", "sig": "Lmage/players/PlayableObjectStats;", "generic": "mage.players.PlayableObjectStats" },
+        { "name": "rules", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.lang.String>" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.PlayerView", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "bufferTimeLeft", "code": "I", "sig": null, "generic": "int" },
+        { "name": "controlled", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "handCount", "code": "I", "sig": null, "generic": "int" },
+        { "name": "hasLeft", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "hasPriority", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "initiative", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "isActive", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "isHuman", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "libraryCount", "code": "I", "sig": null, "generic": "int" },
+        { "name": "life", "code": "I", "sig": null, "generic": "int" },
+        { "name": "monarch", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "passedAllTurns", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "passedTurn", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "passedUntilEndOfTurn", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "passedUntilEndStepBeforeMyTurn", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "passedUntilNextMain", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "passedUntilStackResolved", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "priorityTimeLeftSecs", "code": "I", "sig": null, "generic": "int" },
+        { "name": "priorityTimeSavedTimeMs", "code": "J", "sig": null, "generic": "long" },
+        { "name": "statesSavedSize", "code": "I", "sig": null, "generic": "int" },
+        { "name": "timerActive", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "wins", "code": "I", "sig": null, "generic": "int" },
+        { "name": "winsNeeded", "code": "I", "sig": null, "generic": "int" },
+        { "name": "attachments", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.util.UUID>" },
+        { "name": "battlefield", "code": "L", "sig": "Ljava/util/Map;", "generic": "java.util.Map<java.util.UUID, mage.view.PermanentView>" },
+        { "name": "commandList", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.view.CommandObjectView>" },
+        { "name": "counters", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.view.CounterView>" },
+        { "name": "designationNames", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.lang.String>" },
+        { "name": "exile", "code": "L", "sig": "Lmage/view/CardsView;", "generic": "mage.view.CardsView" },
+        { "name": "graveyard", "code": "L", "sig": "Lmage/view/CardsView;", "generic": "mage.view.CardsView" },
+        { "name": "helperCards", "code": "L", "sig": "Lmage/view/CardsView;", "generic": "mage.view.CardsView" },
+        { "name": "manaPool", "code": "L", "sig": "Lmage/view/ManaPoolView;", "generic": "mage.view.ManaPoolView" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "playerId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "sideboard", "code": "L", "sig": "Lmage/view/CardsView;", "generic": "mage.view.CardsView" },
+        { "name": "topCard", "code": "L", "sig": "Lmage/view/CardView;", "generic": "mage.view.CardView" },
+        { "name": "userData", "code": "L", "sig": "Lmage/players/net/UserData;", "generic": "mage.players.net.UserData" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.RevealedView", "suid": 3142463999713734089, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "cards", "code": "L", "sig": "Lmage/view/CardsView;", "generic": "mage.view.CardsView" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.RoomUsersView", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "numberActiveGames", "code": "I", "sig": null, "generic": "int" },
+        { "name": "numberGameThreads", "code": "I", "sig": null, "generic": "int" },
+        { "name": "numberMaxGames", "code": "I", "sig": null, "generic": "int" },
+        { "name": "usersView", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.view.UsersView>" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.RoundView", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "games", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.view.TournamentGameView>" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.SeatView", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "constructedRating", "code": "I", "sig": null, "generic": "int" },
+        { "name": "generalRating", "code": "I", "sig": null, "generic": "int" },
+        { "name": "limitedRating", "code": "I", "sig": null, "generic": "int" },
+        { "name": "flagName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "history", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "playerId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "playerName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "playerType", "code": "L", "sig": "Lmage/players/PlayerType;", "generic": "mage.players.PlayerType" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.SimpleCardView", "suid": -7153408484438865514, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "gameObject", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "isChoosable", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "isSelected", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "usesVariousArt", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "cardNumber", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "expansionSetCode", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "id", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "playableStats", "code": "L", "sig": "Lmage/players/PlayableObjectStats;", "generic": "mage.players.PlayableObjectStats" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.SimpleCardsView", "suid": 7171325994869017618, "flags": 2, "super": "java.util.LinkedHashMap", "genericSuper": "java.util.LinkedHashMap<java.util.UUID, mage.view.SimpleCardView>", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.StackAbilityView", "suid": 1, "flags": 2, "super": "mage.view.CardView", "genericSuper": "mage.view.CardView", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "sourceCard", "code": "L", "sig": "Lmage/view/CardView;", "generic": "mage.view.CardView" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.TableClientMessage", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "flag", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "time", "code": "I", "sig": null, "generic": "int" },
+        { "name": "currentTableId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "deck", "code": "L", "sig": "Lmage/view/DeckView;", "generic": "mage.view.DeckView" },
+        { "name": "gameId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "parentTableId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "playerId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "roomId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.TableView", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "isTournament", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "limited", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "passworded", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "rated", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "spectatorsAllowed", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "additionalInfoFull", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "additionalInfoShort", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "controllerName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "createTime", "code": "L", "sig": "Ljava/util/Date;", "generic": "java.util.Date" },
+        { "name": "deckType", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "gameType", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "games", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<java.util.UUID>" },
+        { "name": "minimumRating", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "quitRatio", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "seats", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.view.SeatView>" },
+        { "name": "seatsInfo", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "skillLevel", "code": "L", "sig": "Lmage/constants/SkillLevel;", "generic": "mage.constants.SkillLevel" },
+        { "name": "tableId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "tableName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "tableState", "code": "L", "sig": "Lmage/constants/TableState;", "generic": "mage.constants.TableState" },
+        { "name": "tableStateText", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.TournamentGameView", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "roundNum", "code": "I", "sig": null, "generic": "int" },
+        { "name": "gameId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "matchId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "players", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "result", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "state", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "tableId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.TournamentPlayerView", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "points", "code": "I", "sig": null, "generic": "int" },
+        { "name": "quit", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "flagName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "history", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "results", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "state", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.TournamentTypeView", "suid": 2, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "cubeBooster", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "draft", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "elimination", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "jumpstart", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "limited", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "maxPlayers", "code": "I", "sig": null, "generic": "int" },
+        { "name": "minPlayers", "code": "I", "sig": null, "generic": "int" },
+        { "name": "numBoosters", "code": "I", "sig": null, "generic": "int" },
+        { "name": "random", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "reshuffled", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "richMan", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "name", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.TournamentView", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "constructionTime", "code": "I", "sig": null, "generic": "int" },
+        { "name": "watchingAllowed", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "endTime", "code": "L", "sig": "Ljava/util/Date;", "generic": "java.util.Date" },
+        { "name": "players", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.view.TournamentPlayerView>" },
+        { "name": "rounds", "code": "L", "sig": "Ljava/util/List;", "generic": "java.util.List<mage.view.RoundView>" },
+        { "name": "runningInfo", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "serverTime", "code": "L", "sig": "Ljava/util/Date;", "generic": "java.util.Date" },
+        { "name": "startTime", "code": "L", "sig": "Ljava/util/Date;", "generic": "java.util.Date" },
+        { "name": "stepStartTime", "code": "L", "sig": "Ljava/util/Date;", "generic": "java.util.Date" },
+        { "name": "tournamentName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "tournamentState", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "tournamentType", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.UserDataView", "suid": -5119813498041226921, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "askMoveToGraveOrder", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "avatarId", "code": "I", "sig": null, "generic": "int" },
+        { "name": "confirmEmptyManaPool", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "userGroup", "code": "I", "sig": null, "generic": "int" },
+        { "name": "flagName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "userSkipPrioritySteps", "code": "L", "sig": "Lmage/players/net/UserSkipPrioritySteps;", "generic": "mage.players.net.UserSkipPrioritySteps" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.UserRequestMessage", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "windowSizeRatio", "code": "D", "sig": null, "generic": "double" },
+        { "name": "button1Action", "code": "L", "sig": "Lmage/constants/PlayerAction;", "generic": "mage.constants.PlayerAction" },
+        { "name": "button1Text", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "button2Action", "code": "L", "sig": "Lmage/constants/PlayerAction;", "generic": "mage.constants.PlayerAction" },
+        { "name": "button2Text", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "button3Action", "code": "L", "sig": "Lmage/constants/PlayerAction;", "generic": "mage.constants.PlayerAction" },
+        { "name": "button3Text", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "gameId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "matchId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "message", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "relatedUserId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "relatedUserName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "roomId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "tableId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" },
+        { "name": "title", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "tournamentId", "code": "L", "sig": "Ljava/util/UUID;", "generic": "java.util.UUID" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.UserView", "suid": 8983019573945140721, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "clientVersion", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "email", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "gameInfo", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "host", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "lastActivity", "code": "L", "sig": "Ljava/util/Date;", "generic": "java.util.Date" },
+        { "name": "muteChatUntil", "code": "L", "sig": "Ljava/util/Date;", "generic": "java.util.Date" },
+        { "name": "sessionId", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "timeConnected", "code": "L", "sig": "Ljava/util/Date;", "generic": "java.util.Date" },
+        { "name": "userIdStr", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "userName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "userState", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "mage.view.UsersView", "suid": 1, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "constructedRating", "code": "I", "sig": null, "generic": "int" },
+        { "name": "generalRating", "code": "I", "sig": null, "generic": "int" },
+        { "name": "limitedRating", "code": "I", "sig": null, "generic": "int" },
+        { "name": "matchQuitRatio", "code": "I", "sig": null, "generic": "int" },
+        { "name": "tourneyQuitRatio", "code": "I", "sig": null, "generic": "int" },
+        { "name": "flagName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "infoGames", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "infoPing", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "matchHistory", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "tourneyHistory", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "userName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "org.jboss.remoting.Home", "suid": 8267821565540095027, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "port", "code": "I", "sig": null, "generic": "int" },
+        { "name": "host", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "org.jboss.remoting.InvocationRequest", "suid": -6719842238864057289, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "arg", "code": "L", "sig": "Ljava/lang/Object;", "generic": "java.lang.Object" },
+        { "name": "locator", "code": "L", "sig": "Lorg/jboss/remoting/InvokerLocator;", "generic": "org.jboss.remoting.InvokerLocator" },
+        { "name": "requestPayload", "code": "L", "sig": "Ljava/util/Map;", "generic": "java.util.Map" },
+        { "name": "returnPayload", "code": "L", "sig": "Ljava/util/Map;", "generic": "java.util.Map" },
+        { "name": "sessionId", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "subsystem", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "org.jboss.remoting.InvocationResponse", "suid": 1324503813652865685, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "isException", "code": "Z", "sig": null, "generic": "boolean" },
+        { "name": "payload", "code": "L", "sig": "Ljava/util/Map;", "generic": "java.util.Map" },
+        { "name": "result", "code": "L", "sig": "Ljava/lang/Object;", "generic": "java.lang.Object" },
+        { "name": "sessionId", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "org.jboss.remoting.InvokerLocator", "suid": -4977622166779282521, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "port", "code": "I", "sig": null, "generic": "int" },
+        { "name": "connectHomes", "code": "L", "sig": "Ljava/util/ArrayList;", "generic": "java.util.ArrayList" },
+        { "name": "homeInUse", "code": "L", "sig": "Lorg/jboss/remoting/Home;", "generic": "org.jboss.remoting.Home" },
+        { "name": "homes", "code": "L", "sig": "Ljava/util/ArrayList;", "generic": "java.util.ArrayList" },
+        { "name": "host", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "originalURL", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "parameters", "code": "L", "sig": "Ljava/util/Map;", "generic": "java.util.Map" },
+        { "name": "path", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "protocol", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "query", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "uri", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "org.jboss.remoting.callback.Callback", "suid": -9196653590434634454, "flags": 2, "super": "org.jboss.remoting.InvocationRequest", "genericSuper": "org.jboss.remoting.InvocationRequest", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "org.jboss.remoting.invocation.InternalInvocation", "suid": 2629656457294678240, "flags": 2, "super": "org.jboss.remoting.invocation.RemoteInvocation", "genericSuper": "org.jboss.remoting.invocation.RemoteInvocation", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "org.jboss.remoting.invocation.NameBasedInvocation", "suid": -6507163932605308471, "flags": 2, "super": "org.jboss.remoting.invocation.RemoteInvocation", "genericSuper": "org.jboss.remoting.invocation.RemoteInvocation", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "sig", "code": "[", "sig": "[Ljava/lang/String;", "generic": "java.lang.String[]" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "org.jboss.remoting.invocation.OnewayInvocation", "suid": -5957766205400999538, "flags": 2, "super": "org.jboss.remoting.invocation.RemoteInvocation", "genericSuper": "org.jboss.remoting.invocation.RemoteInvocation", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false },
+    { "name": "org.jboss.remoting.invocation.RemoteInvocation", "suid": -5420149048705763388, "flags": 2, "super": null, "genericSuper": "java.lang.Object", "abstract": false, "enum": false, "externalizable": false, "array": false, "fields": [
+        { "name": "methodName", "code": "L", "sig": "Ljava/lang/String;", "generic": "java.lang.String" },
+        { "name": "params", "code": "[", "sig": "[Ljava/lang/Object;", "generic": "java.lang.Object[]" }
+      ], "enumConstants": null, "hasWriteObject": false, "hasReadObject": false, "hasWriteReplace": false, "hasReadResolve": false }
+  ],
+  "mageServer": [
+    { "name": "adminActivateUser", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "boolean", "generic": "boolean" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "adminDisconnectUser", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "adminEndUserSession", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "adminGetUsers", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "java.util.List", "returnsGeneric": "java.util.List<mage.view.UserView>", "throws": ["mage.MageException"] },
+    { "name": "adminLockUser", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "long", "generic": "long" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "adminMuteUser", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "long", "generic": "long" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "adminSendBroadcastMessage", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "adminTableRemove", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "adminToggleActivateUser", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "authRegister", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "boolean", "returnsGeneric": "boolean", "throws": ["mage.MageException"] },
+    { "name": "authResetPassword", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "boolean", "returnsGeneric": "boolean", "throws": ["mage.MageException"] },
+    { "name": "authSendTokenToEmail", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "boolean", "returnsGeneric": "boolean", "throws": ["mage.MageException"] },
+    { "name": "chatFindByGame", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "java.util.UUID", "returnsGeneric": "java.util.UUID", "throws": ["mage.MageException"] },
+    { "name": "chatFindByRoom", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "java.util.UUID", "returnsGeneric": "java.util.UUID", "throws": ["mage.MageException"] },
+    { "name": "chatFindByTable", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "java.util.UUID", "returnsGeneric": "java.util.UUID", "throws": ["mage.MageException"] },
+    { "name": "chatFindByTournament", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "java.util.UUID", "returnsGeneric": "java.util.UUID", "throws": ["mage.MageException"] },
+    { "name": "chatJoin", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "chatLeave", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "chatSendMessage", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "cheatShow", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "connectAdmin", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "mage.utils.MageVersion", "generic": "mage.utils.MageVersion" }
+      ], "returns": "boolean", "returnsGeneric": "boolean", "throws": ["mage.MageException"] },
+    { "name": "connectSetUserData", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "mage.players.net.UserData", "generic": "mage.players.net.UserData" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "boolean", "returnsGeneric": "boolean", "throws": ["mage.MageException"] },
+    { "name": "connectUser", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "mage.utils.MageVersion", "generic": "mage.utils.MageVersion" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "boolean", "returnsGeneric": "boolean", "throws": ["mage.MageException"] },
+    { "name": "deckSave", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "mage.cards.decks.DeckCardLists", "generic": "mage.cards.decks.DeckCardLists" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException", "mage.game.GameException"] },
+    { "name": "deckSubmit", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "mage.cards.decks.DeckCardLists", "generic": "mage.cards.decks.DeckCardLists" }
+      ], "returns": "boolean", "returnsGeneric": "boolean", "throws": ["mage.MageException", "mage.game.GameException"] },
+    { "name": "draftJoin", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "draftQuit", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "draftSetBoosterLoaded", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "gameJoin", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "gameWatchStart", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "boolean", "returnsGeneric": "boolean", "throws": ["mage.MageException"] },
+    { "name": "gameWatchStop", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "getServerState", "params": [], "returns": "mage.interfaces.ServerState", "returnsGeneric": "mage.interfaces.ServerState", "throws": ["mage.MageException"] },
+    { "name": "matchQuit", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "matchStart", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "boolean", "returnsGeneric": "boolean", "throws": ["mage.MageException"] },
+    { "name": "ping", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "boolean", "returnsGeneric": "boolean", "throws": ["mage.MageException"] },
+    { "name": "replayInit", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "replayNext", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "replayPrevious", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "replaySkipForward", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "int", "generic": "int" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "replayStart", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "replayStop", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "roomCreateTable", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "mage.game.match.MatchOptions", "generic": "mage.game.match.MatchOptions" }
+      ], "returns": "mage.view.TableView", "returnsGeneric": "mage.view.TableView", "throws": ["mage.MageException"] },
+    { "name": "roomCreateTournament", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "mage.game.tournament.TournamentOptions", "generic": "mage.game.tournament.TournamentOptions" }
+      ], "returns": "mage.view.TableView", "returnsGeneric": "mage.view.TableView", "throws": ["mage.MageException"] },
+    { "name": "roomGetAllTables", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "java.util.List", "returnsGeneric": "java.util.List<mage.view.TableView>", "throws": ["mage.MageException"] },
+    { "name": "roomGetFinishedMatches", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "java.util.List", "returnsGeneric": "java.util.List<mage.view.MatchView>", "throws": ["mage.MageException"] },
+    { "name": "roomGetTableById", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "mage.view.TableView", "returnsGeneric": "mage.view.TableView", "throws": ["mage.MageException"] },
+    { "name": "roomGetUsers", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "java.util.List", "returnsGeneric": "java.util.List<mage.view.RoomUsersView>", "throws": ["mage.MageException"] },
+    { "name": "roomJoinTable", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "mage.players.PlayerType", "generic": "mage.players.PlayerType" },
+        { "type": "int", "generic": "int" },
+        { "type": "mage.cards.decks.DeckCardLists", "generic": "mage.cards.decks.DeckCardLists" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "boolean", "returnsGeneric": "boolean", "throws": ["mage.MageException", "mage.game.GameException"] },
+    { "name": "roomJoinTournament", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "mage.players.PlayerType", "generic": "mage.players.PlayerType" },
+        { "type": "int", "generic": "int" },
+        { "type": "mage.cards.decks.DeckCardLists", "generic": "mage.cards.decks.DeckCardLists" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "boolean", "returnsGeneric": "boolean", "throws": ["mage.MageException", "mage.game.GameException"] },
+    { "name": "roomLeaveTableOrTournament", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "boolean", "returnsGeneric": "boolean", "throws": ["mage.MageException"] },
+    { "name": "roomWatchTable", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "boolean", "returnsGeneric": "boolean", "throws": ["mage.MageException"] },
+    { "name": "roomWatchTournament", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "boolean", "returnsGeneric": "boolean", "throws": ["mage.MageException"] },
+    { "name": "sendDraftCardMark", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "sendDraftCardPick", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.util.Set", "generic": "java.util.Set<java.util.UUID>" }
+      ], "returns": "mage.view.DraftPickView", "returnsGeneric": "mage.view.DraftPickView", "throws": ["mage.MageException"] },
+    { "name": "sendPlayerAction", "params": [
+        { "type": "mage.constants.PlayerAction", "generic": "mage.constants.PlayerAction" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.Object", "generic": "java.lang.Object" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "sendPlayerBoolean", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.Boolean", "generic": "java.lang.Boolean" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "sendPlayerInteger", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.Integer", "generic": "java.lang.Integer" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "sendPlayerManaType", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "mage.constants.ManaType", "generic": "mage.constants.ManaType" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "sendPlayerString", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "sendPlayerUUID", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "serverAddFeedbackMessage", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "serverGetMainRoomId", "params": [], "returns": "java.util.UUID", "returnsGeneric": "java.util.UUID", "throws": ["mage.MageException"] },
+    { "name": "serverGetPromotionMessages", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "java.lang.Object", "returnsGeneric": "java.lang.Object", "throws": ["mage.MageException"] },
+    { "name": "tableIsOwner", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "boolean", "returnsGeneric": "boolean", "throws": ["mage.MageException"] },
+    { "name": "tableRemove", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "tableSwapSeats", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "int", "generic": "int" },
+        { "type": "int", "generic": "int" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "tournamentFindById", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "mage.view.TournamentView", "returnsGeneric": "mage.view.TournamentView", "throws": ["mage.MageException"] },
+    { "name": "tournamentJoin", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "tournamentQuit", "params": [
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.lang.String", "generic": "java.lang.String" }
+      ], "returns": "void", "returnsGeneric": "void", "throws": ["mage.MageException"] },
+    { "name": "tournamentStart", "params": [
+        { "type": "java.lang.String", "generic": "java.lang.String" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" },
+        { "type": "java.util.UUID", "generic": "java.util.UUID" }
+      ], "returns": "boolean", "returnsGeneric": "boolean", "throws": ["mage.MageException"] }
+  ],
+  "callbackMethods": [
+    { "name": "CHATMESSAGE", "type": "MESSAGE", "code": "chatMessage", "dataClass": "mage.view.ChatMessage" },
+    { "name": "SHOW_USERMESSAGE", "type": "MESSAGE", "code": "showUserMessage", "dataClass": "java.util.List<java.lang.String>" },
+    { "name": "SERVER_MESSAGE", "type": "MESSAGE", "code": "serverMessage", "dataClass": "mage.view.ChatMessage" },
+    { "name": "JOINED_TABLE", "type": "TABLE_CHANGE", "code": "joinedTable", "dataClass": "mage.view.TableClientMessage" },
+    { "name": "START_TOURNAMENT", "type": "TABLE_CHANGE", "code": "startTournament", "dataClass": "mage.view.TableClientMessage" },
+    { "name": "TOURNAMENT_INIT", "type": "TABLE_CHANGE", "code": "tournamentInit", "dataClass": null },
+    { "name": "TOURNAMENT_UPDATE", "type": "UPDATE", "code": "tournamentUpdate", "dataClass": null },
+    { "name": "TOURNAMENT_OVER", "type": "TABLE_CHANGE", "code": "tournamentOver", "dataClass": null },
+    { "name": "START_DRAFT", "type": "TABLE_CHANGE", "code": "startDraft", "dataClass": "mage.view.TableClientMessage" },
+    { "name": "SIDEBOARD", "type": "TABLE_CHANGE", "code": "sideboard", "dataClass": "mage.view.TableClientMessage" },
+    { "name": "CONSTRUCT", "type": "TABLE_CHANGE", "code": "construct", "dataClass": "mage.view.TableClientMessage" },
+    { "name": "DRAFT_OVER", "type": "TABLE_CHANGE", "code": "draftOver", "dataClass": null },
+    { "name": "DRAFT_INIT", "type": "TABLE_CHANGE", "code": "draftInit", "dataClass": "mage.view.DraftClientMessage" },
+    { "name": "DRAFT_PICK", "type": "TABLE_CHANGE", "code": "draftPick", "dataClass": "mage.view.DraftClientMessage" },
+    { "name": "DRAFT_UPDATE", "type": "TABLE_CHANGE", "code": "draftUpdate", "dataClass": "mage.view.DraftClientMessage" },
+    { "name": "SHOW_TOURNAMENT", "type": "TABLE_CHANGE", "code": "showTournament", "dataClass": "mage.view.TableClientMessage" },
+    { "name": "WATCHGAME", "type": "TABLE_CHANGE", "code": "watchGame", "dataClass": "mage.view.TableClientMessage" },
+    { "name": "VIEW_LIMITED_DECK", "type": "MESSAGE", "code": "viewLimitedDeck", "dataClass": "mage.view.TableClientMessage" },
+    { "name": "VIEW_SIDEBOARD", "type": "MESSAGE", "code": "viewSideboard", "dataClass": "mage.view.TableClientMessage" },
+    { "name": "USER_REQUEST_DIALOG", "type": "DIALOG", "code": "userRequestDialog", "dataClass": "mage.view.UserRequestMessage" },
+    { "name": "GAME_REDRAW_GUI", "type": "CLIENT_SIDE_EVENT", "code": "gameRedrawGUI", "dataClass": null },
+    { "name": "START_GAME", "type": "TABLE_CHANGE", "code": "startGame", "dataClass": "mage.view.TableClientMessage" },
+    { "name": "GAME_INIT", "type": "TABLE_CHANGE", "code": "gameInit", "dataClass": "mage.view.GameView" },
+    { "name": "GAME_UPDATE_AND_INFORM", "type": "UPDATE", "code": "gameInform", "dataClass": "mage.view.GameClientMessage" },
+    { "name": "GAME_INFORM_PERSONAL", "type": "MESSAGE", "code": "gameInformPersonal", "dataClass": "mage.view.GameClientMessage" },
+    { "name": "GAME_ERROR", "type": "MESSAGE", "code": "gameError", "dataClass": "java.lang.String" },
+    { "name": "GAME_UPDATE", "type": "UPDATE", "code": "gameUpdate", "dataClass": "mage.view.GameView" },
+    { "name": "GAME_TARGET", "type": "DIALOG", "code": "gameTarget", "dataClass": "mage.view.GameClientMessage" },
+    { "name": "GAME_CHOOSE_ABILITY", "type": "DIALOG", "code": "gameChooseAbility", "dataClass": "mage.view.AbilityPickerView" },
+    { "name": "GAME_CHOOSE_PILE", "type": "DIALOG", "code": "gameChoosePile", "dataClass": "mage.view.GameClientMessage" },
+    { "name": "GAME_CHOOSE_CHOICE", "type": "DIALOG", "code": "gameChooseChoice", "dataClass": "mage.view.GameClientMessage" },
+    { "name": "GAME_ASK", "type": "DIALOG", "code": "gameAsk", "dataClass": "mage.view.GameClientMessage" },
+    { "name": "GAME_SELECT", "type": "DIALOG", "code": "gameSelect", "dataClass": "mage.view.GameClientMessage" },
+    { "name": "GAME_PLAY_MANA", "type": "DIALOG", "code": "gamePlayMana", "dataClass": "mage.view.GameClientMessage" },
+    { "name": "GAME_PLAY_XMANA", "type": "DIALOG", "code": "gamePlayXMana", "dataClass": "mage.view.GameClientMessage" },
+    { "name": "GAME_GET_AMOUNT", "type": "DIALOG", "code": "gameSelectAmount", "dataClass": "mage.view.GameClientMessage" },
+    { "name": "GAME_GET_MULTI_AMOUNT", "type": "DIALOG", "code": "gameSelectMultiAmount", "dataClass": "mage.view.GameClientMessage" },
+    { "name": "GAME_OVER", "type": "TABLE_CHANGE", "code": "gameOver", "dataClass": "mage.view.GameClientMessage" },
+    { "name": "END_GAME_INFO", "type": "TABLE_CHANGE", "code": "endGameInfo", "dataClass": "mage.view.GameEndView" },
+    { "name": "REPLAY_GAME", "type": "TABLE_CHANGE", "code": "replayGame", "dataClass": null },
+    { "name": "REPLAY_INIT", "type": "TABLE_CHANGE", "code": "replayInit", "dataClass": "mage.view.GameView" },
+    { "name": "REPLAY_UPDATE", "type": "UPDATE", "code": "replayUpdate", "dataClass": "mage.view.GameView" },
+    { "name": "REPLAY_DONE", "type": "TABLE_CHANGE", "code": "replayDone", "dataClass": "java.lang.String" }
+  ],
+  "skipped": {
+    "java.io.Serializable": "interface",
+    "java.lang.Object": "not serializable",
+    "java.util.AbstractList": "not serializable",
+    "java.util.AbstractMap": "not serializable",
+    "java.util.AbstractQueue": "not serializable",
+    "java.util.AbstractSequentialList": "not serializable",
+    "java.util.AbstractSet": "not serializable",
+    "java.util.Collection": "interface",
+    "java.util.Comparator": "interface",
+    "java.util.Dictionary": "not serializable",
+    "java.util.List": "interface",
+    "java.util.Map": "interface",
+    "java.util.Set": "interface",
+    "mage.abilities.icon.CardIcon": "interface",
+    "mage.cards.Card": "interface",
+    "mage.cards.decks.DeckCardLayout": "not serializable",
+    "mage.choices.Choice": "interface",
+    "mage.game.draft.DraftCube": "not serializable",
+    "mage.view.CardView$1": "not serializable",
+    "mage.view.CardsView$1": "not serializable",
+    "mage.view.CommandObjectView": "interface",
+    "mage.view.SelectableObjectView": "interface",
+    "mage.view.TableView$1": "not serializable"
+  },
+  "errors": {}
+}

@@ -1,0 +1,16 @@
+[package]
+name = "xmage-proto"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+javaser.workspace = true
+uuid.workspace = true
+# only used by the `xmage-proto-gen` codegen binary
+serde.workspace = true
+serde_json.workspace = true
+
+[[bin]]
+name = "xmage-proto-gen"
+path = "src/bin/xmage-proto-gen.rs"
