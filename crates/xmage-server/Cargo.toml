@@ -1,0 +1,22 @@
+[package]
+name = "xmage-server"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+javaser.workspace = true
+jboss-remoting.workspace = true
+xmage-proto.workspace = true
+xmage-config.workspace = true
+xmage-plugin-api.workspace = true
+anyhow.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+uuid.workspace = true
+parking_lot.workspace = true
+clap.workspace = true
+
+[dev-dependencies]
+# examples/profile_flag.rs: end-to-end check with the real client.
+xmage-client-core.workspace = true
