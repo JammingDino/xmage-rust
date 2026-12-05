@@ -1,0 +1,28 @@
+[package]
+name = "xmage-gpui"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+# GPUI from crates.io (Zed's UI framework).
+gpui = "0.2.2"
+xmage-client-core.workspace = true
+# Card index and card images (the Java client's per-set zips).
+xmage-cards.workspace = true
+# Decode card jpgs into GPUI images off the UI thread (same major as gpui's own `image`).
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+xmage-config.workspace = true
+xmage-plugin-api.workspace = true
+anyhow.workspace = true
+uuid.workspace = true
+crossbeam-channel.workspace = true
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+serde.workspace = true
+toml.workspace = true
+tracing.workspace = true
+# Passwords live in the OS credential store (Windows Credential Manager), never in client.toml.
+keyring = { version = "3", features = ["windows-native", "apple-native"] }
+
+[build-dependencies]
+embed-resource = "3"
