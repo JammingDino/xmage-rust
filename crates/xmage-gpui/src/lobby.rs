@@ -615,7 +615,7 @@ impl LobbyView {
         let cell = |text: SharedString, w: Option<f32>| {
             let d = div().overflow_hidden().whitespace_nowrap().text_ellipsis().pr_2();
             match w {
-                Some(w) => d.flex_none().w(px(w)),
+                Some(w) => d.flex_none().w(crate::game::view::tp(w)),
                 None => d.flex_1().min_w_0(),
             }
             .child(text)
@@ -675,7 +675,7 @@ impl LobbyView {
                 .child(cell(owner, cols[3].1))
                 .child(cell(t.seats.clone().into(), cols[4].1))
                 .child(cell(t.state.clone().into(), cols[5].1).text_color(state_colour))
-                .child(div().flex_none().w(px(64.)).when(t.running && t.spectators, |d| {
+                .child(div().flex_none().w(crate::game::view::tp(64.)).when(t.running && t.spectators, |d| {
                     d.child(
                         widgets::button(("row-watch", i), "Watch", Btn::Ghost, true)
                             .on_click(cx.listener(move |this, _, _, cx| {
@@ -755,9 +755,9 @@ impl LobbyView {
                         .when(u.name == me, |d| d.font_weight(FontWeight::SEMIBOLD))
                         .child(u.name.clone()),
                 )
-                .child(div().flex_none().w(px(70.)).overflow_hidden().whitespace_nowrap().text_ellipsis().text_xs().text_color(theme::muted()).child(u.games.clone()))
-                .child(div().flex_none().w(px(44.)).text_xs().text_color(theme::faint()).child(u.ping.clone()))
-                .child(div().flex_none().w(px(48.)).overflow_hidden().whitespace_nowrap().text_ellipsis().text_xs().text_color(theme::faint()).child(u.online.clone()))
+                .child(div().flex_none().w(crate::game::view::tp(70.)).overflow_hidden().whitespace_nowrap().text_ellipsis().text_xs().text_color(theme::muted()).child(u.games.clone()))
+                .child(div().flex_none().w(crate::game::view::tp(44.)).text_xs().text_color(theme::faint()).child(u.ping.clone()))
+                .child(div().flex_none().w(crate::game::view::tp(48.)).overflow_hidden().whitespace_nowrap().text_ellipsis().text_xs().text_color(theme::faint()).child(u.online.clone()))
         });
         div()
             .flex()
@@ -777,9 +777,9 @@ impl LobbyView {
                     .text_color(theme::faint())
                     .child(div().w(px(6.)))
                     .child(div().flex_1().child("Name"))
-                    .child(div().w(px(70.)).child("Games"))
-                    .child(div().w(px(44.)).child("Ping"))
-                    .child(div().w(px(48.)).child("Online")),
+                    .child(div().w(crate::game::view::tp(70.)).child("Games"))
+                    .child(div().w(crate::game::view::tp(44.)).child("Ping"))
+                    .child(div().w(crate::game::view::tp(48.)).child("Online")),
             )
             .child(widgets::scroll_area("users", &self.scrolls[1], div().children(rows)).flex_1().min_h_0())
     }
@@ -819,16 +819,17 @@ impl Render for LobbyView {
                             .child(div().flex_1().min_h_0().child(self.tables(cx)))
                             .child(
                                 div()
-                                    .h(px(300.))
+                                    .h(crate::game::view::tp(300.))
+                                    .w_full()
                                     .flex_none()
                                     .flex()
                                     .flex_col()
                                     .bg(theme::panel())
                                     .child(Self::panel_title("Lobby chat", self.state.chat.len()))
-                                    .child(div().flex_1().min_h_0().child(self.chat.clone())),
+                                    .child(div().flex_1().min_h_0().flex().flex_col().child(self.chat.clone())),
                             ),
                     )
-                    .child(div().w(px(280.)).flex_none().child(self.users())),
+                    .child(div().w(crate::game::view::tp(280.)).flex_none().child(self.users())),
             )
             .when_some(self.overlay.as_ref().map(|(o, _)| o.view()), |d, v| d.child(widgets::modal(v)))
             .into_any_element()

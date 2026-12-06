@@ -353,7 +353,7 @@ impl SettingsView {
                             .items_center()
                             .gap_1()
                             .child(widgets::button("avatar-down", "−", Btn::Secondary, true).on_click(cx.listener(|this, _, _, cx| this.step_avatar(-1, cx))))
-                            .child(div().w(px(56.)).child(self.avatar.clone()))
+                            .child(div().w(crate::game::view::tp(56.)).child(self.avatar.clone()))
                             .child(widgets::button("avatar-up", "+", Btn::Secondary, true).on_click(cx.listener(|this, _, _, cx| this.step_avatar(1, cx)))),
                     )),
             )
@@ -407,7 +407,7 @@ impl SettingsView {
                             .flex_row()
                             .gap_3()
                             .child(div().flex_1().child(widgets::field("PROXY HOST", self.proxy_host.clone())))
-                            .child(div().w(px(110.)).child(widgets::field("PORT", self.proxy_port.clone()))),
+                            .child(div().w(crate::game::view::tp(110.)).child(widgets::field("PORT", self.proxy_port.clone()))),
                     )
                     .child(
                         div()
@@ -439,7 +439,7 @@ impl SettingsView {
                 let sw = |c: u32| div().size(px(14.)).rounded_full().bg(gpui::rgb(c)).border_1().border_color(gpui::rgb(p.line));
                 div()
                     .id(("theme", i))
-                    .w(px(118.))
+                    .w(crate::game::view::tp(118.))
                     .flex()
                     .flex_col()
                     .gap_1()
@@ -494,7 +494,7 @@ impl SettingsView {
                         let s = this.draft.appearance.font_scale - 0.05;
                         this.set_font_scale(s, cx)
                     })))
-                    .child(div().w(px(48.)).text_sm().text_color(theme::text()).child(format!("{:.0}%", a.font_scale * 100.0)))
+                    .child(div().w(crate::game::view::tp(48.)).text_sm().text_color(theme::text()).child(format!("{:.0}%", a.font_scale * 100.0)))
                     .child(widgets::button("font-up", "A+", Btn::Secondary, true).on_click(cx.listener(|this, _, _, cx| {
                         let s = this.draft.appearance.font_scale + 0.05;
                         this.set_font_scale(s, cx)
@@ -609,13 +609,13 @@ impl SettingsView {
                 .flex_row()
                 .items_center()
                 .py(px(3.))
-                .child(div().w(px(150.)).text_sm().text_color(theme::text()).child(label))
-                .child(div().w(px(110.)).child(widgets::checkbox(("stop-you", i), "", y).on_click(cx.listener(move |this, _, _, cx| {
+                .child(div().w(crate::game::view::tp(150.)).text_sm().text_color(theme::text()).child(label))
+                .child(div().w(crate::game::view::tp(110.)).child(widgets::checkbox(("stop-you", i), "", y).on_click(cx.listener(move |this, _, _, cx| {
                     let v = get(&mut this.draft.game.your_turn);
                     *v = !*v;
                     cx.notify();
                 }))))
-                .child(div().w(px(110.)).child(widgets::checkbox(("stop-opp", i), "", t).on_click(cx.listener(move |this, _, _, cx| {
+                .child(div().w(crate::game::view::tp(110.)).child(widgets::checkbox(("stop-opp", i), "", t).on_click(cx.listener(move |this, _, _, cx| {
                     let v = get(&mut this.draft.game.opponent_turn);
                     *v = !*v;
                     cx.notify();
@@ -627,7 +627,7 @@ impl SettingsView {
                 .flex_row()
                 .gap_3()
                 .text_sm()
-                .child(div().w(px(44.)).font_weight(FontWeight::BOLD).text_color(theme::accent()).child(k.key()))
+                .child(div().w(crate::game::view::tp(44.)).font_weight(FontWeight::BOLD).text_color(theme::accent()).child(k.key()))
                 .child(div().flex_1().text_color(theme::muted()).child(k.help()))
         });
         div()
@@ -658,9 +658,9 @@ impl SettingsView {
                     .text_xs()
                     .font_weight(FontWeight::SEMIBOLD)
                     .text_color(theme::faint())
-                    .child(div().w(px(150.)).child("Step"))
-                    .child(div().w(px(110.)).child("Your turn"))
-                    .child(div().w(px(110.)).child("Opponents' turns")),
+                    .child(div().w(crate::game::view::tp(150.)).child("Step"))
+                    .child(div().w(crate::game::view::tp(110.)).child("Your turn"))
+                    .child(div().w(crate::game::view::tp(110.)).child("Opponents' turns")),
             )
             .children(grid)
             .child(section("TARGETS AND TRIGGERS"))
@@ -695,7 +695,7 @@ impl SettingsView {
                     .flex_row()
                     .gap_3()
                     .text_sm()
-                    .child(div().w(px(44.)).font_weight(FontWeight::BOLD).text_color(theme::accent()).child("F2"))
+                    .child(div().w(crate::game::view::tp(44.)).font_weight(FontWeight::BOLD).text_color(theme::accent()).child("F2"))
                     .child(div().flex_1().text_color(theme::muted()).child("OK / confirm (also Enter): the left button when shown, else the right one")),
             )
             .children(keys)
@@ -803,8 +803,8 @@ impl Render for SettingsView {
             None => "Saved to client.toml; passwords go to Windows Credential Manager".into(),
         };
         widgets::card()
-            .w(px(820.))
-            .h(px(600.))
+            .w(crate::game::view::tp(820.))
+            .h(crate::game::view::tp(600.))
             .max_h_full()
             .gap_0()
             .p_0()
@@ -826,7 +826,7 @@ impl Render for SettingsView {
                     .flex_row()
                     .flex_1()
                     .min_h_0()
-                    .child(div().w(px(170.)).flex_none().flex().flex_col().gap_1().p_3().border_r_1().border_color(theme::border()).children(tabs))
+                    .child(div().w(crate::game::view::tp(170.)).flex_none().flex().flex_col().gap_1().p_3().border_r_1().border_color(theme::border()).children(tabs))
                     // Profile and Chat fill the pane and scroll their own lists; the rest scroll whole.
                     .child(match self.tab {
                         Tab::Profile | Tab::Chat => div().p_6().child(content),

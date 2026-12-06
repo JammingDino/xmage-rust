@@ -163,13 +163,13 @@ fn set_card_scales(t: &crate::settings::TableSettings) {
 /// How much bigger the game draws on a big window: 1 at 1240×800 and below,
 /// up to 2.5. Cards (and what is written on them) grow by this; text and side
 /// panels by half as much ([`text_scale`]). Set each render from the window size.
-static UI_SCALE: AtomicU32 = AtomicU32::new(0x3f80_0000);
+pub(crate) static UI_SCALE: AtomicU32 = AtomicU32::new(0x3f80_0000);
 
 pub(crate) fn window_scale(size: gpui::Size<gpui::Pixels>) -> f32 {
     (f32::from(size.width) / 1240.).min(f32::from(size.height) / 800.).clamp(1., 2.5)
 }
 
-/// The rem multiplier while a game is on screen.
+/// The rem multiplier on a big window.
 pub(crate) fn text_scale(size: gpui::Size<gpui::Pixels>) -> f32 {
     1. + (window_scale(size) - 1.) * 0.5
 }
@@ -184,7 +184,7 @@ fn sp(v: f32) -> gpui::Pixels {
 }
 
 /// Pixels that grow with the text (panel widths, small labels).
-fn tp(v: f32) -> gpui::Pixels {
+pub(crate) fn tp(v: f32) -> gpui::Pixels {
     px(v * (1. + (ui() - 1.) * 0.5))
 }
 

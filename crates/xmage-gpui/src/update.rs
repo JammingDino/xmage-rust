@@ -312,7 +312,7 @@ pub fn banner(u: &Entity<Updater>, in_game: bool, cx: &App) -> Option<AnyElement
                 .child(div().font_weight(FontWeight::SEMIBOLD).child(format!("Downloading v{v}…")))
                 .child(
                     div()
-                        .w(px(180.))
+                        .w(crate::game::view::tp(180.))
                         .h(px(6.))
                         .rounded_full()
                         .bg(theme::panel_alt())
@@ -358,7 +358,7 @@ pub fn notes_panel(u: &Entity<Updater>, cx: &App) -> Option<AnyElement> {
             .absolute()
             .top(px(6.))
             .right(px(12.))
-            .w(px(420.))
+            .w(crate::game::view::tp(420.))
             .flex()
             .flex_col()
             .gap_2()
@@ -377,7 +377,7 @@ pub fn notes_panel(u: &Entity<Updater>, cx: &App) -> Option<AnyElement> {
                     .child(div().flex_1().font_weight(FontWeight::BOLD).child(format!("Release notes — v{}", offer.version)))
                     .child(small("update-notes-close", "Close", Btn::Ghost).on_click(move |_, _, cx| close.update(cx, |u, cx| u.toggle_notes(cx)))),
             )
-            .child(crate::widgets::scroll_area("update-notes-body", &s.notes_scroll, div().flex().flex_col().max_h(px(360.)).children(lines)))
+            .child(crate::widgets::scroll_area("update-notes-body", &s.notes_scroll, div().flex().flex_col().max_h(crate::game::view::tp(360.)).children(lines)))
             .into_any_element(),
     )
 }

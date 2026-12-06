@@ -145,7 +145,7 @@ pub fn select_menu(menu: Stateful<Div>, width: f32, items: Vec<AnyElement>) -> i
             menu.occlude()
                 .mt_1()
                 .w(px(width))
-                .max_h(px(320.))
+                .max_h(crate::game::view::tp(320.))
                 .overflow_y_scroll()
                 .flex()
                 .flex_col()

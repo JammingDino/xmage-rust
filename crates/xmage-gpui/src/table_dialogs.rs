@@ -470,7 +470,7 @@ impl NewTableDialog {
                     )),
             )
             .child(
-                widgets::scroll_area("seat-list", &self.seats_scroll, div().max_h(px(240.)).children(rows))
+                widgets::scroll_area("seat-list", &self.seats_scroll, div().max_h(crate::game::view::tp(240.)).children(rows))
                     .rounded_md()
                     .border_1()
                     .border_color(theme::border())
@@ -505,7 +505,7 @@ impl Render for NewTableDialog {
             .flex()
             .flex_col()
             .gap_4()
-            .w(px(360.))
+            .w(crate::game::view::tp(360.))
             .flex_none()
             .child(widgets::field("TABLE NAME", self.name.clone()))
             .child(widgets::field("GAME TYPE", self.select(Menu::GameType, "game-type", &gt, game_types, cx)))
@@ -589,7 +589,7 @@ impl Render for NewTableDialog {
             );
 
         widgets::card()
-            .w(px(900.))
+            .w(crate::game::view::tp(900.))
             .max_h_full()
             .child(widgets::title("New table", format!("Create a table in the main room of {}", self.session.server)))
             .child(div().flex().flex_row().gap_6().child(left).child(right))
@@ -692,7 +692,7 @@ impl Render for JoinTableDialog {
         let t = &self.table;
         let busy = self.busy;
         widgets::card()
-            .w(px(520.))
+            .w(crate::game::view::tp(520.))
             .child(widgets::title(format!("Join {}", t.name), format!("{} · {} · owner {} · seats {}", t.game_type, t.deck_type, t.owner, t.seats)))
             .child(widgets::field("DECK", self.deck.clone()))
             .when(t.passworded, |d| {

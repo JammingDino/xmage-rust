@@ -2,7 +2,7 @@
 //! RegisterUserDialog / ResetPasswordDialog. The server address, profile and
 //! proxy come from the connect screen.
 
-use gpui::{div, prelude::*, px, Context, Entity, EventEmitter, Focusable, SharedString, Window};
+use gpui::{div, prelude::*, Context, Entity, EventEmitter, Focusable, SharedString, Window};
 use xmage_client_core::{account, ConnectOptions};
 
 use crate::input::{Submitted, TextInput};
@@ -175,7 +175,7 @@ impl Render for AccountDialog {
             Step::ForgotReset => ("Forgot password", format!("Step 2 of 2 — set a new password on {}", self.server()), "Change password"),
         };
         let busy = self.busy;
-        let mut body = widgets::card().w(px(440.)).child(widgets::title(title, sub));
+        let mut body = widgets::card().w(crate::game::view::tp(440.)).child(widgets::title(title, sub));
         body = match self.step {
             Step::Register => body
                 .child(widgets::field("USERNAME", self.user.clone()))

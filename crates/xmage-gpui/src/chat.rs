@@ -192,11 +192,12 @@ impl Render for ChatPanel {
                 div()
                     .flex()
                     .flex_row()
+                    .w_full()
                     .gap_2()
                     .p_2()
                     .border_t_1()
                     .border_color(theme::border())
-                    .child(div().flex_1().child(self.input.clone()))
+                    .child(div().flex_1().flex().flex_col().child(self.input.clone()))
                     .child(
                         div()
                             .id("chat-send")

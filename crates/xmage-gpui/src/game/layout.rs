@@ -58,7 +58,6 @@ impl Render for GameScreen {
         }
         let t = crate::settings::shared().get().table.clone();
         super::set_card_scales(&t);
-        super::UI_SCALE.store(super::window_scale(window.viewport_size()).to_bits(), std::sync::atomic::Ordering::Relaxed);
         // Refilled while this frame paints; the arrows read it afterwards.
         self.spots.borrow_mut().clear();
         let arrows = self.model.state.view.as_ref().map(|v| super::super::combat::links(&v.combat)).unwrap_or_default();

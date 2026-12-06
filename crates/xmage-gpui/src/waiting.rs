@@ -190,11 +190,11 @@ impl Render for WaitingView {
                         .when(is_me, |d| d.font_weight(FontWeight::SEMIBOLD))
                         .child(if is_me { format!("{name} (you)") } else { name }),
                 )
-                .child(div().w(px(170.)).text_xs().text_color(theme::muted()).child(if empty { String::new() } else { s.kind.clone() }))
+                .child(div().w(crate::game::view::tp(170.)).text_xs().text_color(theme::muted()).child(if empty { String::new() } else { s.kind.clone() }))
         });
         let state_colour = if ready { theme::good() } else { theme::warn() };
         widgets::card()
-            .w(px(620.))
+            .w(crate::game::view::tp(620.))
             .child(
                 div()
                     .flex()
@@ -227,7 +227,7 @@ impl Render for WaitingView {
                             .font_weight(FontWeight::SEMIBOLD)
                             .text_color(theme::faint())
                             .child(div().flex_1().child(format!("SEATS  {taken}/{total}")))
-                            .child(div().w(px(170.)).child("TYPE")),
+                            .child(div().w(crate::game::view::tp(170.)).child("TYPE")),
                     )
                     .children(rows),
             )

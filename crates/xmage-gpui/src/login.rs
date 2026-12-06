@@ -375,7 +375,7 @@ impl LoginView {
         });
         let has_sel = self.selected.is_some();
         div()
-            .w(px(290.))
+            .w(crate::game::view::tp(290.))
             .flex_none()
             .flex()
             .flex_col()
@@ -449,7 +449,7 @@ impl LoginView {
                     .flex_row()
                     .gap_3()
                     .child(div().flex_1().child(widgets::field("HOST", self.host.clone())))
-                    .child(div().w(px(110.)).child(widgets::field("PORT", self.port.clone()))),
+                    .child(div().w(crate::game::view::tp(110.)).child(widgets::field("PORT", self.port.clone()))),
             )
             .child(
                 div()
@@ -510,7 +510,7 @@ impl LoginView {
                     .child(widgets::button("save", "Save", Btn::Secondary, !busy).when(!busy, |b| b.on_click(cx.listener(|this, _, _, cx| this.save(cx)))))
                     .child(
                         widgets::button("connect", if busy { "Connecting…" } else { "Connect" }, Btn::Primary, !busy)
-                            .min_w(px(120.))
+                            .min_w(crate::game::view::tp(120.))
                             .when(!busy, |b| b.on_click(cx.listener(|this, _, _, cx| this.connect(cx)))),
                     ),
             )
@@ -520,7 +520,7 @@ impl LoginView {
         let target = self.selected.and_then(|i| self.settings.servers.get(i)).map(|s| format!("{} ({})", s.display_name(), s.key())).unwrap_or_default();
         div().size_full().flex().items_center().justify_center().child(
             widgets::card()
-                .w(px(420.))
+                .w(crate::game::view::tp(420.))
                 .child(widgets::title("XMage", format!("Auto-connecting to {target}…")))
                 .child(div().text_sm().text_color(theme::muted()).child("Turn this off on the connect screen or in your saved server."))
                 .child(
@@ -561,9 +561,9 @@ impl Render for LoginView {
             .bg(theme::bg())
             .child(
                 div()
-                    .w(px(980.))
+                    .w(crate::game::view::tp(980.))
                     .max_w_full()
-                    .h(px(640.))
+                    .h(crate::game::view::tp(640.))
                     .max_h_full()
                     .flex()
                     .flex_row()
