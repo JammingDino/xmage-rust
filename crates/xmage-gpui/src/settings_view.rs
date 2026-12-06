@@ -64,6 +64,8 @@ pub struct SettingsView {
     busy: bool,
     /// Content pane of the tabs that scroll as a whole (all but Profile and Chat).
     scroll: ScrollHandle,
+    /// Flag list, ignore list.
+    list_scrolls: [ScrollHandle; 2],
 }
 
 impl EventEmitter<SettingsEvent> for SettingsView {}
@@ -113,6 +115,7 @@ impl SettingsView {
             status: None,
             busy: false,
             scroll: ScrollHandle::new(),
+            list_scrolls: Default::default(),
         };
         this.focus_tab(window, cx);
         this
@@ -355,18 +358,17 @@ impl SettingsView {
             )
             .child(widgets::field(format!("FLAG ({count} shown)"), self.flag_search.clone()))
             .child(
-                div()
-                    .id("flag-list")
-                    .flex_1()
-                    .min_h_0()
-                    .overflow_y_scroll()
-                    .rounded_md()
-                    .border_1()
-                    .border_color(theme::border())
-                    .bg(theme::field())
-                    .p_1()
-                    .children(rows)
-                    .when(count == 0, |d| d.child(div().p_4().text_sm().text_color(theme::faint()).child("No flag matches."))),
+                widgets::scroll_area(
+                    "flag-list",
+                    &self.list_scrolls[0],
+                    div().p_1().children(rows).when(count == 0, |d| d.child(div().p_4().text_sm().text_color(theme::faint()).child("No flag matches."))),
+                )
+                .flex_1()
+                .min_h_0()
+                .rounded_md()
+                .border_1()
+                .border_color(theme::border())
+                .bg(theme::field()),
             )
     }
 
@@ -721,17 +723,17 @@ impl SettingsView {
                     .child(widgets::button("ignore-add", "Ignore", Btn::Secondary, true).on_click(cx.listener(|this, _, _, cx| this.add_ignore(cx)))),
             )
             .child(
-                div()
-                    .id("ignore-list")
-                    .flex_1()
-                    .min_h_0()
-                    .overflow_y_scroll()
-                    .rounded_md()
-                    .border_1()
-                    .border_color(theme::border())
-                    .bg(theme::field())
-                    .children(rows)
-                    .when(empty, |d| d.child(div().p_4().text_sm().text_color(theme::faint()).child("Nobody is ignored on this server."))),
+                widgets::scroll_area(
+                    "ignore-list",
+                    &self.list_scrolls[1],
+                    div().children(rows).when(empty, |d| d.child(div().p_4().text_sm().text_color(theme::faint()).child("Nobody is ignored on this server."))),
+                )
+                .flex_1()
+                .min_h_0()
+                .rounded_md()
+                .border_1()
+                .border_color(theme::border())
+                .bg(theme::field()),
             )
             .child(div().text_xs().text_color(theme::faint()).child("In chat: /ignore <name>, /unignore <name>, /ignorelist. Ignored players' lines are hidden."))
     }

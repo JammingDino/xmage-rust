@@ -34,7 +34,7 @@ Short-term work, roughly in order.
 
 - [ ] Play a whole game through by hand (joining and watching are done): fan hover/drag-to-play, pile clicks, unread pill, ⟩ button, auto-skip in a live game, title bar buttons and snapping. Register/Forgot password against a server with mail enabled.
 - [x] Reconnect (2026-12-06): every started game stays live in the background (the Java server sends `GAME_INIT` once per reconnect, so a dropped screen can't be rebuilt). The first game shows; a "Your games" strip switches between the lobby and each game, named by table, with ● on games waiting on you. Verified against 17271 by reconnecting into two games.
-- [ ] Scrollbars elsewhere: `widgets::scroll_area` (thin thumb) is only used by the settings pane. The flag list, ignore list, lobby lists and game log still scroll with no visible cue.
+- [x] Scrollbars (2026-12-06): every scrolling list uses `widgets::scroll_area` (thin thumb, indicator only): settings, flag and ignore lists, lobby tables and users, chat, saved servers, seats, release notes, game log, board halves, stack, zone popup. Not the short select menus.
 - [ ] Exercise self-update install/swap end to end with a real release.
 
 ## Milestones

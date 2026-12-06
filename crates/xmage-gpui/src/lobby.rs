@@ -5,7 +5,7 @@ use std::sync::Arc;
 use std::time::Duration;
 
 use crossbeam_channel::Receiver;
-use gpui::{div, img, prelude::*, px, AnyView, Context, Entity, EventEmitter, Focusable, FontWeight, SharedString, Subscription, Task, Window};
+use gpui::{div, img, prelude::*, px, AnyView, Context, Entity, EventEmitter, Focusable, FontWeight, ScrollHandle, SharedString, Subscription, Task, Window};
 use uuid::Uuid;
 use xmage_client_core::Event;
 
@@ -87,6 +87,8 @@ pub struct LobbyView {
     games: Vec<(Uuid, Entity<GameScreen>, Subscription)>,
     /// The game that replaces the lobby; `None` shows the lobby.
     shown: Option<Uuid>,
+    /// Scrollbars: tables, users.
+    scrolls: [ScrollHandle; 2],
     _tasks: Vec<Task<()>>,
 }
 
@@ -138,6 +140,7 @@ impl LobbyView {
             notice: None,
             games: Vec::new(),
             shown: None,
+            scrolls: Default::default(),
             _tasks: vec![pump, refresh],
         };
         this.sync_chat(cx);
@@ -695,13 +698,13 @@ impl LobbyView {
             })
             .child(header)
             .child(
-                div()
-                    .id("tables")
-                    .flex_1()
-                    .min_h_0()
-                    .overflow_y_scroll()
-                    .children(rows)
-                    .when(empty, |d| d.child(div().p_6().text_sm().text_color(theme::faint()).child(empty_text))),
+                widgets::scroll_area(
+                    "tables",
+                    &self.scrolls[0],
+                    div().children(rows).when(empty, |d| d.child(div().p_6().text_sm().text_color(theme::faint()).child(empty_text))),
+                )
+                .flex_1()
+                .min_h_0(),
             )
             .when_some(self.state.last_refresh_error.clone(), |d, e| {
                 d.child(div().px_3().py_1().text_xs().text_color(theme::warn()).child(format!("Refresh failed: {e}")))
@@ -759,7 +762,7 @@ impl LobbyView {
                     .child(div().w(px(44.)).child("Ping"))
                     .child(div().w(px(48.)).child("Online")),
             )
-            .child(div().id("users").flex_1().min_h_0().overflow_y_scroll().children(rows))
+            .child(widgets::scroll_area("users", &self.scrolls[1], div().children(rows)).flex_1().min_h_0())
     }
 }
 

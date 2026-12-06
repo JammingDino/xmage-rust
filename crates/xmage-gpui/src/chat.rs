@@ -184,14 +184,9 @@ impl Render for ChatPanel {
             .size_full()
             .bg(theme::panel())
             .child(
-                div()
-                    .id("chat-log")
+                crate::widgets::scroll_area("chat-log", &self.scroll, div().py_1().children(self.lines.iter().map(|l| Self::line(l, timestamps))))
                     .flex_1()
-                    .min_h_0()
-                    .overflow_y_scroll()
-                    .track_scroll(&self.scroll)
-                    .py_1()
-                    .children(self.lines.iter().map(|l| Self::line(l, timestamps))),
+                    .min_h_0(),
             )
             .child(
                 div()

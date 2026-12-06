@@ -11,7 +11,7 @@ use std::sync::atomic::{AtomicBool, AtomicU64, Ordering};
 use std::sync::Arc;
 use std::time::Duration;
 
-use gpui::{div, prelude::*, px, AnyElement, App, Context, Entity, FontWeight, Global, SharedString};
+use gpui::{div, prelude::*, px, AnyElement, App, Context, Entity, FontWeight, Global, ScrollHandle, SharedString};
 
 use crate::theme;
 use crate::widgets::{self, Btn, Tone};
@@ -63,6 +63,7 @@ pub struct Updater {
     /// Result of the last manual check (Settings).
     pub manual_status: Option<(Tone, String)>,
     fake: bool,
+    notes_scroll: ScrollHandle,
 }
 
 struct UpdaterGlobal(Entity<Updater>);
@@ -70,7 +71,7 @@ impl Global for UpdaterGlobal {}
 
 /// Create the updater and, if updates are on (or faked), check once in the background.
 pub fn init(fake: bool, cx: &mut App) -> Entity<Updater> {
-    let u = cx.new(|_| Updater { offer: None, phase: Phase::Idle, dismissed: false, show_notes: false, manual_status: None, fake });
+    let u = cx.new(|_| Updater { offer: None, phase: Phase::Idle, dismissed: false, show_notes: false, manual_status: None, fake, notes_scroll: ScrollHandle::new() });
     cx.set_global(UpdaterGlobal(u.clone()));
     u.update(cx, |u, cx| {
         if fake {
@@ -376,7 +377,7 @@ pub fn notes_panel(u: &Entity<Updater>, cx: &App) -> Option<AnyElement> {
                     .child(div().flex_1().font_weight(FontWeight::BOLD).child(format!("Release notes — v{}", offer.version)))
                     .child(small("update-notes-close", "Close", Btn::Ghost).on_click(move |_, _, cx| close.update(cx, |u, cx| u.toggle_notes(cx)))),
             )
-            .child(div().id("update-notes-body").flex().flex_col().max_h(px(360.)).overflow_y_scroll().children(lines))
+            .child(crate::widgets::scroll_area("update-notes-body", &s.notes_scroll, div().flex().flex_col().max_h(px(360.)).children(lines)))
             .into_any_element(),
     )
 }

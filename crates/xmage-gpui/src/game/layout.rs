@@ -356,18 +356,18 @@ impl GameScreen {
                                 cx.notify();
                             }))),
                     )
-                    .child(
+                    .child(widgets::scroll_area(
+                        "zone-cards",
+                        &self.scrolls[3],
                         div()
-                            .id("zone-cards")
                             .max_h(px(420.))
-                            .overflow_y_scroll()
                             .flex()
                             .flex_row()
                             .flex_wrap()
                             .gap_2()
                             .when(faces.is_empty(), |d| d.child(div().text_sm().text_color(theme::faint()).child("Empty.")))
                             .children(faces),
-                    ),
+                    )),
             )
             .into_any_element(),
         )
@@ -618,29 +618,31 @@ impl GameScreen {
             .bg(felt())
             .on_mouse_down(MouseButton::Left, cx.listener(|this, _, window, _| window.focus(&this.focus)))
             .child(felt_glow())
-            .child(div().id("opp-half").flex_1().min_h_0().overflow_y_scroll().flex().flex_col().justify_end().children(opp_rows))
+            .child(widgets::scroll_area("opp-half", &self.scrolls[0], div().flex().flex_col().justify_end().children(opp_rows)).flex_1().min_h_0())
             .child(div().flex().justify_center().px_2().py(px(5.)).bg(theme::panel()).border_y_1().border_color(theme::border()).child(self.phase_steps(false)))
-            .child(div().id("my-half").flex_1().min_h_0().overflow_y_scroll().children(my_rows))
+            .child(widgets::scroll_area("my-half", &self.scrolls[1], div().children(my_rows)).flex_1().min_h_0())
             .children(self.preview(cx))
             .when(self.log_collapsed, |d| d.child(self.log_pill(cx)))
             .when(t.pass_buttons == PassButtons::Floating, |d| d.children(self.pass_panel(PassButtons::Floating, cx)));
         let stack = self.stack_items(clickable, cx);
         let stack_n = stack.len();
-        let stack_col = div()
-            .id("stack-col")
-            .w(px(220.))
-            .flex_none()
-            .flex()
-            .flex_col()
-            .gap_2()
-            .p_2()
-            .bg(theme::panel())
-            .border_l_1()
-            .border_color(theme::border())
-            .overflow_y_scroll()
-            .child(widgets::label(format!("STACK (TOP FIRST) · {stack_n}")))
-            .when(stack_n == 0, |d| d.child(div().text_xs().text_color(theme::faint()).child("Empty")))
-            .children(stack);
+        let stack_col = widgets::scroll_area(
+            "stack-col",
+            &self.scrolls[2],
+            div()
+                .flex()
+                .flex_col()
+                .gap_2()
+                .p_2()
+                .child(widgets::label(format!("STACK (TOP FIRST) · {stack_n}")))
+                .when(stack_n == 0, |d| d.child(div().text_xs().text_color(theme::faint()).child("Empty")))
+                .children(stack),
+        )
+        .w(px(220.))
+        .flex_none()
+        .bg(theme::panel())
+        .border_l_1()
+        .border_color(theme::border());
         let passes_bottom = (t.pass_buttons == PassButtons::Bottom).then(|| self.pass_panel(PassButtons::Bottom, cx)).flatten();
         let hand = match t.hand {
             HandStyle::Flat => self.hand_flat(clickable, cx),

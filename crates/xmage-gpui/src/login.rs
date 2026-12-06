@@ -4,7 +4,7 @@
 use std::sync::Arc;
 
 use crossbeam_channel::Receiver;
-use gpui::{div, prelude::*, px, Context, Entity, EventEmitter, FocusHandle, Focusable, FontWeight, SharedString, Subscription, Window};
+use gpui::{div, prelude::*, px, Context, Entity, EventEmitter, FocusHandle, Focusable, FontWeight, ScrollHandle, SharedString, Subscription, Window};
 use xmage_client_core::Event;
 
 use crate::account::{AccountDialog, AccountEvent, AccountMode};
@@ -21,6 +21,7 @@ pub enum LoginEvent {
 }
 
 pub struct LoginView {
+    servers_scroll: ScrollHandle,
     /// Copy of the saved settings, refreshed after every change.
     settings: ClientSettings,
     /// Index into `settings.servers` being edited; `None` = a new, unsaved entry.
@@ -71,6 +72,7 @@ impl LoginView {
         }
         let status = error.or_else(|| shared.load_error.clone()).map(|e| (Tone::Error, e.into()));
         let mut this = LoginView {
+            servers_scroll: ScrollHandle::new(),
             selected: None,
             settings,
             name,
@@ -393,21 +395,17 @@ impl LoginView {
                     .child(widgets::button("server-new", "+ New", Btn::Secondary, true).on_click(cx.listener(|this, _, _, cx| this.new_entry(cx)))),
             )
             .child(
-                div()
-                    .id("server-list")
-                    .flex_1()
-                    .min_h_0()
-                    .overflow_y_scroll()
-                    .p_2()
-                    .flex()
-                    .flex_col()
-                    .gap_1()
-                    .children(rows)
-                    .when(!has_sel, |d| {
+                widgets::scroll_area(
+                    "server-list",
+                    &self.servers_scroll,
+                    div().p_2().flex().flex_col().gap_1().children(rows).when(!has_sel, |d| {
                         d.child(
                             div().px_3().py_2().rounded_md().bg(theme::row_hover()).border_l_2().border_color(theme::accent()).text_sm().italic().text_color(theme::muted()).child("New server (unsaved)"),
                         )
                     }),
+                )
+                .flex_1()
+                .min_h_0(),
             )
             .child(
                 div()

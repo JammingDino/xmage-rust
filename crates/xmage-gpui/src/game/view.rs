@@ -169,6 +169,8 @@ pub struct GameScreen {
     /// message_id of the prompt the amount field was filled for.
     amount_for: i32,
     log_scroll: ScrollHandle,
+    /// Scrollbars: opponents' half, my half, stack column, zone popup.
+    scrolls: [ScrollHandle; 4],
     /// Last send error, shown in the prompt bar.
     error: Option<String>,
     /// Joining the game / its chat failed.
@@ -282,6 +284,7 @@ impl GameScreen {
             amount,
             amount_for: -1,
             log_scroll: ScrollHandle::new(),
+            scrolls: Default::default(),
             error: None,
             join_error: None,
             log_len: 0,
@@ -1141,7 +1144,7 @@ impl GameScreen {
                             .on_click(cx.listener(|this, _, _, cx| this.set_log_collapsed(true, cx))),
                     ),
             )
-            .child(div().id("game-log").flex_1().min_h_0().overflow_y_scroll().track_scroll(&self.log_scroll).py_1().children(lines).children(messages))
+            .child(widgets::scroll_area("game-log", &self.log_scroll, div().py_1().children(lines).children(messages)).flex_1().min_h_0())
     }
 
     fn result_banner(&self, cx: &mut Context<Self>) -> Option<impl IntoElement> {

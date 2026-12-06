@@ -5,7 +5,7 @@ use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::{Duration, Instant};
 
-use gpui::{div, prelude::*, px, AnyElement, Context, Entity, EventEmitter, Focusable, PathPromptOptions, SharedString, Window};
+use gpui::{div, prelude::*, px, AnyElement, Context, Entity, EventEmitter, Focusable, PathPromptOptions, ScrollHandle, SharedString, Window};
 use xmage_client_core::tables::{player_type_label, PlayerType};
 
 use crate::input::{Submitted, TextInput};
@@ -178,6 +178,7 @@ pub struct NewTableDialog {
     my_deck: Entity<DeckPicker>,
     ai_deck: Entity<DeckPicker>,
     open: Option<Menu>,
+    seats_scroll: ScrollHandle,
     /// The menu just closed by a click outside it, so the same click on its
     /// button does not reopen it.
     just_closed: Option<(Menu, Instant)>,
@@ -218,7 +219,7 @@ impl NewTableDialog {
         })
         .detach();
 
-        NewTableDialog { session, info: None, form, name, password, my_deck, ai_deck, open: None, just_closed: None, status: None, busy: false }
+        NewTableDialog { session, info: None, form, name, password, my_deck, ai_deck, open: None, seats_scroll: ScrollHandle::new(), just_closed: None, status: None, busy: false }
     }
 
     fn toggle_menu(&mut self, m: Menu, cx: &mut Context<Self>) {
@@ -391,15 +392,11 @@ impl NewTableDialog {
                     )),
             )
             .child(
-                div()
-                    .id("seat-list")
-                    .max_h(px(200.))
-                    .overflow_y_scroll()
+                widgets::scroll_area("seat-list", &self.seats_scroll, div().max_h(px(200.)).children(rows))
                     .rounded_md()
                     .border_1()
                     .border_color(theme::border())
-                    .bg(theme::field())
-                    .children(rows),
+                    .bg(theme::field()),
             )
     }
 }
