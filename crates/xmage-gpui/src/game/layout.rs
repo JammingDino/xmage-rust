@@ -57,6 +57,7 @@ impl Render for GameScreen {
             window.focus(&self.focus);
         }
         let t = crate::settings::shared().get().table.clone();
+        super::set_card_scales(&t);
         let clickable: HashSet<Uuid> = self.model.state.clickable().into_iter().collect();
         let body = match t.layout {
             TableLayout::Classic => self.classic(&t, &clickable, window, cx),
@@ -707,8 +708,8 @@ impl GameScreen {
             .child(side(true).children(mine.map(|p| self.piles(p, cx))));
 
         let opp_lands = row(self.perm_cards(&ob.lands, Size::Land, clickable, cx));
-        let opp_crea = row(self.perm_cards(&ob.creatures, Size::Hand, clickable, cx));
-        let my_crea = row(self.perm_cards(&mb.creatures, Size::Hand, clickable, cx));
+        let opp_crea = row(self.perm_cards(&ob.creatures, Size::Creature, clickable, cx));
+        let my_crea = row(self.perm_cards(&mb.creatures, Size::Creature, clickable, cx));
         let my_lands = row(self.perm_cards(&mb.lands, Size::Land, clickable, cx));
         let opp_other = self.perm_cards(&ob.other, Size::Small, clickable, cx);
         let my_other = self.perm_cards(&mb.other, Size::Small, clickable, cx);

@@ -496,7 +496,8 @@ pub fn perm_type_line(p: &PermanentView) -> String {
 
 /// "2/2", or loyalty / defence, or nothing.
 pub fn stats(power: &str, toughness: &str, loyalty: &str, defense: &str) -> Option<String> {
-    if !power.is_empty() || !toughness.is_empty() {
+    // The server sends "0"/"0" for lands and other non-creatures; a real 0/0 creature dies at once.
+    if (!power.is_empty() || !toughness.is_empty()) && (power, toughness) != ("0", "0") {
         Some(format!("{power}/{toughness}"))
     } else if !loyalty.is_empty() {
         Some(format!("[{loyalty}]"))
@@ -732,6 +733,8 @@ mod tests {
         assert!(cost_symbols("").is_empty());
         assert_eq!(stats("2", "2", "", ""), Some("2/2".into()));
         assert_eq!(stats("", "", "3", ""), Some("[3]".into()));
+        assert_eq!(stats("0", "0", "", ""), None);
+        assert_eq!(stats("0", "3", "", ""), Some("0/3".into()));
         assert_eq!(step_label(&PhaseStep::PRECOMBAT_MAIN), "Main 1");
     }
 

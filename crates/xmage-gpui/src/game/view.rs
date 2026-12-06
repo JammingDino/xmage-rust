@@ -3,6 +3,7 @@
 //! Cards are text faces (name, cost, type, P/T) until card images land.
 
 use std::collections::HashSet;
+use std::sync::atomic::{AtomicU32, Ordering};
 use std::sync::Arc;
 
 use gpui::{div, img, prelude::*, px, AnyElement, Context, Entity, EventEmitter, FocusHandle, Focusable, FontWeight, KeyDownEvent, ObjectFit, Rgba, ScrollHandle, SharedString, Window};
@@ -137,6 +138,8 @@ enum Mark {
 enum Size {
     Permanent,
     Land,
+    /// Arena layout's creatures (big, but on the battlefield).
+    Creature,
     Hand,
     Small,
     /// Arena fan hand.
@@ -145,17 +148,30 @@ enum Size {
     Tiny,
 }
 
+/// `[table] card_scale` / `hand_scale` as f32 bits, set each render from the settings.
+static CARD_SCALE: AtomicU32 = AtomicU32::new(0x3f80_0000);
+static HAND_SCALE: AtomicU32 = AtomicU32::new(0x3f80_0000);
+
+fn set_card_scales(t: &crate::settings::TableSettings) {
+    let (lo, hi) = crate::settings::CARD_SCALE_RANGE;
+    CARD_SCALE.store(t.card_scale.clamp(lo, hi).to_bits(), Ordering::Relaxed);
+    HAND_SCALE.store(t.hand_scale.clamp(lo, hi).to_bits(), Ordering::Relaxed);
+}
+
 impl Size {
-    /// Portrait, card-shaped (63 × 88 mm).
+    /// Portrait, card-shaped (63 × 88 mm), times the battlefield or hand scale.
     fn dims(self) -> (f32, f32) {
-        match self {
-            Size::Permanent => (64., 89.),
-            Size::Land => (54., 75.),
-            Size::Hand => (80., 112.),
-            Size::Small => (50., 70.),
-            Size::Fan => (110., 154.),
-            Size::Tiny => (44., 62.),
-        }
+        let ((w, h), scale) = match self {
+            Size::Permanent => ((64., 89.), &CARD_SCALE),
+            Size::Land => ((54., 75.), &CARD_SCALE),
+            Size::Creature => ((80., 112.), &CARD_SCALE),
+            Size::Hand => ((80., 112.), &HAND_SCALE),
+            Size::Fan => ((110., 154.), &HAND_SCALE),
+            Size::Small => return (50., 70.),
+            Size::Tiny => return (44., 62.),
+        };
+        let s = f32::from_bits(scale.load(Ordering::Relaxed));
+        (w * s, h * s)
     }
 }
 
@@ -725,7 +741,7 @@ impl GameScreen {
 
     /// The text face: name, cost, type line (used when there is no image).
     fn text_face(f: &Face, size: Size) -> impl IntoElement {
-        let big = matches!(size, Size::Hand | Size::Fan);
+        let big = matches!(size, Size::Hand | Size::Fan | Size::Creature);
         div()
             .absolute()
             .inset_0()

@@ -74,8 +74,12 @@ Short-term work, roughly in order.
   - **Themes:** Dark, Light, Midnight, Forest, High contrast, Arena, Parchment (`theme.rs`), plus a custom title bar (`titlebar.rs`).
   - **Game screen:** collapsible log/chat with an unread-chat pill; pass buttons in bottom bar / right strip / floating cluster; "Auto-skip when I can't act" (plain non-required priority stops only, unit-tested); opt-in Arena fan hand (`game/hand.rs`, spec `design/arena-hand.md`); table layouts Classic and Arena (`game/layout.rs`, mockups `design/table-layouts/`) with library/graveyard/exile piles. All under Settings → Game → Table.
   - Screenshots: `crates/xmage-gpui/screenshot-*.png`; script `target/gpui-shot/shots.py`.
-- [ ] Game UI v2: combat arrows and blocker assignment polish, multiplayer layouts, sounds, card sizes.
-- [ ] Deferred game preferences: hotkeys (`control*`), GUI/card sizes (`guiCard*Size`, `gui*FontSize`), sounds, background/battlefield images, remembered new-table/new-tournament defaults. (`GamePrefs` in `Profile.game` already carries every game `UserData` field, with the Java client's defaults.)
+- [ ] Game UI v2:
+  - [x] Card sizes (2026-12-06): `[table] card_scale` (battlefield) and `hand_scale`, 80–160%, in Settings → Game → Table. Arena creatures got their own size (they used the hand size, which also hid their current P/T over the art). Lands no longer show a "0/0" chip.
+  - [ ] Combat arrows and blocker assignment polish.
+  - [ ] Multiplayer layouts.
+  - [ ] Sounds.
+- [ ] Deferred game preferences: hotkeys (`control*`), GUI font sizes (`gui*FontSize`), sounds, background/battlefield images, remembered new-table/new-tournament defaults. (`GamePrefs` in `Profile.game` already carries every game `UserData` field, with the Java client's defaults.)
 - [ ] Deck editor, then draft and sealed, then tournaments.
 - [ ] Replays (optional).
 

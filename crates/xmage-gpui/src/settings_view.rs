@@ -71,6 +71,7 @@ pub struct SettingsView {
 impl EventEmitter<SettingsEvent> for SettingsView {}
 
 const FONT_PRESETS: [f32; 5] = [0.9, 1.0, 1.1, 1.25, 1.4];
+const CARD_SCALE_PRESETS: [f32; 5] = [0.8, 1.0, 1.2, 1.4, 1.6];
 
 impl SettingsView {
     /// `server`: `host:port` the Chat tab's ignore list starts on (the connected
@@ -541,11 +542,22 @@ impl SettingsView {
                 cx.notify();
             }))
         }).collect::<Vec<_>>();
+        let scales = |id: &'static str, cur: f32, set: fn(&mut settings::TableSettings, f32), cx: &mut Context<Self>| {
+            let segs = CARD_SCALE_PRESETS.iter().enumerate().map(|(i, &s)| {
+                widgets::segment((id, i), format!("{}%", (s * 100.0).round()), (cur - s).abs() < 0.001).on_click(cx.listener(move |this, _, _, cx| {
+                    set(&mut this.draft.table, s);
+                    cx.notify();
+                }))
+            }).collect::<Vec<_>>();
+            widgets::segmented().children(segs)
+        };
         div()
             .flex()
             .flex_col()
             .gap_3()
             .child(widgets::field("TABLE LAYOUT", widgets::segmented().children(layouts)))
+            .child(widgets::field("BATTLEFIELD CARD SIZE", scales("t-card-scale", t.card_scale, |t, s| t.card_scale = s, cx)))
+            .child(widgets::field("HAND CARD SIZE", scales("t-hand-scale", t.hand_scale, |t, s| t.hand_scale = s, cx)))
             .child(widgets::field("HAND STYLE", widgets::segmented().children(hands)))
             .child(widgets::field("PASS BUTTONS POSITION", widgets::segmented().children(passes)))
             .child(widgets::checkbox("t-auto-skip", "Auto-skip when I can't act (pass plain priority stops when nothing is playable)", t.auto_skip).on_click(cx.listener(|this, _, _, cx| {
