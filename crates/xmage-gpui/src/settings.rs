@@ -389,6 +389,9 @@ pub struct NewTableSettings {
     pub deck: DeckSource,
     /// `None`: computer seats use your deck.
     pub ai_deck: Option<DeckSource>,
+    /// Computer seats with a deck of their own, by seat index ("1" is the
+    /// first seat after yours); the rest play `ai_deck`.
+    pub seat_decks: BTreeMap<String, DeckSource>,
     /// Deck last used to join someone else's table.
     pub join_deck: DeckSource,
 }
@@ -406,6 +409,7 @@ impl Default for NewTableSettings {
             ai_skill: 2,
             deck: DeckSource::BasicLands,
             ai_deck: None,
+            seat_decks: BTreeMap::new(),
             join_deck: DeckSource::BasicLands,
         }
     }
@@ -856,6 +860,7 @@ mod tests {
         s.chat.add_ignore("localhost:17171", "Spammer");
         s.new_table.deck = DeckSource::File(PathBuf::from(r"C:\decks\mono red.dck"));
         s.new_table.ai_deck = Some(DeckSource::BasicLands);
+        s.new_table.seat_decks.insert("2".into(), DeckSource::TestDeck);
         s.new_table.seats = vec!["HUMAN".into(), "COMPUTER_MAD".into()];
         s.upsert(None, SavedServer { name: "EU".into(), host: "eu.xmage.today".into(), port: 17171, user: "levi".into(), remember_password: true, last_used: 5 });
         s

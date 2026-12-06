@@ -104,6 +104,8 @@ pub struct NewTableForm {
     pub deck: DeckSource,
     /// `None`: computer seats play your deck.
     pub ai_deck: Option<DeckSource>,
+    /// Per seat (same length as `seats`): a computer's own deck; `None` plays `ai_deck`.
+    pub seat_decks: Vec<Option<DeckSource>>,
 }
 
 impl NewTableForm {
@@ -120,6 +122,7 @@ impl NewTableForm {
             ai_skill: s.ai_skill,
             deck: s.deck.clone(),
             ai_deck: s.ai_deck.clone(),
+            seat_decks: (0..s.seats.len()).map(|i| s.seat_decks.get(&i.to_string()).cloned()).collect(),
         };
         f.fit(info);
         f
@@ -138,6 +141,7 @@ impl NewTableForm {
             ai_skill: self.ai_skill,
             deck: self.deck.clone(),
             ai_deck: self.ai_deck.clone(),
+            seat_decks: self.seat_decks.iter().enumerate().filter_map(|(i, d)| Some((i.to_string(), d.clone()?))).collect(),
             join_deck: old.join_deck.clone(),
         }
     }
@@ -161,6 +165,7 @@ impl NewTableForm {
         let (lo, hi) = self.seat_range(info);
         let n = self.seats.len().clamp(lo, hi);
         self.seats.resize(n, PlayerType::HUMAN);
+        self.seat_decks.resize(n, None);
         if let Some(first) = self.seats.first_mut() {
             *first = PlayerType::HUMAN;
         }
@@ -188,6 +193,12 @@ impl NewTableForm {
     pub fn set_seat_count(&mut self, n: usize, info: &ServerInfo) {
         let (lo, hi) = self.seat_range(info);
         self.seats.resize(n.clamp(lo, hi), PlayerType::HUMAN);
+        self.seat_decks.resize(self.seats.len(), None);
+    }
+
+    /// The deck computer seat `i` plays: its own, else `ai_deck`, else `None` (yours).
+    pub fn computer_deck(&self, i: usize) -> Option<&DeckSource> {
+        self.seat_decks.get(i).and_then(Option::as_ref).or(self.ai_deck.as_ref())
     }
 
     pub fn has_computers(&self) -> bool {
@@ -293,10 +304,15 @@ impl Session {
     /// player as "Computer N". If any step fails the table is removed again.
     pub fn create_table(&self, form: &NewTableForm) -> Result<Uuid> {
         let mine = load_deck(&form.deck).context("Your deck")?;
-        let ai = match &form.ai_deck {
-            Some(d) if form.has_computers() => load_deck(d).context("Computer deck")?,
-            _ => mine.clone(),
-        };
+        // Read every computer's deck before creating anything, so a bad file leaves no table behind.
+        let mut ai = Vec::new();
+        for (i, _) in form.seats.iter().enumerate().skip(1).filter(|(_, p)| is_computer(p)) {
+            let d = match form.computer_deck(i) {
+                Some(src) => load_deck(src).with_context(|| format!("{}'s deck", computer_name(i)))?,
+                None => mine.clone(),
+            };
+            ai.push((i, d));
+        }
         let me = self.user().to_string();
         let table = self.client.create_table(self.room, &form.to_new_table(&me))?;
         let id = table.table_id;
@@ -304,9 +320,9 @@ impl Session {
             if !self.client.join_table(self.room, id, &mine, &form.password)? {
                 bail!("The server did not seat you at your own table");
             }
-            for (i, p) in form.seats.iter().enumerate().skip(1).filter(|(_, p)| is_computer(p)) {
-                let name = computer_name(i);
-                if !self.client.join_table_ai(self.room, id, &name, p.clone(), form.ai_skill, &ai).with_context(|| format!("Seating {name}"))? {
+            for (i, deck) in &ai {
+                let name = computer_name(*i);
+                if !self.client.join_table_ai(self.room, id, &name, form.seats[*i].clone(), form.ai_skill, deck).with_context(|| format!("Seating {name}"))? {
                     bail!("The server refused to seat {name}");
                 }
             }
@@ -387,11 +403,17 @@ mod tests {
         assert_eq!(f.seats.len(), 10);
         f.seats[1] = PlayerType::COMPUTER_MAD;
         assert!(f.has_computers());
+        f.seat_decks[1] = Some(DeckSource::TestDeck);
+        assert_eq!(f.computer_deck(1), Some(&DeckSource::TestDeck));
+        assert_eq!(f.computer_deck(2), None, "no own deck, no computer deck: yours");
         f.set_game_type("Two Player Duel", &info());
         assert_eq!(f.seats, vec![PlayerType::HUMAN, PlayerType::COMPUTER_MAD]);
+        assert_eq!(f.seat_decks, vec![None, Some(DeckSource::TestDeck)]);
         assert_eq!(info().seat_choices(), vec![PlayerType::HUMAN, PlayerType::COMPUTER_MAD]);
         let back = f.to_settings(&NewTableSettings::default());
         assert_eq!(back.seats, vec!["HUMAN".to_string(), "COMPUTER_MAD".to_string()]);
+        assert_eq!(back.seat_decks.get("1"), Some(&DeckSource::TestDeck));
+        assert_eq!(NewTableForm::from_settings(&back, &info()).seat_decks, f.seat_decks);
         let t = f.to_new_table("levi");
         assert_eq!(t.name, "levi's table");
     }

@@ -250,12 +250,13 @@ impl NewTableDialog {
             Ok(None) => DeckSource::BasicLands,
             Err(e) => return self.fail(format!("Your deck: {e:#}"), cx),
         };
+        let mut form = self.form.clone();
+        let all_own = form.seats.iter().enumerate().skip(1).filter(|(_, p)| table_model::is_computer(p)).all(|(i, _)| form.seat_decks.get(i).is_some_and(Option::is_some));
         let ai = match self.ai_deck.read(cx).value() {
             Ok(v) => v,
-            Err(e) if self.form.has_computers() => return self.fail(format!("Computer deck: {e:#}"), cx),
+            Err(e) if form.has_computers() && !all_own => return self.fail(format!("Computer deck: {e:#}"), cx),
             Err(_) => None,
         };
-        let mut form = self.form.clone();
         form.name = self.name.read(cx).text();
         form.password = self.password.read(cx).text();
         form.deck = mine;
@@ -323,6 +324,32 @@ impl NewTableDialog {
             })
     }
 
+    /// Pick a .dck for computer seat `i`.
+    fn browse_seat_deck(&mut self, i: usize, cx: &mut Context<Self>) {
+        let rx = cx.prompt_for_paths(PathPromptOptions { files: true, directories: false, multiple: false, prompt: Some(format!("Deck for {}", computer_name(i)).into()) });
+        cx.spawn(async move |this, cx| {
+            if let Ok(Ok(Some(paths))) = rx.await {
+                if let Some(p) = paths.into_iter().next() {
+                    this.update(cx, |this, cx| {
+                        let src = DeckSource::File(p);
+                        match table_model::deck_summary(&src) {
+                            Ok(_) => {
+                                if let Some(d) = this.form.seat_decks.get_mut(i) {
+                                    *d = Some(src);
+                                }
+                                this.status = None;
+                            }
+                            Err(e) => this.status = Some((Tone::Error, format!("{}'s deck: {e:#}", computer_name(i)).into())),
+                        }
+                        cx.notify();
+                    })
+                    .ok();
+                }
+            }
+        })
+        .detach();
+    }
+
     fn seats(&self, cx: &mut Context<Self>) -> impl IntoElement {
         let info = self.info.clone().unwrap_or_default();
         let choices = info.seat_choices();
@@ -337,6 +364,50 @@ impl NewTableDialog {
             } else {
                 computer_name(i).into()
             };
+            // A computer's own deck, under its row: click to pick a file, × to go back to the computer deck.
+            let deck_row = (i > 0 && table_model::is_computer(p)).then(|| {
+                let own = self.form.seat_decks.get(i).cloned().flatten();
+                let label = match &own {
+                    Some(d) => table_model::deck_label(d),
+                    None => "Computer deck (below)".into(),
+                };
+                div()
+                    .flex()
+                    .flex_row()
+                    .items_center()
+                    .gap_2()
+                    .pl(px(30.))
+                    .child(div().text_xs().text_color(theme::faint()).child("Deck"))
+                    .child(
+                        div()
+                            .id(SharedString::from(format!("seat-deck-{i}")))
+                            .flex_1()
+                            .min_w_0()
+                            .px_2()
+                            .py(px(2.))
+                            .rounded_md()
+                            .border_1()
+                            .border_color(theme::border())
+                            .bg(theme::panel())
+                            .text_xs()
+                            .text_color(if own.is_some() { theme::text() } else { theme::muted() })
+                            .overflow_hidden()
+                            .whitespace_nowrap()
+                            .text_ellipsis()
+                            .cursor_pointer()
+                            .hover(|s| s.border_color(theme::accent()))
+                            .child(label)
+                            .on_click(cx.listener(move |this, _, _, cx| this.browse_seat_deck(i, cx))),
+                    )
+                    .when(own.is_some(), |d| {
+                        d.child(widgets::button(SharedString::from(format!("seat-deck-x-{i}")), "×", Btn::Ghost, true).on_click(cx.listener(move |this, _, _, cx| {
+                            if let Some(d) = this.form.seat_decks.get_mut(i) {
+                                *d = None;
+                            }
+                            cx.notify();
+                        })))
+                    })
+            });
             let kind: AnyElement = if i == 0 {
                 div().text_xs().text_color(theme::muted()).child("Human").into_any_element()
             } else {
@@ -354,15 +425,22 @@ impl NewTableDialog {
             };
             div()
                 .flex()
-                .flex_row()
-                .items_center()
-                .gap_3()
+                .flex_col()
+                .gap_1()
                 .px_3()
                 .py(px(6.))
                 .when(i % 2 == 1, |d| d.bg(theme::panel_alt()))
-                .child(div().w(px(18.)).text_xs().text_color(theme::faint()).child(format!("{}", i + 1)))
-                .child(div().flex_1().min_w_0().overflow_hidden().whitespace_nowrap().text_ellipsis().text_sm().text_color(if i > 0 && *p == PlayerType::HUMAN { theme::muted() } else { theme::text() }).child(who))
-                .child(kind)
+                .child(
+                    div()
+                        .flex()
+                        .flex_row()
+                        .items_center()
+                        .gap_3()
+                        .child(div().w(px(18.)).text_xs().text_color(theme::faint()).child(format!("{}", i + 1)))
+                        .child(div().flex_1().min_w_0().overflow_hidden().whitespace_nowrap().text_ellipsis().text_sm().text_color(if i > 0 && *p == PlayerType::HUMAN { theme::muted() } else { theme::text() }).child(who))
+                        .child(kind),
+                )
+                .children(deck_row)
         });
         div()
             .flex()
@@ -392,7 +470,7 @@ impl NewTableDialog {
                     )),
             )
             .child(
-                widgets::scroll_area("seat-list", &self.seats_scroll, div().max_h(px(200.)).children(rows))
+                widgets::scroll_area("seat-list", &self.seats_scroll, div().max_h(px(240.)).children(rows))
                     .rounded_md()
                     .border_1()
                     .border_color(theme::border())

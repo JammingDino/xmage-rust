@@ -227,8 +227,11 @@ impl LobbyView {
                         .background_executor()
                         .spawn(async move {
                             let info = session.server_info()?;
-                            let mut f = table_model::NewTableForm::from_settings(&Default::default(), &info);
+                            // Saved computer decks apply; the rest is the demo's own.
+                            let mut f = table_model::NewTableForm::from_settings(&crate::settings::shared().get().new_table, &info);
                             f.name = "Demo game".into();
+                            f.game_type = "Two Player Duel".into();
+                            f.deck_type = "Constructed - Freeform".into();
                             f.wins = 1;
                             f.deck = crate::settings::DeckSource::TestDeck;
                             f.seats = vec![xmage_client_core::tables::PlayerType::HUMAN, xmage_client_core::tables::PlayerType::COMPUTER_MAD];
@@ -247,6 +250,7 @@ impl LobbyView {
                             if let Some(n) = env("GPUI_DEMO_COMPUTERS").and_then(|n| n.parse::<usize>().ok()) {
                                 f.seats.resize(n + 1, xmage_client_core::tables::PlayerType::COMPUTER_MAD);
                             }
+                            f.seat_decks.resize(f.seats.len(), None);
                             let id = session.create_table(&f)?;
                             // The table shows READY_TO_START once the computer has its seat.
                             std::thread::sleep(Duration::from_millis(500));
