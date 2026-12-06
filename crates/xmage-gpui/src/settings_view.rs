@@ -84,6 +84,9 @@ impl SettingsView {
         let proxy_password = cx.new(|cx| TextInput::new(cx, "(none)", p.password()).masked());
         let ignore_name = text(cx, "Username to ignore", String::new());
         cx.subscribe(&flag_search, |_, _, _: &Changed, cx| cx.notify()).detach();
+        if let Some(u) = crate::update::get(cx) {
+            cx.observe(&u, |_, _, cx| cx.notify()).detach();
+        }
         cx.subscribe(&ignore_name, |this, _, _: &Submitted, cx| this.add_ignore(cx)).detach();
         for i in [&avatar, &proxy_host, &proxy_port, &proxy_user, &proxy_password] {
             cx.subscribe(i, |this, _, _: &Submitted, cx| this.save(cx)).detach();
@@ -507,6 +510,7 @@ impl SettingsView {
                         div().flex().flex_col().items_center().gap_1().child(div().size(px(28.)).rounded_md().bg(c).border_1().border_color(theme::border())).child(div().text_xs().text_color(theme::faint()).child(n))
                     }))),
             )
+            .child(widgets::field("ABOUT", crate::update::about(cx)))
     }
 
     /// Layout, hand style, pass buttons and auto-skip (`[table]`).

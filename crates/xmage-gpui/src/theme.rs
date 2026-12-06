@@ -154,6 +154,11 @@ pub fn accent_hover() -> Rgba {
 pub fn on_accent() -> Rgba {
     rgb(pal().on_accent)
 }
+/// The update banner's strip: the panel tinted toward the accent.
+pub fn update_strip() -> Rgba {
+    let p = pal();
+    rgb(mix(p.panel, p.accent, if p.light { 0.14 } else { 0.22 }))
+}
 pub fn good() -> Rgba {
     pick(0x4ade80, 0x16a34a)
 }

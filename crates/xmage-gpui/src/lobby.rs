@@ -151,6 +151,11 @@ impl LobbyView {
         }
     }
 
+    /// A game (played or watched) is open.
+    pub fn in_game(&self) -> bool {
+        self.game.is_some()
+    }
+
     pub fn chat(&self) -> &Entity<ChatPanel> {
         &self.chat
     }

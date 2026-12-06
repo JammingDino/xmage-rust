@@ -6,6 +6,7 @@ use gpui::{div, prelude::*, Context, Entity, Focusable, Subscription, Window};
 use crate::lobby::{LobbyEvent, LobbyView, StartupAction};
 use crate::login::{LoginEvent, LoginView};
 use crate::settings_view::{SettingsEvent, SettingsView, Tab};
+use crate::update::{self, Updater};
 use crate::{settings, theme, titlebar, widgets};
 
 /// How the window starts (from the command line).
@@ -17,6 +18,8 @@ pub struct Startup {
     pub settings_tab: Option<Tab>,
     /// Run in the lobby once connected (`--lobby ACTION`).
     pub lobby_actions: Vec<StartupAction>,
+    /// Offer a made-up update (`--fake-update` / `XMAGE_FAKE_UPDATE=1`).
+    pub fake_update: bool,
 }
 
 enum Screen {
@@ -29,14 +32,19 @@ pub struct XMageApp {
     settings: Option<(Entity<SettingsView>, Subscription)>,
     /// Startup lobby actions not yet run (only for the first lobby).
     lobby_actions: Vec<StartupAction>,
+    updater: Entity<Updater>,
     _sub: Subscription,
+    _update_sub: Subscription,
 }
 
 impl XMageApp {
     pub fn new(startup: Startup, window: &mut Window, cx: &mut Context<Self>) -> Self {
         theme::apply(&settings::shared().get().appearance);
+        let updater = update::init(startup.fake_update, cx);
+        let update_sub = cx.observe(&updater, |_, _, cx| cx.notify());
         let (screen, sub) = Self::login_screen(None, startup.auto_connect, window, cx);
-        let mut this = XMageApp { screen, settings: None, lobby_actions: startup.lobby_actions, _sub: sub };
+        let mut this =
+            XMageApp { screen, settings: None, lobby_actions: startup.lobby_actions, updater, _sub: sub, _update_sub: update_sub };
         if let Some(tab) = startup.settings_tab {
             this.open_settings(tab, window, cx);
         }
@@ -116,6 +124,9 @@ impl Render for XMageApp {
             Screen::Lobby(v) => body.child(v.clone()),
         };
         let body = body.when_some(self.settings.as_ref().map(|(v, _)| v.clone()), |d, v| d.child(widgets::modal(v)));
+        let body = body.when_some(update::notes_panel(&self.updater, cx), |d, p| d.child(p));
+        let in_game = matches!(&self.screen, Screen::Lobby(l) if l.read(cx).in_game());
+        let banner = update::banner(&self.updater, in_game, cx);
         div()
             .size_full()
             .flex()
@@ -124,6 +135,7 @@ impl Render for XMageApp {
             .text_color(theme::text())
             .font_family(".SystemUIFont")
             .child(titlebar::title_bar(subtitle, window))
+            .children(banner)
             .child(body)
     }
 }

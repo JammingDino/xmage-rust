@@ -23,6 +23,13 @@ toml.workspace = true
 tracing.workspace = true
 # Passwords live in the OS credential store (Windows Credential Manager), never in client.toml.
 keyring = { version = "3", features = ["windows-native", "apple-native"] }
+# Self-update from GitHub releases (banner + Settings > Appearance > About).
+xmage-update.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+# AttachConsole for CLI output from the GUI-subsystem release exe. 0.61 with
+# these features is already built for gpui's dependency tree (no extra build).
+windows-sys = { version = "0.61", features = ["Win32_Foundation", "Win32_Security", "Win32_Storage_FileSystem", "Win32_System_Console"] }
 
 [build-dependencies]
 embed-resource = "3"
