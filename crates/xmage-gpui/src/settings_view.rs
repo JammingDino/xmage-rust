@@ -5,7 +5,7 @@
 
 use std::sync::Arc;
 
-use gpui::{div, img, prelude::*, px, Context, Entity, EventEmitter, Focusable, FontWeight, ObjectFit, SharedString, Window};
+use gpui::{div, img, prelude::*, px, Context, Entity, EventEmitter, Focusable, FontWeight, ObjectFit, ScrollHandle, SharedString, Window};
 
 use crate::flags;
 use crate::input::{Changed, Submitted, TextInput};
@@ -62,6 +62,8 @@ pub struct SettingsView {
     ignore_server: String,
     status: Option<(Tone, SharedString)>,
     busy: bool,
+    /// Content pane of the tabs that scroll as a whole (all but Profile and Chat).
+    scroll: ScrollHandle,
 }
 
 impl EventEmitter<SettingsEvent> for SettingsView {}
@@ -110,6 +112,7 @@ impl SettingsView {
             ignore_server,
             status: None,
             busy: false,
+            scroll: ScrollHandle::new(),
         };
         this.focus_tab(window, cx);
         this
@@ -127,6 +130,7 @@ impl SettingsView {
 
     fn set_tab(&mut self, tab: Tab, window: &mut Window, cx: &mut Context<Self>) {
         self.tab = tab;
+        self.scroll.set_offset(Default::default());
         self.focus_tab(window, cx);
         cx.notify();
     }
@@ -609,13 +613,9 @@ impl SettingsView {
                 .child(div().flex_1().text_color(theme::muted()).child(k.help()))
         });
         div()
-            .id("game-tab")
-            .size_full()
-            .overflow_y_scroll()
             .flex()
             .flex_col()
             .gap_2()
-            .pr_2()
             .child(section("TABLE"))
             .child(self.table_controls(cx))
             .child(section("MANA"))
@@ -790,7 +790,11 @@ impl Render for SettingsView {
                     .flex_1()
                     .min_h_0()
                     .child(div().w(px(170.)).flex_none().flex().flex_col().gap_1().p_3().border_r_1().border_color(theme::border()).children(tabs))
-                    .child(div().flex_1().min_w_0().min_h_0().p_6().child(content)),
+                    // Profile and Chat fill the pane and scroll their own lists; the rest scroll whole.
+                    .child(match self.tab {
+                        Tab::Profile | Tab::Chat => div().p_6().child(content),
+                        _ => widgets::scroll_area("settings-scroll", &self.scroll, div().p_6().child(content)),
+                    }.flex_1().min_w_0().min_h_0()),
             )
             .child(
                 div()

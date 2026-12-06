@@ -1,8 +1,36 @@
 //! Small building blocks shared by the connect, account and settings screens.
 
-use gpui::{anchored, deferred, div, prelude::*, px, AnyElement, Div, ElementId, FontWeight, SharedString, Stateful};
+use gpui::{anchored, canvas, deferred, div, fill, point, prelude::*, px, size, AnyElement, Bounds, Div, ElementId, FontWeight, ScrollHandle, SharedString, Stateful};
 
 use crate::theme;
+
+/// `inner` as a vertical scroll area with a thin scrollbar thumb, so it looks
+/// scrollable before anyone tries. Keep `handle` in the view. Size the result
+/// (e.g. `.flex_1().min_h_0()`); `inner` fills it.
+pub fn scroll_area(id: impl Into<ElementId>, handle: &ScrollHandle, inner: Div) -> Div {
+    let h = handle.clone();
+    // Painted after the content, so it reads this frame's offset; no hitbox, so clicks pass through.
+    // ponytail: indicator only, no thumb dragging; add it if people reach for it.
+    let bar = canvas(
+        |_, _, _| (),
+        move |b, _, window, _| {
+            let max = h.max_offset().height;
+            if max <= px(0.) {
+                return;
+            }
+            let view = b.size.height;
+            let thumb = (view * (view / (view + max))).max(px(24.));
+            let t = (-h.offset().y / max).clamp(0., 1.);
+            let top = b.top() + (view - thumb) * t;
+            window.paint_quad(fill(Bounds::new(point(b.right() - px(6.), top), size(px(4.), thumb)), theme::faint()).corner_radii(px(2.)));
+        },
+    )
+    .absolute()
+    .top_0()
+    .left_0()
+    .size_full();
+    div().relative().child(inner.id(id).size_full().overflow_y_scroll().track_scroll(handle)).child(bar)
+}
 
 #[derive(Clone, Copy, PartialEq, Eq)]
 pub enum Btn {
