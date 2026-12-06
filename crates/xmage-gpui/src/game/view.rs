@@ -185,8 +185,8 @@ pub struct GameScreen {
     /// message_id of the prompt the amount field was filled for.
     amount_for: i32,
     log_scroll: ScrollHandle,
-    /// Scrollbars: opponents' half, my half, stack column, zone popup.
-    scrolls: [ScrollHandle; 4],
+    /// Scrollbars: opponents' half, my half, stack column, zone popup, Classic's player column.
+    scrolls: [ScrollHandle; 5],
     /// Where cards and players were painted, for the combat arrows.
     spots: super::combat::Spots,
     /// Last send error, shown in the prompt bar.
@@ -211,6 +211,8 @@ pub struct GameScreen {
     chat_seen: usize,
     /// A zone pile opened to show its cards.
     zone: Option<(Uuid, Zone)>,
+    /// Arena layout with several opponents: the one picked to show (else the active one).
+    arena_focus: Option<Uuid>,
     /// Arena fan: the card under the pointer (by its visible slice).
     fan_hover: Option<Uuid>,
     /// Arena fan: a card being dragged up to play.
@@ -315,6 +317,7 @@ impl GameScreen {
             log_collapsed: std::env::var("GPUI_LOG_COLLAPSED").map(|v| v == "1").unwrap_or_else(|_| crate::settings::shared().get().table.log_collapsed()),
             chat_seen: 0,
             zone: None,
+            arena_focus: None,
             fan_hover: None,
             drag: None,
             auto_skipped: -1,

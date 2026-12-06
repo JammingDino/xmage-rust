@@ -613,10 +613,42 @@ impl GameScreen {
             .bg(theme::panel())
             .border_r_1()
             .border_color(theme::border())
-            .child(div().flex().flex_col().gap_3().children(opp_side))
+            .child(widgets::scroll_area("opp-side", &self.scrolls[4], div().flex().flex_col().gap_3().children(opp_side)).flex_shrink().min_h_0())
             .child(div().text_xs().text_color(theme::muted()).text_center().child(self.turn_text()))
             .children(my_side);
-        let opp_rows: Vec<AnyElement> = opps.iter().map(|p| self.battlefield_rows(p, false, clickable, cx).into_any_element()).collect();
+        let multi = opps.len() > 1;
+        let opp_rows: Vec<AnyElement> = opps
+            .iter()
+            .map(|p| {
+                let rows = self.battlefield_rows(p, false, clickable, cx);
+                if !multi {
+                    return rows.into_any_element();
+                }
+                // Several opponents: name each board.
+                let active = self.model.state.is_active(p.player_id);
+                div()
+                    .flex()
+                    .flex_col()
+                    .border_b_1()
+                    .border_color(theme::border())
+                    .child(
+                        div()
+                            .flex()
+                            .flex_row()
+                            .items_center()
+                            .gap_2()
+                            .px_3()
+                            .pt_1()
+                            .text_xs()
+                            .child(div().font_weight(FontWeight::BOLD).text_color(if active { theme::accent() } else { theme::text() }).child(p.name.clone()))
+                            .child(div().text_color(theme::muted()).child(format!("{} life", p.life)))
+                            .when(active, |d| d.child(Self::badge("ACTIVE".into(), theme::good())))
+                            .when(p.has_left, |d| d.child(Self::badge("LEFT".into(), theme::error()))),
+                    )
+                    .child(rows)
+                    .into_any_element()
+            })
+            .collect();
         let my_rows = mine.map(|p| self.battlefield_rows(p, true, clickable, cx));
         let board = div()
             .relative()
@@ -627,7 +659,8 @@ impl GameScreen {
             .bg(felt())
             .on_mouse_down(MouseButton::Left, cx.listener(|this, _, window, _| window.focus(&this.focus)))
             .child(felt_glow())
-            .child(widgets::scroll_area("opp-half", &self.scrolls[0], div().flex().flex_col().justify_end().children(opp_rows)).flex_1().min_h_0())
+            // A spacer, not justify_end: bottom-aligned when it fits, and still scrollable to the top when it doesn't.
+            .child(widgets::scroll_area("opp-half", &self.scrolls[0], div().flex().flex_col().child(div().flex_1()).children(opp_rows)).flex_1().min_h_0())
             .child(div().flex().justify_center().px_2().py(px(5.)).bg(theme::panel()).border_y_1().border_color(theme::border()).child(self.phase_steps(false)))
             .child(widgets::scroll_area("my-half", &self.scrolls[1], div().children(my_rows)).flex_1().min_h_0())
             .children(self.preview(cx))
@@ -687,7 +720,8 @@ impl GameScreen {
 
     fn arena(&self, t: &TableSettings, clickable: &HashSet<Uuid>, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         let (mine, opps) = self.players();
-        let opp = opps.first().copied();
+        let opp = self.arena_opponent(&opps);
+        let switcher = (opps.len() > 1).then(|| self.opponent_strip(&opps, opp.map(|p| p.player_id), cx));
         let empty = gm::Battlefield::default();
         let ob = opp.map(gm::battlefield).unwrap_or_default();
         let mb = mine.map(gm::battlefield).unwrap_or(empty);
@@ -704,7 +738,17 @@ impl GameScreen {
             .flex_row()
             .items_center()
             .pt_1()
-            .child(side(false).child(div().flex().flex_row().children((0..backs.min(12)).map(|i| Self::back_card(bw * 0.8, bh * 0.8).when(i > 0, |d| d.ml(px(-14.)))))))
+            .child(side(false).child({
+                // Overlapping backs in a box of their exact width (negative margins left the row
+                // sized wrong, so the backs slid under the avatar).
+                let (w, h, step, n) = (bw * 0.8, bh * 0.8, bw * 0.8 - 14., backs.min(12));
+                div()
+                    .flex_none()
+                    .relative()
+                    .w(px(if n == 0 { 0. } else { w + step * (n - 1) as f32 }))
+                    .h(px(h))
+                    .children((0..n).map(|i| div().absolute().top_0().left(px(step * i as f32)).child(Self::back_card(w, h))))
+            }))
             .children(opp.map(|p| self.big_life(p, clickable, cx)))
             .child(side(true).children(opp.map(|p| self.piles(p, cx))));
         let bottom = div()
@@ -741,6 +785,7 @@ impl GameScreen {
                     .inset_0()
                     .flex()
                     .flex_col()
+                    .children(switcher)
                     .child(top)
                     .child(div().pt_1().child(opp_lands))
                     .child(div().flex_1().min_h_0().flex().flex_col().justify_end().pb_2().child(opp_crea))
@@ -787,6 +832,57 @@ impl GameScreen {
             .when(t.pass_buttons == PassButtons::Right, |d| d.children(self.pass_panel(PassButtons::Right, cx)))
             .when(!self.log_collapsed, |d| d.child(self.log_side(cx)))
             .into_any_element()
+    }
+
+    /// Arena: the opponent whose board is shown. The one picked in the strip,
+    /// else whoever's turn it is, else the first.
+    fn arena_opponent<'a>(&self, opps: &[&'a PlayerView]) -> Option<&'a PlayerView> {
+        let pick = |id: Option<Uuid>| id.and_then(|id| opps.iter().find(|p| p.player_id == id).copied());
+        let active = opps.iter().find(|p| self.model.state.is_active(p.player_id)).map(|p| p.player_id);
+        pick(self.arena_focus).or_else(|| pick(active)).or_else(|| opps.first().copied())
+    }
+
+    /// Arena with several opponents: one chip each (life, turn, priority); click to show that board.
+    fn opponent_strip(&self, opps: &[&PlayerView], shown: Option<Uuid>, cx: &mut Context<Self>) -> impl IntoElement {
+        let chips: Vec<AnyElement> = opps
+            .iter()
+            .map(|p| {
+                let id = p.player_id;
+                let on = shown == Some(id);
+                let active = self.model.state.is_active(id);
+                div()
+                    .id(SharedString::from(format!("opp-chip-{id}")))
+                    .relative()
+                    .flex()
+                    .flex_row()
+                    .items_center()
+                    .gap_2()
+                    .pl_1()
+                    .pr_3()
+                    .py(px(3.))
+                    .rounded_full()
+                    .bg(theme::panel())
+                    .border_1()
+                    .border_color(if on { theme::accent() } else { theme::border() })
+                    .when(on, |d| d.border_2())
+                    .cursor_pointer()
+                    .hover(|s| s.bg(theme::row_hover()))
+                    .child(Self::avatar(p, 22.))
+                    .child(div().text_xs().font_weight(if on { FontWeight::BOLD } else { FontWeight::NORMAL }).text_color(theme::text()).child(p.name.clone()))
+                    .child(div().text_xs().font_weight(FontWeight::BOLD).text_color(if p.life <= 5 { theme::error() } else { theme::accent() }).child(p.life.to_string()))
+                    .when(active, |d| d.child(Self::badge("TURN".into(), theme::good())))
+                    .when(p.has_priority, |d| d.child(Self::badge("PRIORITY".into(), theme::accent())))
+                    .when(p.has_left, |d| d.opacity(0.5))
+                    // Unshown opponents still anchor arrows aimed at them.
+                    .when(!on, |d| d.child(super::super::combat::spot(&self.spots, id)))
+                    .on_click(cx.listener(move |this, _, _, cx| {
+                        this.arena_focus = Some(id);
+                        cx.notify();
+                    }))
+                    .into_any_element()
+            })
+            .collect();
+        div().flex().flex_row().flex_wrap().justify_center().gap_2().pt_2().children(chips)
     }
 
     /// Arena: the prompt as a floating pill (message, controls, choices).
