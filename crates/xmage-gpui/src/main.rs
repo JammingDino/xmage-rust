@@ -21,6 +21,7 @@ mod login;
 mod model;
 mod settings;
 mod settings_view;
+mod sound;
 mod table_dialogs;
 mod table_model;
 mod theme;

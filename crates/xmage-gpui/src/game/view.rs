@@ -474,7 +474,23 @@ impl GameScreen {
 
     /// Fold a lobby event in.
     pub fn apply(&mut self, ev: &Event, cx: &mut Context<Self>) {
+        // Only game events move the board; chat lines skip the snapshot.
+        let before = matches!(ev, Event::Game(_)).then(|| gm::SoundSnapshot::of(&self.model.state));
         let changed = self.model.apply(ev);
+        if let (true, Some(before)) = (changed, before) {
+            let won = match ev {
+                Event::Game(g::GameEvent::EndInfo { info, .. }) if !self.model.is_watching() => Some(info.won),
+                _ => None,
+            };
+            let sound = match won {
+                Some(true) => Some(crate::sound::Sound::Won),
+                Some(false) => Some(crate::sound::Sound::Lost),
+                None => before.sound_to(&gm::SoundSnapshot::of(&self.model.state)),
+            };
+            if let Some(s) = sound {
+                crate::sound::play(s);
+            }
+        }
         debug_log(|| format!("apply changed={changed} {} | {}", event_name(ev), gm::summary(&self.model.state)));
         if !changed {
             return;
@@ -621,7 +637,10 @@ impl GameScreen {
         }
         match gm::hotkey(key) {
             Some(Hotkey::Ok) => self.ok(cx),
-            Some(Hotkey::Pass(k)) => self.answer(Answer::Pass(k.action()), cx),
+            Some(Hotkey::Pass(k)) => {
+                crate::sound::play(crate::sound::Sound::Skip);
+                self.answer(Answer::Pass(k.action()), cx)
+            }
             None => return,
         }
         cx.stop_propagation();

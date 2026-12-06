@@ -560,6 +560,10 @@ impl SettingsView {
             .child(widgets::field("HAND CARD SIZE", scales("t-hand-scale", t.hand_scale, |t, s| t.hand_scale = s, cx)))
             .child(widgets::field("HAND STYLE", widgets::segmented().children(hands)))
             .child(widgets::field("PASS BUTTONS POSITION", widgets::segmented().children(passes)))
+            .child(widgets::checkbox("t-sounds", "Play sounds (from the Java client's sounds folder, next to its card images)", t.sounds).on_click(cx.listener(|this, _, _, cx| {
+                this.draft.table.sounds = !this.draft.table.sounds;
+                cx.notify();
+            })))
             .child(widgets::checkbox("t-auto-skip", "Auto-skip when I can't act (pass plain priority stops when nothing is playable)", t.auto_skip).on_click(cx.listener(|this, _, _, cx| {
                 this.draft.table.auto_skip = !this.draft.table.auto_skip;
                 cx.notify();

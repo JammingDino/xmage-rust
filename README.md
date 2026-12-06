@@ -25,7 +25,7 @@ Not there yet: deck editor, drafts/sealed/tournaments, replays. See [ROADMAP.md]
    index = "data/cards.idx"
    images = 'C:\XMage\xmage\mage-client\plugins\images'
    ```
-   Without images, cards are drawn as text.
+   Without images, cards are drawn as text. Game sounds come from the same install's `mage-client/sounds` folder (turn them off in Settings → Game).
 3. Run `xmage-gpui.exe`, pick or add a server, and connect.
 
 Your settings live in `%APPDATA%\xmage-rust\client.toml`; passwords in Windows Credential Manager.

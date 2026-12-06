@@ -436,7 +436,10 @@ impl GameScreen {
             .hover(|s| s.bg(theme::row_hover()).border_color(theme::accent()))
             .child(div().text_xs().text_color(theme::text()).child(k.label()))
             .child(div().text_size(px(9.)).font_weight(FontWeight::BOLD).text_color(theme::accent()).child(k.key()))
-            .on_click(cx.listener(move |this, _, _, cx| this.answer(Answer::Pass(k.action()), cx)))
+            .on_click(cx.listener(move |this, _, _, cx| {
+                crate::sound::play(crate::sound::Sound::Skip);
+                this.answer(Answer::Pass(k.action()), cx)
+            }))
     }
 
     fn auto_skip_box(&self, cx: &mut Context<Self>) -> impl IntoElement {

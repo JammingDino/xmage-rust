@@ -7,7 +7,7 @@
 //! off the UI thread). [`AutoPolicy`] answers every prompt with a simple rule
 //! set; the headless test uses it to play a game against a computer player.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use anyhow::{Context as _, Result};
 use uuid::Uuid;
@@ -718,9 +718,98 @@ fn _exhaustive(e: &GameEvent) {
     }
 }
 
+/// What changed between two game views that is worth a sound: kept small so
+/// it can be taken before and after every event.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct SoundSnapshot {
+    started: bool,
+    /// Permanent id → creature / artifact / other.
+    perms: HashMap<Uuid, PermKind>,
+    attackers: usize,
+    blockers: usize,
+    stack: usize,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+enum PermKind {
+    Creature,
+    Artifact,
+    Other,
+}
+
+impl SoundSnapshot {
+    pub fn of(st: &GameState) -> Self {
+        let Some(v) = st.view.as_ref() else { return Self::default() };
+        let kind = |p: &PermanentView| {
+            if g::perm_has_type(p, "CREATURE") {
+                PermKind::Creature
+            } else if g::perm_has_type(p, "ARTIFACT") {
+                PermKind::Artifact
+            } else {
+                PermKind::Other
+            }
+        };
+        let count = |c: &Option<Box<g::CardsView>>| c.as_ref().map_or(0, |c| c.entries.0.len());
+        SoundSnapshot {
+            started: true,
+            perms: v.players.iter().flat_map(|p| p.battlefield.iter().map(|(id, perm)| (*id, kind(perm)))).collect(),
+            attackers: v.combat.iter().map(|g| count(&g.attackers)).sum(),
+            blockers: v.combat.iter().map(|g| count(&g.blockers)).sum(),
+            stack: st.stack().len(),
+        }
+    }
+
+    /// The one sound for going from `self` to `next`, most important first
+    /// (like the Java client: start, attack, block, summon, death, stack, other permanents).
+    pub fn sound_to(&self, next: &SoundSnapshot) -> Option<crate::sound::Sound> {
+        use crate::sound::Sound;
+        if !self.started {
+            return next.started.then_some(Sound::GameStart);
+        }
+        let added = |k: PermKind| next.perms.iter().any(|(id, &n)| n == k && !self.perms.contains_key(id));
+        let died = self.perms.iter().any(|(id, &k)| k == PermKind::Creature && !next.perms.contains_key(id));
+        if next.attackers > self.attackers {
+            Some(Sound::Attack)
+        } else if next.blockers > self.blockers {
+            Some(Sound::Block)
+        } else if added(PermKind::Creature) {
+            Some(Sound::Summon)
+        } else if died {
+            Some(Sound::Died)
+        } else if next.stack > self.stack {
+            Some(Sound::StackNew)
+        } else if added(PermKind::Artifact) {
+            Some(Sound::AddArtifact)
+        } else if added(PermKind::Other) {
+            Some(Sound::AddPermanent)
+        } else {
+            None
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn sounds_follow_the_board() {
+        use crate::sound::Sound;
+        let (a, b) = (Uuid::from_u128(1), Uuid::from_u128(2));
+        let empty = SoundSnapshot::default();
+        let start = SoundSnapshot { started: true, ..Default::default() };
+        assert_eq!(empty.sound_to(&start), Some(Sound::GameStart));
+        assert_eq!(start.sound_to(&start), None);
+        let land = SoundSnapshot { perms: HashMap::from([(a, PermKind::Other)]), ..start.clone() };
+        assert_eq!(start.sound_to(&land), Some(Sound::AddPermanent));
+        let bear = SoundSnapshot { perms: HashMap::from([(a, PermKind::Other), (b, PermKind::Creature)]), ..start.clone() };
+        assert_eq!(land.sound_to(&bear), Some(Sound::Summon));
+        assert_eq!(bear.sound_to(&land), Some(Sound::Died));
+        let attacking = SoundSnapshot { attackers: 1, ..bear.clone() };
+        assert_eq!(bear.sound_to(&attacking), Some(Sound::Attack));
+        let stacked = SoundSnapshot { stack: 1, ..bear.clone() };
+        assert_eq!(bear.sound_to(&stacked), Some(Sound::StackNew));
+    }
 
     #[test]
     fn hotkeys_and_symbols() {

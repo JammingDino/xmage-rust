@@ -269,6 +269,8 @@ pub struct TableSettings {
     pub card_scale: f32,
     /// Hand card size, 1.0 = default.
     pub hand_scale: f32,
+    /// Game sounds (the Java client's `sounds/*.wav`).
+    pub sounds: bool,
 }
 
 pub const CARD_SCALE_RANGE: (f32, f32) = (0.6, 1.6);
@@ -283,6 +285,7 @@ impl Default for TableSettings {
             log_collapsed: None,
             card_scale: 1.0,
             hand_scale: 1.0,
+            sounds: true,
         }
     }
 }
@@ -923,7 +926,7 @@ mod tests {
         }
         let mut s = ClientSettings::default();
         s.appearance.theme = Theme::Arena;
-        s.table = TableSettings { layout: TableLayout::Arena, hand: HandStyle::Arena, pass_buttons: PassButtons::Floating, auto_skip: true, log_collapsed: None, card_scale: 1.2, hand_scale: 0.8 };
+        s.table = TableSettings { layout: TableLayout::Arena, hand: HandStyle::Arena, pass_buttons: PassButtons::Floating, auto_skip: true, log_collapsed: None, card_scale: 1.2, hand_scale: 0.8, sounds: false };
         let back = ClientSettings::parse(&s.to_toml().unwrap()).unwrap();
         assert_eq!(back.appearance.theme, Theme::Arena);
         assert_eq!(back.table, s.table);
