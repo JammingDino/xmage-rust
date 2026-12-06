@@ -187,6 +187,8 @@ pub struct GameScreen {
     log_scroll: ScrollHandle,
     /// Scrollbars: opponents' half, my half, stack column, zone popup.
     scrolls: [ScrollHandle; 4],
+    /// Where cards and players were painted, for the combat arrows.
+    spots: super::combat::Spots,
     /// Last send error, shown in the prompt bar.
     error: Option<String>,
     /// Joining the game / its chat failed.
@@ -301,6 +303,7 @@ impl GameScreen {
             amount_for: -1,
             log_scroll: ScrollHandle::new(),
             scrolls: Default::default(),
+            spots: Default::default(),
             error: None,
             join_error: None,
             log_len: 0,
@@ -492,8 +495,18 @@ impl GameScreen {
         self.maybe_auto_skip(cx);
         if let Some((mut policy, until)) = self.autoplay.take() {
             let st = &self.model.state;
-            if st.turn() < until && !self.model.is_over() {
-                if let Some(a) = policy.answer(st) {
+            // Screenshot hook: `GPUI_AUTOPLAY_UNTIL_COMBAT=attack|block` keeps going
+            // past the turn until combat has attackers (or blockers), then stops.
+            let mode = std::env::var("GPUI_AUTOPLAY_UNTIL_COMBAT").unwrap_or_default();
+            let combat_wait = match mode.as_str() {
+                "attack" => st.view.as_ref().is_none_or(|v| v.combat.is_empty()),
+                "block" => st.view.as_ref().is_none_or(|v| v.combat.iter().all(|g| g.blockers.as_ref().is_none_or(|b| b.entries.0.is_empty()))),
+                _ => false,
+            };
+            if (st.turn() < until || combat_wait) && !self.model.is_over() {
+                // In "block" mode, block with the first possible blocker (the policy never blocks).
+                let blocker = (mode == "block").then(|| st.prompt.as_ref().and_then(|p| p.option_uuids(g::option::POSSIBLE_BLOCKERS).first().copied())).flatten();
+                if let Some(a) = blocker.map(Answer::Click).or_else(|| policy.answer(st)) {
                     self.answer(a, cx);
                 }
                 self.autoplay = Some((policy, until));
@@ -773,6 +786,7 @@ impl GameScreen {
         let pin_face = f.clone();
         let (w, h) = size.dims();
         self.card_visual(&f, w, h, size, mark)
+            .child(super::combat::spot(&self.spots, id))
             .id(SharedString::from(format!("card-{id}")))
             .when(clickable, |d| d.cursor_pointer())
             .on_hover(cx.listener(move |this, on: &bool, _, cx| this.set_hover(&hover_face, *on, cx)))
@@ -801,6 +815,11 @@ impl GameScreen {
         }
         if f.sick {
             badges.push(Self::badge("sick".to_string(), theme::faint()).into_any_element());
+        }
+        match self.model.state.view.as_ref().and_then(|v| super::combat::role(&v.combat, f.id)) {
+            Some(super::combat::Link::Attack) => badges.insert(0, Self::chip("ATTACKING".into(), theme::error()).into_any_element()),
+            Some(super::combat::Link::Block) => badges.insert(0, Self::chip("BLOCKING".into(), theme::accent()).into_any_element()),
+            None => {}
         }
         for a in &f.attached {
             badges.push(Self::badge(format!("+ {a}"), theme::whisper()).into_any_element());

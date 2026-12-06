@@ -58,6 +58,9 @@ impl Render for GameScreen {
         }
         let t = crate::settings::shared().get().table.clone();
         super::set_card_scales(&t);
+        // Refilled while this frame paints; the arrows read it afterwards.
+        self.spots.borrow_mut().clear();
+        let arrows = self.model.state.view.as_ref().map(|v| super::super::combat::links(&v.combat)).unwrap_or_default();
         let clickable: HashSet<Uuid> = self.model.state.clickable().into_iter().collect();
         let body = match t.layout {
             TableLayout::Classic => self.classic(&t, &clickable, window, cx),
@@ -78,6 +81,7 @@ impl Render for GameScreen {
             .child(self.top_bar(cx))
             .children(self.result_banner(cx))
             .child(body)
+            .when(!arrows.is_empty(), |d| d.child(super::super::combat::overlay(self.spots.clone(), arrows, theme::error(), theme::accent())))
             .children(self.dragged_card())
             .children(self.zone_modal(&clickable, cx))
             .children(self.request_modal(cx))
@@ -180,6 +184,8 @@ impl GameScreen {
         let name = if me && !self.model.is_watching() { format!("{} (you)", p.name) } else { p.name.clone() };
         div()
             .id(SharedString::from(format!("chip-{id}")))
+            .relative()
+            .child(super::super::combat::spot(&self.spots, id))
             .flex()
             .flex_col()
             .gap_1()
@@ -242,7 +248,9 @@ impl GameScreen {
                     .when(active, |d| {
                         d.shadow(vec![gpui::BoxShadow { color: theme::accent().into(), offset: gpui::point(px(0.), px(0.)), blur_radius: px(16.), spread_radius: px(0.) }])
                     })
-                    .child(Self::avatar(p, 44.)),
+                    .relative()
+                    .child(Self::avatar(p, 44.))
+                    .child(super::super::combat::spot(&self.spots, id)),
             )
             .child(
                 div()

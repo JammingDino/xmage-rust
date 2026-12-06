@@ -76,7 +76,7 @@ Short-term work, roughly in order.
   - Screenshots: `crates/xmage-gpui/screenshot-*.png`; script `target/gpui-shot/shots.py`.
 - [ ] Game UI v2:
   - [x] Card sizes (2026-12-06): `[table] card_scale` (battlefield) and `hand_scale`, 80–160%, in Settings → Game → Table. Arena creatures got their own size (they used the hand size, which also hid their current P/T over the art). Lands no longer show a "0/0" chip.
-  - [ ] Combat arrows and blocker assignment polish.
+  - [x] Combat arrows (2026-12-06, `game/combat.rs`): red arrow from each attacker to the player, planeswalker or battle it attacks; blue arrow from each blocker to its attacker; ATTACKING / BLOCKING chips on the cards. Built from `GameView.combat`, so they update live while attackers and blockers are picked. Attack arrows seen in a live game vs COMPUTER_MAD; block arrows covered by a unit test only (the AI never attacked into a blocker in the test runs). Screenshot hook: `GPUI_AUTOPLAY_UNTIL_COMBAT=attack|block` (with `GPUI_AUTOPLAY_UNTIL_TURN`).
   - [ ] Multiplayer layouts.
   - [ ] Sounds.
 - [ ] Deferred game preferences: hotkeys (`control*`), GUI font sizes (`gui*FontSize`), sounds, background/battlefield images, remembered new-table/new-tournament defaults. (`GamePrefs` in `Profile.game` already carries every game `UserData` field, with the Java client's defaults.)
