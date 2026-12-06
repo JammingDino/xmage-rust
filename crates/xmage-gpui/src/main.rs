@@ -133,7 +133,12 @@ fn attach_parent_console() {}
 fn run_window(startup: app::Startup) {
     Application::new().run(|cx: &mut App| {
         input::bind_keys(cx);
-        let bounds = Bounds::centered(None, size(px(1240.), px(800.)), cx);
+        // Screenshot hook: `GPUI_WINDOW_SIZE=1920x1080`.
+        let (w, h) = std::env::var("GPUI_WINDOW_SIZE")
+            .ok()
+            .and_then(|s| s.split_once('x').and_then(|(w, h)| Some((w.trim().parse().ok()?, h.trim().parse().ok()?))))
+            .unwrap_or((1240., 800.));
+        let bounds = Bounds::centered(None, size(px(w), px(h)), cx);
         cx.open_window(
             WindowOptions {
                 window_bounds: Some(WindowBounds::Windowed(bounds)),

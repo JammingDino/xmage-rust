@@ -55,7 +55,7 @@ impl GameScreen {
             .bg(theme::panel())
             .border_t_1()
             .border_color(theme::border())
-            .child(div().w(px(56.)).flex_none().text_size(px(9.)).font_weight(FontWeight::SEMIBOLD).text_color(theme::faint()).child(format!("HAND {n}")))
+            .child(div().w(super::tp(56.)).flex_none().text_size(super::tp(9.)).font_weight(FontWeight::SEMIBOLD).text_color(theme::faint()).child(format!("HAND {n}")))
             .child(
                 div()
                     .id("hand-row")
@@ -82,7 +82,7 @@ impl GameScreen {
         let watching = self.model.is_watching();
         let (cw, ch) = Size::Fan.dims();
         let vw = f32::from(window.viewport_size().width);
-        let side = if self.log_collapsed { 0. } else { 300. };
+        let side = if self.log_collapsed { 0. } else { f32::from(super::tp(300.)) };
         let avail = (vw - side - 340.).max(cw * 2.);
         let step = fan_step(n, cw, avail);
         let total = if n == 0 { 0. } else { cw + step * (n - 1) as f32 };

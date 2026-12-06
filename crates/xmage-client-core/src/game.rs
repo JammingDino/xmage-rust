@@ -584,6 +584,13 @@ pub fn mana_cost(c: &CardView) -> String {
     s
 }
 
+/// A player's command zone (commanders, emblems, dungeons, planes) as card views.
+/// `PlayerView.commandList` holds several `CommandObjectView` classes; they all
+/// carry `id`, `name`, `rules` and the printing, which is all a card face needs.
+pub fn command_zone(p: &PlayerView) -> Vec<CardView> {
+    p.command_list.iter().filter_map(|v| CardView::from_java(v).ok()).filter(|c| !c.id.is_nil()).collect()
+}
+
 /// Is this permanent/card of `t` (e.g. `"LAND"`, `"CREATURE"`)?
 pub fn has_type(c: &CardView, t: &str) -> bool {
     c.card_types.iter().any(|x| x.java_name() == t)

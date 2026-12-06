@@ -13,7 +13,7 @@ use xmage_client_core::game::{CardView, PermanentView, PlayerView};
 
 use super::super::art::{self, ArtKey};
 use super::super::model::{self as gm, Answer, PassKind};
-use super::{Face, GameScreen, GameScreenEvent, Mark, PromptParts, Size, Zone, DRAG_PLAY, DRAG_START};
+use super::{tp, Face, GameScreen, GameScreenEvent, Mark, PromptParts, Size, Zone, DRAG_PLAY, DRAG_START};
 use crate::model::strip_html;
 use crate::settings::{HandStyle, PassButtons, TableLayout, TableSettings};
 use crate::theme;
@@ -58,6 +58,7 @@ impl Render for GameScreen {
         }
         let t = crate::settings::shared().get().table.clone();
         super::set_card_scales(&t);
+        super::UI_SCALE.store(super::window_scale(window.viewport_size()).to_bits(), std::sync::atomic::Ordering::Relaxed);
         // Refilled while this frame paints; the arrows read it afterwards.
         self.spots.borrow_mut().clear();
         let arrows = self.model.state.view.as_ref().map(|v| super::super::combat::links(&v.combat)).unwrap_or_default();
@@ -202,9 +203,9 @@ impl GameScreen {
                     .flex_row()
                     .items_center()
                     .gap_2()
-                    .child(Self::avatar(p, 34.))
+                    .child(Self::avatar(p, f32::from(tp(34.))))
                     .child(div().flex_1().min_w_0().flex().flex_col().child(div().text_sm().font_weight(FontWeight::BOLD).overflow_hidden().whitespace_nowrap().text_ellipsis().child(name)).child(
-                        div().text_size(px(10.)).text_color(theme::muted()).child(format!("Hand {} · Library {}", p.hand_count.max(0), p.library_count.max(0))),
+                        div().text_size(tp(10.)).text_color(theme::muted()).child(format!("Hand {} · Library {}", p.hand_count.max(0), p.library_count.max(0))),
                     ))
                     .child(div().text_2xl().font_weight(FontWeight::EXTRA_BOLD).text_color(if p.life <= 5 { theme::error() } else { theme::accent() }).child(p.life.to_string())),
             )
@@ -237,7 +238,7 @@ impl GameScreen {
             .on_click(cx.listener(move |this, _, _, cx| this.click(id, cx)))
             .child(
                 div()
-                    .size(px(58.))
+                    .size(tp(58.))
                     .flex()
                     .items_center()
                     .justify_center()
@@ -249,7 +250,7 @@ impl GameScreen {
                         d.shadow(vec![gpui::BoxShadow { color: theme::accent().into(), offset: gpui::point(px(0.), px(0.)), blur_radius: px(16.), spread_radius: px(0.) }])
                     })
                     .relative()
-                    .child(Self::avatar(p, 44.))
+                    .child(Self::avatar(p, f32::from(tp(44.))))
                     .child(super::super::combat::spot(&self.spots, id)),
             )
             .child(
@@ -285,8 +286,9 @@ impl GameScreen {
         z.as_ref().map(|z| z.entries.values().collect()).unwrap_or_default()
     }
 
-    /// Library (backs), graveyard (top card face up) and exile (top card, tinted), with counts.
-    fn piles(&self, p: &PlayerView, cx: &mut Context<Self>) -> impl IntoElement {
+    /// Library (backs), graveyard (top card face up) and exile (top card, tinted), with
+    /// counts, then the command zone's cards (a castable commander glows like a hand card).
+    fn piles(&self, p: &PlayerView, clickable: &HashSet<Uuid>, cx: &mut Context<Self>) -> impl IntoElement {
         let pile = |zone: Zone, label: &'static str, n: usize, top: Option<Face>, cx: &mut Context<Self>| {
             let (w, h) = Size::Tiny.dims();
             let player = p.player_id;
@@ -322,18 +324,27 @@ impl GameScreen {
                             ),
                         ),
                 )
-                .child(div().text_size(px(9.)).text_color(theme::muted()).child(label))
+                .child(div().text_size(tp(9.)).text_color(theme::muted()).child(label))
         };
         let grave = Self::zone_cards(p, Zone::Graveyard);
         let exile = Self::zone_cards(p, Zone::Exile);
+        let command: Vec<AnyElement> = xmage_client_core::game::command_zone(p)
+            .iter()
+            .map(|c| {
+                let card = self.card_face(Face::card(c), Size::Command, self.mark_of(c.id, clickable), cx);
+                div().flex().flex_col().items_center().gap(px(2.)).child(card).child(div().text_size(tp(9.)).text_color(theme::muted()).child("COMMAND")).into_any_element()
+            })
+            .collect();
         div()
             .flex()
             .flex_row()
+            .flex_wrap()
             .items_end()
             .gap_2()
             .child(pile(Zone::Library, "LIBRARY", p.library_count.max(0) as usize, None, cx))
             .child(pile(Zone::Graveyard, "GRAVEYARD", grave.len(), grave.last().map(|c| Face::card(c)), cx))
             .child(pile(Zone::Exile, "EXILE", exile.len(), exile.last().map(|c| Face::card(c)), cx))
+            .children(command)
     }
 
     /// The cards of an opened pile, live (they update with the game).
@@ -409,8 +420,8 @@ impl GameScreen {
                             .flex_col()
                             .gap(px(2.))
                             .child(div().text_xs().font_weight(FontWeight::BOLD).child(c.name.clone()))
-                            .when(i == 0, |d| d.child(div().text_size(px(9.)).text_color(theme::accent()).child("TOP — resolves next")))
-                            .child(div().text_size(px(10.)).text_color(theme::muted()).max_h(px(52.)).overflow_hidden().child(rule)),
+                            .when(i == 0, |d| d.child(div().text_size(tp(9.)).text_color(theme::accent()).child("TOP — resolves next")))
+                            .child(div().text_size(tp(10.)).text_color(theme::muted()).max_h(px(52.)).overflow_hidden().child(rule)),
                     )
                     .into_any_element()
             })
@@ -435,7 +446,7 @@ impl GameScreen {
             .cursor_pointer()
             .hover(|s| s.bg(theme::row_hover()).border_color(theme::accent()))
             .child(div().text_xs().text_color(theme::text()).child(k.label()))
-            .child(div().text_size(px(9.)).font_weight(FontWeight::BOLD).text_color(theme::accent()).child(k.key()))
+            .child(div().text_size(tp(9.)).font_weight(FontWeight::BOLD).text_color(theme::accent()).child(k.key()))
             .on_click(cx.listener(move |this, _, _, cx| {
                 crate::sound::play(crate::sound::Sound::Skip);
                 this.answer(Answer::Pass(k.action()), cx)
@@ -493,7 +504,7 @@ impl GameScreen {
                 let buttons: Vec<AnyElement> = PassKind::PRIMARY.into_iter().enumerate().map(|(i, k)| self.pass_button(k, i, false, cx).into_any_element()).collect();
                 div()
                     .id("pass-strip")
-                    .w(px(150.))
+                    .w(tp(150.))
                     .flex_none()
                     .flex()
                     .flex_col()
@@ -530,7 +541,7 @@ impl GameScreen {
     /// Log and table chat, on the right (unless collapsed).
     fn log_side(&self, cx: &mut Context<Self>) -> impl IntoElement {
         div()
-            .w(px(300.))
+            .w(tp(300.))
             .flex_none()
             .flex()
             .flex_col()
@@ -603,10 +614,10 @@ impl GameScreen {
     fn classic(&self, t: &TableSettings, clickable: &HashSet<Uuid>, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         let (mine, opps) = self.players();
         let opp_side: Vec<AnyElement> =
-            opps.iter().map(|p| div().flex().flex_col().gap_2().child(self.player_chip(p, false, clickable, cx)).child(self.piles(p, cx)).into_any_element()).collect();
-        let my_side = mine.map(|p| div().flex().flex_col().gap_2().child(self.piles(p, cx)).child(self.player_chip(p, true, clickable, cx)));
+            opps.iter().map(|p| div().flex().flex_col().gap_2().child(self.player_chip(p, false, clickable, cx)).child(self.piles(p, clickable, cx)).into_any_element()).collect();
+        let my_side = mine.map(|p| div().flex().flex_col().gap_2().child(self.piles(p, clickable, cx)).child(self.player_chip(p, true, clickable, cx)));
         let left = div()
-            .w(px(200.))
+            .w(tp(200.))
             .flex_none()
             .flex()
             .flex_col()
@@ -683,7 +694,7 @@ impl GameScreen {
                 .when(stack_n == 0, |d| d.child(div().text_xs().text_color(theme::faint()).child("Empty")))
                 .children(stack),
         )
-        .w(px(220.))
+        .w(tp(220.))
         .flex_none()
         .bg(theme::panel())
         .border_l_1()
@@ -728,7 +739,7 @@ impl GameScreen {
         let empty = gm::Battlefield::default();
         let ob = opp.map(gm::battlefield).unwrap_or_default();
         let mb = mine.map(gm::battlefield).unwrap_or(empty);
-        let row = |cards: Vec<AnyElement>| div().flex().flex_row().flex_wrap().items_center().justify_center().gap_2().px(px(150.)).children(cards);
+        let row = |cards: Vec<AnyElement>| div().flex().flex_row().flex_wrap().items_center().justify_center().gap_2().px(tp(150.)).children(cards);
 
         // Top strip: opponent's hand (backs), avatar + life, piles.
         let backs = opp.map(|p| p.hand_count.max(0) as usize).unwrap_or(0);
@@ -753,14 +764,14 @@ impl GameScreen {
                     .children((0..n).map(|i| div().absolute().top_0().left(px(step * i as f32)).child(Self::back_card(w, h))))
             }))
             .children(opp.map(|p| self.big_life(p, clickable, cx)))
-            .child(side(true).children(opp.map(|p| self.piles(p, cx))));
+            .child(side(true).children(opp.map(|p| self.piles(p, clickable, cx))));
         let bottom = div()
             .flex()
             .flex_row()
             .items_center()
             .child(side(false).child(self.prompt_line(cx)))
             .children(mine.map(|p| self.big_life(p, clickable, cx)))
-            .child(side(true).children(mine.map(|p| self.piles(p, cx))));
+            .child(side(true).children(mine.map(|p| self.piles(p, clickable, cx))));
 
         let opp_lands = row(self.perm_cards(&ob.lands, Size::Land, clickable, cx));
         let opp_crea = row(self.perm_cards(&ob.creatures, Size::Creature, clickable, cx));
@@ -811,7 +822,7 @@ impl GameScreen {
                     .right(px(16.))
                     .top_0()
                     .bottom(px(hand_h))
-                    .w(px(240.))
+                    .w(tp(240.))
                     .flex()
                     .flex_col()
                     .justify_center()

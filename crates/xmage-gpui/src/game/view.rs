@@ -146,6 +146,8 @@ enum Size {
     Fan,
     /// Zone piles and the opponent's hand backs.
     Tiny,
+    /// Command zone cards (commanders, emblems), next to the piles.
+    Command,
 }
 
 /// `[table] card_scale` / `hand_scale` as f32 bits, set each render from the settings.
@@ -158,19 +160,49 @@ fn set_card_scales(t: &crate::settings::TableSettings) {
     HAND_SCALE.store(t.hand_scale.clamp(lo, hi).to_bits(), Ordering::Relaxed);
 }
 
+/// How much bigger the game draws on a big window: 1 at 1240×800 and below,
+/// up to 2.5. Cards (and what is written on them) grow by this; text and side
+/// panels by half as much ([`text_scale`]). Set each render from the window size.
+static UI_SCALE: AtomicU32 = AtomicU32::new(0x3f80_0000);
+
+pub(crate) fn window_scale(size: gpui::Size<gpui::Pixels>) -> f32 {
+    (f32::from(size.width) / 1240.).min(f32::from(size.height) / 800.).clamp(1., 2.5)
+}
+
+/// The rem multiplier while a game is on screen.
+pub(crate) fn text_scale(size: gpui::Size<gpui::Pixels>) -> f32 {
+    1. + (window_scale(size) - 1.) * 0.5
+}
+
+fn ui() -> f32 {
+    f32::from_bits(UI_SCALE.load(Ordering::Relaxed))
+}
+
+/// Pixels that grow with the cards (labels drawn on a card).
+fn sp(v: f32) -> gpui::Pixels {
+    px(v * ui())
+}
+
+/// Pixels that grow with the text (panel widths, small labels).
+fn tp(v: f32) -> gpui::Pixels {
+    px(v * (1. + (ui() - 1.) * 0.5))
+}
+
 impl Size {
-    /// Portrait, card-shaped (63 × 88 mm), times the battlefield or hand scale.
+    /// Portrait, card-shaped (63 × 88 mm), times the window and the battlefield or hand scale.
     fn dims(self) -> (f32, f32) {
+        let k = ui();
         let ((w, h), scale) = match self {
             Size::Permanent => ((64., 89.), &CARD_SCALE),
             Size::Land => ((54., 75.), &CARD_SCALE),
+            Size::Command => ((58., 81.), &CARD_SCALE),
             Size::Creature => ((80., 112.), &CARD_SCALE),
             Size::Hand => ((80., 112.), &HAND_SCALE),
             Size::Fan => ((110., 154.), &HAND_SCALE),
-            Size::Small => return (50., 70.),
-            Size::Tiny => return (44., 62.),
+            Size::Small => return (50. * k, 70. * k),
+            Size::Tiny => return (44. * k, 62. * k),
         };
-        let s = f32::from_bits(scale.load(Ordering::Relaxed));
+        let s = f32::from_bits(scale.load(Ordering::Relaxed)) * k;
         (w * s, h * s)
     }
 }
@@ -388,6 +420,9 @@ impl GameScreen {
                     out.push((perm.id, Face::perm(perm, vec![]).art));
                 }
                 // Zone piles: top of graveyard and exile, and the library's card back.
+                for c in g::command_zone(p) {
+                    out.push((c.id, Face::card(&c).art));
+                }
                 for z in [&p.graveyard, &p.exile] {
                     if let Some(c) = z.as_ref().and_then(|z| z.entries.values().last()) {
                         out.push((c.id, Face::card(c).art));
@@ -526,6 +561,7 @@ impl GameScreen {
                 // In "block" mode, block with the first possible blocker (the policy never blocks).
                 let blocker = (mode == "block").then(|| st.prompt.as_ref().and_then(|p| p.option_uuids(g::option::POSSIBLE_BLOCKERS).first().copied())).flatten();
                 if let Some(a) = blocker.map(Answer::Click).or_else(|| policy.answer(st)) {
+                    debug_log(|| format!("autoplay {}", a.describe(st)));
                     self.answer(a, cx);
                 }
                 self.autoplay = Some((policy, until));
@@ -738,13 +774,13 @@ impl GameScreen {
                 .flex()
                 .items_center()
                 .justify_center()
-                .min_w(px(14.))
-                .h(px(14.))
-                .px(px(2.))
+                .min_w(sp(14.))
+                .h(sp(14.))
+                .px(sp(2.))
                 .rounded_full()
                 .bg(bg)
                 .text_color(fg)
-                .text_size(px(9.))
+                .text_size(sp(9.))
                 .font_weight(FontWeight::BOLD)
                 .child(s)
         }))
@@ -782,14 +818,14 @@ impl GameScreen {
             .inset_0()
             .flex()
             .flex_col()
-            .gap(px(2.))
-            .p(px(4.))
+            .gap(sp(2.))
+            .p(sp(4.))
             .bg(Self::frame(f))
             .child(
                 div()
-                    .text_size(px(if big { 11. } else { 9. }))
-                    .line_height(px(if big { 13. } else { 11. }))
-                    .max_h(px(if big { 26. } else { 22. }))
+                    .text_size(sp(if big { 11. } else { 9. }))
+                    .line_height(sp(if big { 13. } else { 11. }))
+                    .max_h(sp(if big { 26. } else { 22. }))
                     .overflow_hidden()
                     .font_weight(FontWeight::BOLD)
                     .text_color(theme::text())
@@ -797,7 +833,7 @@ impl GameScreen {
             )
             .child(Self::cost_row(&f.cost))
             .when(size != Size::Small, |d| {
-                d.child(div().text_size(px(8.)).line_height(px(10.)).max_h(px(20.)).overflow_hidden().text_color(theme::muted()).child(f.type_line.clone()))
+                d.child(div().text_size(sp(8.)).line_height(sp(10.)).max_h(sp(20.)).overflow_hidden().text_color(theme::muted()).child(f.type_line.clone()))
             })
     }
 
@@ -894,12 +930,12 @@ impl GameScreen {
     }
 
     fn badge(text: String, colour: Rgba) -> impl IntoElement {
-        div().px(px(3.)).rounded(px(3.)).border_1().border_color(colour).bg(gpui::rgba(0x000000b0)).text_size(px(9.)).text_color(colour).child(text)
+        div().px(sp(3.)).rounded(px(3.)).border_1().border_color(colour).bg(gpui::rgba(0x000000b0)).text_size(sp(9.)).text_color(colour).child(text)
     }
 
     /// Solid label that reads on top of card art.
     fn chip(text: String, colour: Rgba) -> impl IntoElement {
-        div().px(px(3.)).rounded(px(3.)).bg(gpui::rgba(0x000000c8)).text_size(px(9.)).font_weight(FontWeight::BOLD).text_color(colour).child(text)
+        div().px(sp(3.)).rounded(px(3.)).bg(gpui::rgba(0x000000c8)).text_size(sp(9.)).font_weight(FontWeight::BOLD).text_color(colour).child(text)
     }
 
     /// The hovered (else pinned) card, large, with its rules text.
@@ -918,7 +954,7 @@ impl GameScreen {
             None if !f.set.is_empty() => format!("{} #{}", f.set, f.number),
             None => String::new(),
         };
-        let (w, h) = (250., 349.);
+        let (w, h) = (250. * ui(), 349. * ui());
         let picture = match art {
             Some(a) => img(a.large).w(px(w)).h(px(h)).rounded(px(10.)).object_fit(ObjectFit::Contain).into_any_element(),
             None => div().relative().w(px(w)).h(px(h)).rounded(px(10.)).overflow_hidden().child(Self::text_face(f, Size::Hand)).into_any_element(),
@@ -1003,7 +1039,7 @@ impl GameScreen {
                 .items_start()
                 .gap_2()
                 .min_h(px(size.dims().1 + 6.))
-                .child(div().w(px(56.)).flex_none().pt_1().text_size(px(9.)).font_weight(FontWeight::SEMIBOLD).text_color(theme::faint()).child(format!("{} {n}", label.to_uppercase())))
+                .child(div().w(tp(56.)).flex_none().pt_1().text_size(tp(9.)).font_weight(FontWeight::SEMIBOLD).text_color(theme::faint()).child(format!("{} {n}", label.to_uppercase())))
                 // Centred so sideways (tapped) cards line up with upright ones.
                 .child(div().flex_1().min_w_0().flex().flex_row().flex_wrap().items_center().gap_2().children(cards))
         };
@@ -1243,5 +1279,20 @@ impl GameScreen {
                 .child(widgets::title(if r.title.is_empty() { "Question".to_string() } else { r.title.clone() }, strip_html(&r.message)))
                 .child(div().flex().flex_row().justify_end().gap_2().children(buttons)),
         ))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use gpui::{px, size};
+
+    #[test]
+    fn window_scale_grows_with_the_smaller_side() {
+        assert_eq!(super::window_scale(size(px(1000.), px(700.))), 1.);
+        assert_eq!(super::window_scale(size(px(2480.), px(1600.))), 2.);
+        // Wide but short: height decides.
+        assert_eq!(super::window_scale(size(px(3000.), px(1000.))), 1.25);
+        assert_eq!(super::window_scale(size(px(8000.), px(8000.))), 2.5);
+        assert_eq!(super::text_scale(size(px(2480.), px(1600.))), 1.5);
     }
 }

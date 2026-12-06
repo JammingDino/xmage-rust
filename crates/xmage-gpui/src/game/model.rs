@@ -600,9 +600,11 @@ impl AutoPolicy {
                         _ => Answer::Bool(false),
                     }
                 } else if st.is_my_turn() && st.stack().is_empty() && is_main(v.step.as_ref()) && !stuck {
-                    let hand = st.hand();
-                    let playable: Vec<&CardView> = hand.into_iter().filter(|c| st.is_playable(c.id) && !self.tried.contains(&c.id)).collect();
-                    let pick = playable.iter().find(|c| g::has_type(c, "LAND")).or_else(|| playable.first());
+                    // Hand cards, then a commander in the command zone; a land first, then the commander.
+                    let command = st.me().map(g::command_zone).unwrap_or_default();
+                    let playable: Vec<&CardView> = st.hand().into_iter().chain(&command).filter(|c| st.is_playable(c.id) && !self.tried.contains(&c.id)).collect();
+                    let commander = playable.iter().find(|c| command.iter().any(|k| k.id == c.id));
+                    let pick = playable.iter().find(|c| g::has_type(c, "LAND")).or(commander).or_else(|| playable.first());
                     match pick {
                         Some(c) => self.click(c.id),
                         None => Answer::Bool(false),

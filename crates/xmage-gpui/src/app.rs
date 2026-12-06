@@ -112,8 +112,10 @@ impl XMageApp {
 
 impl Render for XMageApp {
     fn render(&mut self, window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        // Font scale: every rem-based size follows the root rem.
-        window.set_rem_size(theme::rem_size());
+        // Font scale: every rem-based size follows the root rem; a game on a big window grows it too.
+        let in_game = matches!(&self.screen, Screen::Lobby(l) if l.read(cx).in_game());
+        let game_scale = if in_game { crate::game::view::text_scale(window.viewport_size()) } else { 1. };
+        window.set_rem_size(theme::rem_size() * game_scale);
         let subtitle = match &self.screen {
             Screen::Login(_) => "Connect".to_string(),
             Screen::Lobby(l) => l.read(cx).subtitle(cx),
@@ -125,7 +127,6 @@ impl Render for XMageApp {
         };
         let body = body.when_some(self.settings.as_ref().map(|(v, _)| v.clone()), |d, v| d.child(widgets::modal(v)));
         let body = body.when_some(update::notes_panel(&self.updater, cx), |d, p| d.child(p));
-        let in_game = matches!(&self.screen, Screen::Lobby(l) if l.read(cx).in_game());
         let banner = update::banner(&self.updater, in_game, cx);
         div()
             .size_full()

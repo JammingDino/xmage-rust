@@ -232,6 +232,21 @@ impl LobbyView {
                             f.wins = 1;
                             f.deck = crate::settings::DeckSource::TestDeck;
                             f.seats = vec![xmage_client_core::tables::PlayerType::HUMAN, xmage_client_core::tables::PlayerType::COMPUTER_MAD];
+                            // Screenshot hooks: `GPUI_DEMO_GAME_TYPE`, `GPUI_DEMO_DECK_TYPE`,
+                            // `GPUI_DEMO_DECK` (a .dck for everyone), `GPUI_DEMO_COMPUTERS` (count).
+                            let env = |k: &str| std::env::var(k).ok().filter(|v| !v.is_empty());
+                            if let Some(g) = env("GPUI_DEMO_GAME_TYPE") {
+                                f.game_type = g;
+                            }
+                            if let Some(d) = env("GPUI_DEMO_DECK_TYPE") {
+                                f.deck_type = d;
+                            }
+                            if let Some(p) = env("GPUI_DEMO_DECK") {
+                                f.deck = crate::settings::DeckSource::File(p.into());
+                            }
+                            if let Some(n) = env("GPUI_DEMO_COMPUTERS").and_then(|n| n.parse::<usize>().ok()) {
+                                f.seats.resize(n + 1, xmage_client_core::tables::PlayerType::COMPUTER_MAD);
+                            }
                             let id = session.create_table(&f)?;
                             // The table shows READY_TO_START once the computer has its seat.
                             std::thread::sleep(Duration::from_millis(500));
