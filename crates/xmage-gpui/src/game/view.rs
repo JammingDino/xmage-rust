@@ -426,8 +426,18 @@ impl GameScreen {
         cx.notify();
     }
 
-    pub fn game_id(&self) -> Uuid {
-        self.model.game_id()
+    pub fn table_id(&self) -> Uuid {
+        self.model.table_id
+    }
+
+    /// Waiting on our answer (for the game switcher).
+    pub fn needs_you(&self) -> bool {
+        !self.model.is_watching() && self.model.state.prompt.is_some()
+    }
+
+    /// Take keyboard focus on the next render (after switching to this game).
+    pub fn refocus(&mut self) {
+        self.focus_pending = true;
     }
 
     /// For the title bar: "Game · A vs B" (or "Watching · A vs B").

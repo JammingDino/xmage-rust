@@ -33,7 +33,7 @@ The end state is full play: tables, decks, games and tournaments.
 Short-term work, roughly in order.
 
 - [ ] Play a whole game through by hand (joining and watching are done): fan hover/drag-to-play, pile clicks, unread pill, ⟩ button, auto-skip in a live game, title bar buttons and snapping. Register/Forgot password against a server with mail enabled.
-- [ ] Reconnect: the Java server re-sends every unfinished game the user is in and the client jumps to whichever arrives last. Offer a choice instead.
+- [x] Reconnect (2026-12-06): every started game stays live in the background (the Java server sends `GAME_INIT` once per reconnect, so a dropped screen can't be rebuilt). The first game shows; a "Your games" strip switches between the lobby and each game, named by table, with ● on games waiting on you. Verified against 17271 by reconnecting into two games.
 - [ ] Scrollbars elsewhere: `widgets::scroll_area` (thin thumb) is only used by the settings pane. The flag list, ignore list, lobby lists and game log still scroll with no visible cue.
 - [ ] Exercise self-update install/swap end to end with a real release.
 

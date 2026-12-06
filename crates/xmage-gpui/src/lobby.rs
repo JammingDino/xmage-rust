@@ -81,8 +81,12 @@ pub struct LobbyView {
     overlay: Option<(Overlay, Subscription)>,
     /// Banner over the table list (game started, table closed, …).
     notice: Option<(Tone, SharedString)>,
-    /// The game we are playing; replaces the lobby while open.
-    game: Option<(Entity<GameScreen>, Subscription)>,
+    /// Every game we are in (played or watched). All stay live, so a game
+    /// that isn't shown keeps its state: the Java server sends `GAME_INIT`
+    /// once, after `START_GAME`, and not again when the screen is reopened.
+    games: Vec<(Uuid, Entity<GameScreen>, Subscription)>,
+    /// The game that replaces the lobby; `None` shows the lobby.
+    shown: Option<Uuid>,
     _tasks: Vec<Task<()>>,
 }
 
@@ -132,7 +136,8 @@ impl LobbyView {
             selected: None,
             overlay: None,
             notice: None,
-            game: None,
+            games: Vec::new(),
+            shown: None,
             _tasks: vec![pump, refresh],
         };
         this.sync_chat(cx);
@@ -145,15 +150,20 @@ impl LobbyView {
 
     /// For the title bar: "Lobby — server", or the game's "Game · A vs B".
     pub fn subtitle(&self, cx: &gpui::App) -> String {
-        match &self.game {
-            Some((g, _)) => g.read(cx).subtitle(),
+        match self.shown_game() {
+            Some(g) => g.read(cx).subtitle(),
             None => format!("Lobby — {}", self.session.server),
         }
     }
 
-    /// A game (played or watched) is open.
+    /// A game (played or watched) is on screen.
     pub fn in_game(&self) -> bool {
-        self.game.is_some()
+        self.shown.is_some()
+    }
+
+    fn shown_game(&self) -> Option<&Entity<GameScreen>> {
+        let id = self.shown?;
+        self.games.iter().find(|(g, ..)| *g == id).map(|(_, v, _)| v)
     }
 
     pub fn chat(&self) -> &Entity<ChatPanel> {
@@ -164,12 +174,17 @@ impl LobbyView {
     fn apply_events(&mut self, evs: Vec<Event>, cx: &mut Context<Self>) -> bool {
         let mut chat_changed = false;
         for ev in evs {
-            // The game screen sees everything first (game callbacks, its chat, requests).
-            if let Some((game, _)) = &self.game {
-                if crate::game::model::is_game_event(&ev) || matches!(ev, Event::Chat { chat_id, .. } if chat_id != self.session.chat) {
-                    game.update(cx, |g, cx| g.apply(&ev, cx));
-                    continue;
+            // Game screens see everything first (game callbacks, their chats, requests);
+            // each keeps only its own game's.
+            if !self.games.is_empty() && (crate::game::model::is_game_event(&ev) || matches!(ev, Event::Chat { chat_id, .. } if chat_id != self.session.chat)) {
+                // A request naming no game goes to the one on screen (or the newest).
+                let only = matches!(&ev, Event::UserRequest(r) if r.game_id.is_nil()).then(|| self.shown.unwrap_or_else(|| self.games.last().unwrap().0));
+                for (id, g, _) in &self.games {
+                    if only.is_none_or(|o| o == *id) {
+                        g.update(cx, |g, cx| g.apply(&ev, cx));
+                    }
                 }
+                continue;
             }
             match self.state.apply_event(ev, self.session.chat) {
                 Applied::Nothing => {}
@@ -273,27 +288,88 @@ impl LobbyView {
         }
     }
 
-    /// `START_GAME`: show the game screen (the next game of a match replaces the last).
-    /// `player = None`: watch it (`WATCHGAME`).
+    /// `START_GAME` (or `WATCHGAME` with `player = None`): open a game screen.
+    /// The next game of a match replaces the last one of that table. On
+    /// reconnect the server re-sends every unfinished game; the first one
+    /// shows and the rest wait in the game switcher instead of each taking
+    /// over the screen in turn.
     fn open_game(&mut self, table: Uuid, game: Uuid, player: Option<Uuid>, cx: &mut Context<Self>) {
-        if self.game.as_ref().is_some_and(|(g, _)| g.read(cx).game_id() == game) {
+        if self.games.iter().any(|(g, ..)| *g == game) {
             return;
+        }
+        let mut show = self.shown.is_none() || player.is_none();
+        if let Some(i) = self.games.iter().position(|(_, v, _)| v.read(cx).table_id() == table) {
+            let (old, ..) = self.games.remove(i);
+            show |= self.shown == Some(old);
         }
         let session = self.session.clone();
         let view = cx.new(|cx| match player {
             Some(player) => GameScreen::new(session, table, game, player, cx),
             None => GameScreen::watch(session, table, game, cx),
         });
-        let sub = cx.subscribe(&view, |this, _, ev: &GameScreenEvent, cx| match ev {
-            GameScreenEvent::BackToLobby => {
-                this.game = None;
-                cx.notify();
-            }
+        let sub = cx.subscribe(&view, move |this, _, ev: &GameScreenEvent, cx| match ev {
+            GameScreenEvent::BackToLobby => this.close_game(game, cx),
             GameScreenEvent::OpenSettings => cx.emit(LobbyEvent::OpenSettings),
         });
+        self.games.push((game, view, sub));
+        if show {
+            self.show_game(Some(game), cx);
+        }
         self.notice = None;
-        self.game = Some((view, sub));
         cx.notify();
+    }
+
+    /// The game has been left (quit or stopped watching).
+    fn close_game(&mut self, game: Uuid, cx: &mut Context<Self>) {
+        self.games.retain(|(g, ..)| *g != game);
+        if self.shown == Some(game) {
+            self.shown = None;
+        }
+        cx.notify();
+    }
+
+    /// Put a game (or, with `None`, the lobby) on screen.
+    fn show_game(&mut self, game: Option<Uuid>, cx: &mut Context<Self>) {
+        self.shown = game;
+        if let Some(g) = self.shown_game().cloned() {
+            g.update(cx, |g, _| g.refocus());
+        }
+        cx.notify();
+    }
+
+    /// Lobby and every open game, one chip each; a dot marks a game waiting on you.
+    /// Shown when there is somewhere else to go: in the lobby with a game open,
+    /// or in a game with another one open.
+    fn game_switcher(&self, cx: &mut Context<Self>) -> Option<gpui::Div> {
+        let wanted = if self.shown.is_some() { self.games.len() > 1 } else { !self.games.is_empty() };
+        if !wanted {
+            return None;
+        }
+        let lobby = widgets::segment("switch-lobby", "Lobby", self.shown.is_none()).on_click(cx.listener(|this, _, _, cx| this.show_game(None, cx)));
+        let chips = self.games.iter().enumerate().map(|(i, (id, g, _))| {
+            let (g, id) = (g.read(cx), *id);
+            let on = self.shown == Some(id);
+            // Table names tell apart two games against the same opponent.
+            let name = self.state.snapshot.table(g.table_id()).map(|t| t.name.clone()).filter(|n| !n.is_empty()).unwrap_or_else(|| g.subtitle());
+            let label = if g.needs_you() && !on { format!("● {name}") } else { name };
+            widgets::segment(("switch-game", i), label, on).on_click(cx.listener(move |this, _, _, cx| this.show_game(Some(id), cx)))
+        });
+        Some(
+            div()
+                .flex()
+                .flex_row()
+                .flex_wrap()
+                .items_center()
+                .gap_1()
+                .px_3()
+                .py_1()
+                .bg(theme::panel())
+                .border_b_1()
+                .border_color(theme::border())
+                .child(div().pr_2().text_xs().text_color(theme::faint()).child("YOUR GAMES"))
+                .child(lobby)
+                .children(chips),
+        )
     }
 
     fn set_notice(&mut self, tone: Tone, text: impl Into<SharedString>, cx: &mut Context<Self>) {
@@ -689,8 +765,9 @@ impl LobbyView {
 
 impl Render for LobbyView {
     fn render(&mut self, _: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {
-        if let Some((game, _)) = &self.game {
-            return div().size_full().child(game.clone()).into_any_element();
+        let switcher = self.game_switcher(cx);
+        if let Some(game) = self.shown_game() {
+            return div().size_full().flex().flex_col().children(switcher).child(div().flex_1().min_h_0().child(game.clone())).into_any_element();
         }
         let gap = px(1.);
         div()
@@ -701,6 +778,7 @@ impl Render for LobbyView {
             .bg(theme::bg())
             .text_color(theme::text())
             .child(self.header(cx))
+            .children(switcher)
             .child(
                 div()
                     .flex()
