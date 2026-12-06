@@ -2,8 +2,7 @@
 //!
 //! The release workflow (`.github/workflows/release.yml`) publishes, for every
 //! `vX.Y.Z` tag, a release with `xmage-gpui.exe` and `xmage-gpui.exe.sha256`.
-//! The repo is private, so the API calls carry a read-only token baked in at
-//! build time (see `build.rs`). Builds without a token never check.
+//! The repo is public, so the API calls need no token (60 requests an hour per IP).
 //!
 //! All calls block; run them off the UI thread.
 //!
@@ -12,7 +11,7 @@
 //! running exe to `*.exe.old`, puts the new one in its place, and the next start
 //! deletes the old one.
 
-use anyhow::{anyhow, bail, Context, Result};
+use anyhow::{anyhow, Context, Result};
 use semver::Version;
 use serde::Deserialize;
 use sha2::{Digest, Sha256};
@@ -28,7 +27,6 @@ pub const EXE_ASSET: &str = "xmage-gpui.exe";
 pub const SHA_ASSET: &str = "xmage-gpui.exe.sha256";
 
 const API: &str = "https://api.github.com";
-static MASKED_TOKEN: &[u8] = include_bytes!(concat!(env!("OUT_DIR"), "/token.bin"));
 
 /// A newer release than the running build.
 #[derive(Clone, Debug)]
@@ -39,7 +37,7 @@ pub struct Release {
     pub notes: String,
     /// Size of the exe in bytes.
     pub size: u64,
-    /// GitHub release page (needs repo access to open in a browser).
+    /// GitHub release page.
     pub html_url: String,
     exe_url: String,
     sha_url: Option<String>,
@@ -50,41 +48,19 @@ pub fn current_version() -> Version {
     Version::parse(env!("XMAGE_BUILD_VERSION")).unwrap_or_else(|_| Version::new(0, 0, 0))
 }
 
-/// Whether update checks should run: a token is available, it's a release build
-/// (or `XMAGE_UPDATE_FORCE=1`), and `XMAGE_NO_UPDATE` is not set.
+/// Whether update checks should run: it's a release build (or
+/// `XMAGE_UPDATE_FORCE=1`), and `XMAGE_NO_UPDATE` is not set.
 pub fn enabled() -> bool {
     if std::env::var_os("XMAGE_NO_UPDATE").is_some() {
         return false;
     }
     let forced = std::env::var("XMAGE_UPDATE_FORCE").is_ok_and(|v| v == "1");
-    (forced || !cfg!(debug_assertions)) && token().is_some()
-}
-
-/// The token: `XMAGE_UPDATE_TOKEN` at run time (for testing), else the baked-in one.
-fn token() -> Option<String> {
-    if let Ok(t) = std::env::var("XMAGE_UPDATE_TOKEN") {
-        if !t.trim().is_empty() {
-            return Some(t.trim().to_string());
-        }
-    }
-    let t: Vec<u8> = MASKED_TOKEN.iter().zip(mask_key(MASKED_TOKEN.len())).map(|(b, k)| b ^ k).collect();
-    String::from_utf8(t).ok().filter(|t| !t.is_empty())
-}
-
-// Keep in sync with `build.rs::mask_key`.
-fn mask_key(n: usize) -> impl Iterator<Item = u8> {
-    let mut s: u32 = 0x9e37_79b9;
-    (0..n).map(move |_| {
-        s ^= s << 13;
-        s ^= s >> 17;
-        s ^= s << 5;
-        (s >> 11) as u8
-    })
+    forced || !cfg!(debug_assertions)
 }
 
 fn agent() -> ureq::Agent {
     ureq::AgentBuilder::new()
-        // Asset downloads redirect to a signed storage URL that must not get our token.
+        // Asset downloads redirect to a signed storage URL; `open_asset` follows it.
         .redirects(0)
         .timeout_connect(Duration::from_secs(10))
         .timeout_read(Duration::from_secs(60))
@@ -93,16 +69,13 @@ fn agent() -> ureq::Agent {
 }
 
 fn api_get(url: &str, accept: &str) -> Result<ureq::Response> {
-    let token = token().ok_or_else(|| anyhow!("no update token in this build"))?;
     match agent()
         .get(url)
-        .set("Authorization", &format!("Bearer {token}"))
         .set("Accept", accept)
         .set("X-GitHub-Api-Version", "2022-11-28")
         .call()
     {
         Ok(r) => Ok(r),
-        Err(ureq::Error::Status(401, _)) => bail!("the update token was rejected (expired or revoked)"),
         Err(ureq::Error::Status(code, r)) => Err(anyhow!("GitHub answered {code} {} for {url}", r.status_text())),
         Err(e) => Err(anyhow!("can't reach GitHub: {e}")),
     }
@@ -157,8 +130,7 @@ pub fn check() -> Result<Option<Release>> {
     Ok(parse_release(&body)?.filter(|r| r.version > current_version()))
 }
 
-/// Open a release asset for reading: the API answers 302 to a signed URL,
-/// which we follow without the token.
+/// Open a release asset for reading: the API answers 302 to a signed URL.
 fn open_asset(url: &str) -> Result<Box<dyn Read + Send + Sync>> {
     let r = api_get(url, "application/octet-stream")?;
     if (300..400).contains(&r.status()) {
@@ -260,15 +232,6 @@ pub fn cleanup_old() {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    #[test]
-    fn mask_round_trips() {
-        let t = b"github_pat_example";
-        let m: Vec<u8> = t.iter().zip(mask_key(t.len())).map(|(b, k)| b ^ k).collect();
-        assert_ne!(&m[..], &t[..]);
-        let back: Vec<u8> = m.iter().zip(mask_key(m.len())).map(|(b, k)| b ^ k).collect();
-        assert_eq!(&back[..], &t[..]);
-    }
 
     #[test]
     fn parses_release() {

@@ -82,19 +82,7 @@ git push origin v0.2.0
 
 The workflow runs the tests, builds the client with the version taken from the tag, and publishes a release with `xmage-gpui.exe`, `xmage-gpui.exe.sha256` and the install zip. Tags with a suffix (`v0.3.0-beta.1`) become pre-releases, which the updater ignores. **Actions → release → Run workflow** builds without publishing and attaches the files as a workflow artifact.
 
-### The update token
-
-The repo is private, so the client needs a token to read its releases. The workflow bakes the `UPDATE_TOKEN` secret into the exe (lightly masked; **anyone who has the exe can extract it** and read this repo). Keep that token as weak as possible:
-
-1. GitHub → Settings → Developer settings → **Fine-grained tokens** → Generate new token.
-2. Repository access: **Only select repositories** → `xmage-rust`.
-3. Permissions: **Contents: Read-only** (Metadata: read-only is added automatically). Nothing else.
-4. Pick an expiry, generate, then store it:
-   ```powershell
-   gh secret set UPDATE_TOKEN --repo JammingDino/xmage-rust
-   ```
-
-When the token expires or is revoked, existing installs can no longer update; set a new secret and ask users to download the next release by hand. A tag build fails if the secret is missing, so a release can't ship without working updates.
+The repo is public, so the in-app updater reads releases from the GitHub API without a token.
 
 ## Legal
 

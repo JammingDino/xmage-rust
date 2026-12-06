@@ -111,7 +111,7 @@ impl Updater {
         }
         if !xmage_update::enabled() {
             if manual {
-                self.manual_status = Some((Tone::Info, "Update checks are off in this build (debug build or no update token).".into()));
+                self.manual_status = Some((Tone::Info, "Update checks are off in this build (debug build).".into()));
                 cx.notify();
             }
             return;
