@@ -1,0 +1,112 @@
+# Builds the Windows client and publishes a GitHub release for every `vX.Y.Z` tag.
+#
+#   git tag v0.2.0 && git push origin v0.2.0
+#
+# Assets: xmage-gpui.exe (what the in-app updater downloads), its .sha256, and a
+# zip with the exe, config.toml, data/cards.idx and the README for a fresh install.
+#
+# Secret UPDATE_TOKEN: a fine-grained, read-only token (Contents: read on this repo
+# only) baked into the exe so it can see this private repo's releases. Anyone with
+# the exe can extract it. See README.md "Releases and updates".
+#
+# "Run workflow" (workflow_dispatch) builds and uploads the files as a workflow
+# artifact without publishing — use it to test the pipeline.
+
+name: release
+
+on:
+  push:
+    tags: ["v[0-9]+.[0-9]+.[0-9]+*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 120
+    env:
+      CARGO_TERM_COLOR: always
+      PUBLISH: ${{ startsWith(github.ref, 'refs/tags/v') }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Rust toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: "1.95"
+
+      - uses: Swatinem/rust-cache@v2
+        with:
+          shared-key: windows-release
+
+      - name: Version and token
+        shell: pwsh
+        env:
+          UPDATE_TOKEN: ${{ secrets.UPDATE_TOKEN }}
+        run: |
+          if ($env:PUBLISH -eq 'true') {
+            $v = "${{ github.ref_name }}".TrimStart('v')
+            if (-not $env:UPDATE_TOKEN) {
+              Write-Output "::error::Secret UPDATE_TOKEN is not set. A release without it can never update itself. See README.md."
+              exit 1
+            }
+          } else {
+            $v = "0.0.0-dev.${{ github.run_number }}"
+          }
+          "XMAGE_VERSION=$v" >> $env:GITHUB_ENV
+          Write-Output "Building version $v (publish: $env:PUBLISH)"
+
+      - name: Locate fxc.exe (GPUI shader compiler)
+        shell: pwsh
+        run: |
+          $fxc = Get-ChildItem "C:\Program Files (x86)\Windows Kits\10\bin\*\x64\fxc.exe" |
+            Sort-Object FullName -Descending | Select-Object -First 1
+          if (-not $fxc) { Write-Output "::error::fxc.exe not found in the Windows SDK"; exit 1 }
+          "GPUI_FXC_PATH=$($fxc.FullName)" >> $env:GITHUB_ENV
+          Write-Output "fxc: $($fxc.FullName)"
+
+      - name: Test
+        run: cargo test --workspace --exclude xmage-gpui
+
+      - name: Build client
+        env:
+          XMAGE_UPDATE_TOKEN: ${{ secrets.UPDATE_TOKEN }}
+        run: cargo build --release -p xmage-gpui
+
+      - name: Package
+        shell: pwsh
+        run: |
+          $v = $env:XMAGE_VERSION
+          New-Item -ItemType Directory dist, pkg\data | Out-Null
+          Copy-Item target\release\xmage-gpui.exe dist\
+          $h = (Get-FileHash dist\xmage-gpui.exe -Algorithm SHA256).Hash.ToLower()
+          "$h  xmage-gpui.exe" | Set-Content -NoNewline -Encoding ascii dist\xmage-gpui.exe.sha256
+          Copy-Item target\release\xmage-gpui.exe, config.toml, README.md pkg\
+          Copy-Item data\cards.idx pkg\data\
+          Compress-Archive pkg\* "dist\xmage-rust-$v-windows-x64.zip"
+          Get-ChildItem dist | Format-Table Name, Length
+
+      - name: Publish release
+        if: env.PUBLISH == 'true'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $tag = "${{ github.ref_name }}"
+          $args = @($tag) + (Get-ChildItem dist).FullName + @('--title', "XMage Rust $tag", '--generate-notes', '--verify-tag')
+          # Tags like v0.3.0-beta.1 become pre-releases, which the updater ignores.
+          if ($tag -match '-') { $args += '--prerelease' }
+          gh release create @args
+
+      - name: Upload build (manual runs)
+        if: env.PUBLISH != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: xmage-rust-${{ env.XMAGE_VERSION }}
+          path: dist/
