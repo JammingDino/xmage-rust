@@ -1,0 +1,15 @@
+[package]
+name = "xmage-update"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+# Self-update from the GitHub releases of the (private) project repo.
+[dependencies]
+anyhow.workspace = true
+tracing.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+semver = "1"
+sha2 = "0.10"
+ureq = { version = "2", default-features = false, features = ["tls", "json"] }

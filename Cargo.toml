@@ -11,6 +11,7 @@ members = [
     "crates/xmage-plugin-api",
     "crates/xmage-config",
     "crates/xmage-cards",
+    "crates/xmage-update",
 ]
 # The GPUI client is heavy to compile; `cargo build` without `-p` skips it.
 default-members = [
@@ -23,6 +24,7 @@ default-members = [
     "crates/xmage-plugin-api",
     "crates/xmage-config",
     "crates/xmage-cards",
+    "crates/xmage-update",
 ]
 # WASM plugins are built for wasm32 in their own workspaces.
 exclude = ["plugins"]
@@ -41,6 +43,7 @@ xmage-client-core = { path = "crates/xmage-client-core" }
 xmage-plugin-api = { path = "crates/xmage-plugin-api" }
 xmage-config = { path = "crates/xmage-config" }
 xmage-cards = { path = "crates/xmage-cards" }
+xmage-update = { path = "crates/xmage-update" }
 
 anyhow = "1"
 thiserror = "2"
