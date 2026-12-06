@@ -1,0 +1,159 @@
+# XMage in Rust — roadmap
+
+Status, plan and working notes. Last updated 2026-12-06.
+
+## The goal
+
+A Rust rewrite of XMage that stays **wire-compatible** with stock Java XMage:
+
+- a **GPUI desktop client** that can log into a stock Java XMage server;
+- a **Rust server** that the stock Java (Swing) client can use;
+- an **updater** (`xmage-sync`) that follows upstream GitHub and regenerates the wire types;
+- **WASM plugins** on both client and server.
+
+The end state is full play: tables, decks, games and tournaments.
+
+**Focus now: the GPUI client against stock Java servers.** All Rust server work is **parked** (see the Parked section); the user will raise it when wanted. Test client changes against the Java test server, not the Rust one.
+
+## Where it stands
+
+| Area | State |
+|---|---|
+| Wire protocol (`javaser`, `jboss-remoting`, `xmage-proto`) | Done. Byte-identical with the JDK; schema pinned to stock 1.4.63 |
+| Client: connect, lobby, chat, tables | Done against the Java server |
+| Client: playing and watching games | Game UI v1 done; joining and watching tried by hand, a whole game not yet played through by hand |
+| Client: settings, themes, self-update | Done; self-update install/swap not exercised end to end |
+| Client: deck editor, draft, sealed, tournaments | Not started |
+| Rust server | **Parked.** Lobby, chat and server state work; tables and games not started |
+| Card data (`xmage-cards`) | Index and images done; no image downloader |
+| Plugins | Chat commands only |
+
+## Now
+
+Short-term work, roughly in order.
+
+- [ ] Play a whole game through by hand (joining and watching are done): fan hover/drag-to-play, pile clicks, unread pill, ⟩ button, auto-skip in a live game, title bar buttons and snapping. Register/Forgot password against a server with mail enabled.
+- [ ] Reconnect: the Java server re-sends every unfinished game the user is in and the client jumps to whichever arrives last. Offer a choice instead.
+- [ ] Scrollbars elsewhere: `widgets::scroll_area` (thin thumb) is only used by the settings pane. The flag list, ignore list, lobby lists and game log still scroll with no visible cue.
+- [ ] Exercise self-update install/swap end to end with a real release.
+
+## Milestones
+
+### M1. Polish what exists — mostly done
+- [x] Release exe run by hand against the launcher's server on 17171 (user, before 2026-12-03); passes `--headless-test` against 17171 and the Rust server.
+- [x] `Config::load` also checks the exe's directory and its parents; `plugins` resolves relative to the config file.
+- [x] `GPUI_FXC_PATH` is in `rust/.cargo/config.toml` `[env]`.
+- [x] Rust server `getServerState` returns the stock gameTypes, tournamentTypes, deck types and player types.
+- [x] Connection manager and settings screen, compared against the Java ConnectDialog/PreferencesDialog: per-server user/password, server list, presets, auto-connect, flag/avatar in `UserData`, proxy, Register/Forgot password, Check status.
+- [x] Schema-extract scripts portable (`run.cmd`/`run.sh`, `MVN`/`JAVA_HOME`, script-relative paths). `check.cmd` has no `.sh` twin yet.
+- [x] `javaser`: subclass fallback in `list_elements` and `map_entries`; `hash_map_object` is public.
+- [x] Plugin fuel limit test: `fuel_limit_traps_instead_of_running` in `xmage-plugin-api/tests`.
+- [x] `xmage-sync run java --port P` and `run rust --port P` both start servers that pass `--headless-test`.
+- [x] Lobby polish (2026-12-03): Players list has Ping and Online columns parsed from Java's `User.getPingInfo()` shape (`model::split_ping`). The client sends Java-style ping info (`"12ms (avg: 15ms)"`, at 1 s and 2 s after login, then every 20 s); the Rust server formats `infoPing` like Java (`… (online: h:mm; seen: N sec ago)`). XMage logo in the header and as the exe/window icon (`assets/icon-mage.ico`, resource 1, via `build.rs` + `embed-resource`).
+- [x] Settings pane (2026-12-06): Appearance/Network/Game tabs scroll inside the pane with a visible thumb instead of overflowing the footer.
+- Remaining items are under **Now**.
+
+### M2. Tables and matches
+- [x] Client: table list with real data.
+- [x] Client: create table (incl. computer seats), join (`.dck` parsing), leave, start, remove.
+- [x] Client: table callbacks (`JOINED_TABLE`, `START_GAME`; others arrive as `TableMessage`).
+- [ ] Client: sideboarding/construct between games.
+
+### M3. Card data
+- [x] Card database in Rust (`xmage-cards`, from XMage's own `cards.h2.mv.db`).
+- [x] Images from the Java client's per-set zips.
+- [ ] Image download for missing sets (Scryfall etc., as the Java client's downloader does).
+- [ ] Regenerate `cards.idx` automatically when the server's db changes (e.g. from the `xmage-sync` supervisor).
+
+### M4. Playing games in the client (against the Java server)
+- [x] Client-core `game.rs`: every `GAME_*` callback plus `END_GAME_INFO` and `USER_REQUEST_DIALOG` decode into `Event::Game(GameEvent)` / `Event::UserRequest`. One `Prompt { kind: PromptKind, … }` covers ask/select/target/mana/X/amount/multi-amount/pile/choice/ability. `GameState` tracks the view and the open prompt (`clickable()`, `playable()`, `hand()`, …).
+- [x] Player responses: `send_uuid/bool/int/string/mana_type`, `send_action` (F-key passes, autopay toggles…), `concede_game`, `quit_match`, `join_game`, `chat_find_by_game`, `watch_game`. The module docs map each prompt to the answer the Java client sends.
+- [x] Game UI v1 (`crates/xmage-gpui/src/game/`): battlefield, hand, stack, phase bar, prompt bar for every prompt kind, click-to-act, F-key passes, concede, result banner, game log/chat, card art with a text fallback and hover preview. Game settings tab (stops, mana autopay, auto-order). Verified 2026-12-03: the release exe's `--headless-test 127.0.0.1 17271 <user>` plays against COMPUTER_MAD, concedes on turn 6 and quits the match.
+- [x] Polish round (2026-12-06), client-side only:
+  - **Watching:** `Event::WatchGame`, `GameState::watching(game_id)` / `set_perspective` / `turn_label`; lobby Watch button on running tables that allow spectators; read-only game screen with a perspective picker and Stop watching. `examples/watch.rs` and `--headless-test HOST PORT USER --watch` verified vs 17271.
+  - **Themes:** Dark, Light, Midnight, Forest, High contrast, Arena, Parchment (`theme.rs`), plus a custom title bar (`titlebar.rs`).
+  - **Game screen:** collapsible log/chat with an unread-chat pill; pass buttons in bottom bar / right strip / floating cluster; "Auto-skip when I can't act" (plain non-required priority stops only, unit-tested); opt-in Arena fan hand (`game/hand.rs`, spec `design/arena-hand.md`); table layouts Classic and Arena (`game/layout.rs`, mockups `design/table-layouts/`) with library/graveyard/exile piles. All under Settings → Game → Table.
+  - Screenshots: `crates/xmage-gpui/screenshot-*.png`; script `target/gpui-shot/shots.py`.
+- [ ] Game UI v2: combat arrows and blocker assignment polish, multiplayer layouts, sounds, card sizes.
+- [ ] Deferred game preferences: hotkeys (`control*`), GUI/card sizes (`guiCard*Size`, `gui*FontSize`), sounds, background/battlefield images, remembered new-table/new-tournament defaults. (`GamePrefs` in `Profile.game` already carries every game `UserData` field, with the Java client's defaults.)
+- [ ] Deck editor, then draft and sealed, then tournaments.
+- [ ] Replays (optional).
+
+### M5. Updater and plugins, grown up
+- [ ] CI for the schema diff, so wire breaks are flagged.
+- [ ] Client plugin API beyond chat commands: lobby and game events, UI panels.
+
+## Decisions
+
+- **D2 (2026-12-03):** the live schema tracks stock 1.4.63, the version the user's servers run. Regenerate with `xmage-sync schema --lib D:\xmage\xmage\mage-server\lib`.
+
+## Parked: the Rust server (2026-12-06)
+
+Not on the development list. The user will ask when they want it, and everything below gets gone through then. What exists (`xmage-server` lobby, chat, server state) stays as it is.
+
+- **D1: how the Rust server runs games.** The Java rules engine plus ~30k card implementations cannot realistically be hand-ported.
+  - **a.** Embed the JVM (JNI) and drive `Mage.Server`'s game engine; lobby, tables and transport stay in Rust. Fastest route.
+  - **b.** Run the stock Java server as a backend; the Rust server proxies or federates game traffic.
+  - **c.** A real Rust rules engine. Multi-year; card scripts could be generated or written as WASM plugins.
+- Table and match bookkeeping (create, join, seats, start), which gets the Swing client as far as "game starting".
+- Testing the Rust server with the real Swing client.
+- User accounts, registration, auth, password reset; admin console, bans, mutes; stats and ratings; AI players (come with D1 a); persistence (Java uses H2).
+- `xmage-sync` supervisor (auto-restart the server, regenerate and rebuild on upstream changes); server-side plugin hooks (table rules).
+
+---
+
+## Working notes
+
+### Hard rules
+- **Use the real wire protocol.** JBoss Remoting 2 "bisocket" carrying Java serialization. No JSON bridge, no sidecar.
+- **Generate the wire types.** From a schema extracted from the built jars, then `xmage-proto-gen` codegen. Never hand-translate Java classes.
+- **Never take over the user's screen.** Run GUI tests headless, offscreen or on a hidden desktop.
+- **Don't touch `D:\xmage\mage-src`.** It is the user's `feat/modern-gui` branch. The updater uses its own clone at `rust/vendor/mage`.
+- **Git:** private GitHub repo `JammingDino/xmage-rust`, branch `main`. Commit each finished unit of work on `main` as you go, without waiting to be asked; push only when asked. Conventional Commits with the `type(scope):` prefix padded to column 21.
+- **Releases:** push a `vX.Y.Z` tag; `.github/workflows/release.yml` builds on windows-latest and publishes `xmage-gpui.exe`, its `.sha256` and an install zip. The `UPDATE_TOKEN` secret (fine-grained, Contents: read, this repo only) is baked into the exe for the in-app updater; tag builds fail without it. See README.md.
+- **Stop sub-agents explicitly** with a stop message before collecting them.
+
+### Environment
+- **Shell is PowerShell.** Run `$env:PATH="$env:USERPROFILE\.cargo\bin;$env:PATH"` first.
+- **Toolchain:** Rust 1.95 MSVC with the `wasm32-wasip2` target. wasmtime pinned to **48** (newer needs a newer rustc).
+- **GPUI release build:** `cargo build --release -p xmage-gpui` → `rust\target\release\xmage-gpui.exe`. Needs `GPUI_FXC_PATH` (set in `.cargo/config.toml`; otherwise `C:\Program Files (x86)\Windows Kits\10\bin\10.0.22621.0\x64\fxc.exe`).
+- **JDK 25:** `C:\Program Files\Eclipse Adoptium\jdk-25.0.5.8-hotspot`.
+- **Maven:** `D:\xmage\tools\apache-maven-3.9.11\bin\mvn.cmd`.
+- **Stock XMage install:** `D:\xmage\xmage\mage-server`, version 1.4.63, port 17171.
+- **Java test server copy:** `rust/.ref/java-server`, ports 17271 and 17272. Run from that directory (Java 17+ needs `--add-opens`):
+  `java -Xmx1024m "-Dfile.encoding=UTF-8" "--add-opens=java.base/java.io=ALL-UNNAMED" -jar ./lib/mage-server-1.4.63.jar`
+- **Java probe client:** from `rust/tools/java-probe`:
+  `java "--add-opens=java.base/java.io=ALL-UNNAMED" -cp "out;D:\xmage\xmage\mage-server\lib\*" JavaProbe host port user say "text" listen N`
+- **Config:** `rust/config.toml` sets server host/port, client username, the `[mage]` checkout and maven paths, and the `[plugins]` dir. `Config::load()` searches the current directory, then its parents.
+
+### Workspace layout (`D:\xmage\rust`)
+
+| Crate | What it is | Status |
+|---|---|---|
+| `javaser` | Java serialization reader/writer, plus JDK helpers (HashMap, ArrayList, UUID, Date, zipped objects) | Golden tests byte-identical with the JDK |
+| `jboss-remoting` | Bisocket client (`RemotingClient`) and server (`RemotingServer` + `Handler`), incl. lease, validator ping, secondary-port callbacks | Verified against Java; `tests/loopback.rs` passes |
+| `xmage-proto` | Generated wire types (`schema/generated.rs`) and the `xmage-proto-gen` codegen | Pinned to stock 1.4.63 (identical to `schema/backup/generated.stock-1.4.63.rs`) |
+| `xmage-cards` | Card index + images: `CardDb::load(cfg.cards_index())` (`by_name`, `find`, `by_set_number` → `CardInfo`), `ImageStore::new(cfg.card_images_dir())` (`image_bytes`, `token_image_bytes`, `card_back`) reading `plugins/images/<SET>.zip` | Index `rust/data/cards.idx` (gzipped TSV, 94,932 printings) is written by `xmage-sync cards` from a copy of `cards.h2.mv.db` (via `tools/cards-export` + stock `h2-1.4.197.jar`; needs a JDK). Live tests skip if data is missing |
+| `xmage-client-core` | `MageClient`: connect (`Profile` flag/avatar as `UserData`, optional SOCKS5/HTTP proxy), server state, rooms, users, chat, tables (`tables.rs`), `.dck` decks (`deck.rs`), account actions (`account.rs`), games (`game.rs`), event stream; Java-style keep-alive ping info | Verified against the Java server |
+| `xmage-gpui` | GPUI client: connection manager, tabbed settings, lobby, chat with `/ignore` and plugins, tables, game screen, watching, themes, title bar, update banner. Shared widgets in `widgets.rs` (incl. `scroll_area`) | Headless test passes against Rust and Java servers. Settings in `%APPDATA%\xmage-rust\client.toml` (`XMAGE_CLIENT_TOML` overrides). Not in `default-members` |
+| `xmage-update` | Self-update from GitHub releases: `check()`, `install()` (asset API download, SHA-256 check, renames the running exe to `*.exe.old`), `restart()`, `cleanup_old()`. Token from `XMAGE_UPDATE_TOKEN` at build time (XOR-masked in `build.rs`) or run time; version from `XMAGE_VERSION`. Off in debug builds unless `XMAGE_UPDATE_FORCE=1`; `XMAGE_NO_UPDATE` turns it off | Unit tests; `examples/check.rs` verified against the real API |
+| `xmage-server` | Lobby server: connectUser, connectSetUserData, getServerState (`src/server_state.rs`), rooms, chat, `/help` `/users`, plugin hooks, Java-format `infoPing`. Everything else returns MageException "not implemented" | Verified with the Java probe and Rust clients, incl. idle over 60 s |
+| `xmage-sync` | `update`, `build`, `schema`, `run`, `status`, `cards` against `rust/vendor/mage` | `update`, `run java`/`run rust`, `cards` verified |
+| `xmage-plugin-api` | wasmtime 48 host, WIT `xmage:plugin@0.1.0`. `plugins/hello.wasm` handles `/hello` and `/roll N` | Tests pass |
+
+### References
+- `rust/.ref/wire-protocol.md`: framing, session handshake, callbacks over the secondary socket, exceptions.
+- `rust/.ref/jboss-src`: JBoss Remoting sources.
+- `captures/`: real Java↔Java traffic.
+
+### Protocol notes learned the hard way
+- In card dialogs (library search, discard) the legal picks are in option `possibleTargets`, not `targets`.
+- Declaring an attacker can open a Target "Select a player, planeswalker, or battle to attack".
+- Game log lines arrive as chat messages of type `GAME` on the game's chat (`chat_find_by_game`).
+- The server sends no active player before the first turn (turn label reads "Turn 1 · game starting").
+
+### Debugging tools
+- `jboss-remoting` examples: `capture` (a proxy), `dump`, `descs`, `probe`, `xclient`.
+- `xmage-client-core` examples: `lobby`, `tables` (`tables.exe HOST PORT [deck.dck]`), `watch`, `play` (`play.exe HOST PORT [deck.dck] [max_turns]`: plays a whole game against COMPUTER_MAD with a simple bot; default deck is the Boros sample deck from `mage-client/sample-decks`; has won games against the Java AI).
+- `xmage-server` examples: `server_state` (dump/compare `getServerState`; `--rust` prints Rust source), `profile_flag`.
+- `xmage-gpui`: `--headless-test HOST PORT USER [--watch]`, `--no-auto-connect`, `--settings TAB`; `crates/xmage-gpui/tools/hidden-shot.ps1` screenshots on a hidden desktop (Windows PowerShell 5.1, pass `-ExeArgs` by name).

@@ -14,7 +14,7 @@ The client is built with [GPUI](https://www.gpui.rs/) (Zed's UI framework).
 - **Look and feel:** seven themes with a matching title bar, Classic or Arena-style table layout, flat or fanned (Arena-style) hand, movable pass buttons, auto-skip when you can't act, collapsible log with an unread-chat pill.
 - **Self-update** from this repo's GitHub releases.
 
-Not there yet: deck editor, drafts/sealed/tournaments, replays. See [HANDOFF.md](HANDOFF.md) for the full status and roadmap.
+Not there yet: deck editor, drafts/sealed/tournaments, replays. See [ROADMAP.md](ROADMAP.md) for the full status and roadmap.
 
 ## Install (Windows)
 
