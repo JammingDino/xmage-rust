@@ -666,6 +666,25 @@ impl SettingsView {
             .child(section("TARGETS AND TRIGGERS"))
             .child(widgets::field("AUTO-CHOOSE TARGETS", widgets::segmented().children(levels)))
             .child(toggle("g-auto-order", "Order identical triggers automatically", |g| &mut g.auto_order_trigger, cx))
+            .child({
+                let n = self.draft.table.trigger_orders.len();
+                div()
+                    .flex()
+                    .flex_row()
+                    .items_center()
+                    .gap_3()
+                    .child(div().flex_1().text_sm().text_color(theme::muted()).child(match n {
+                        0 => "No saved trigger orders. Tick \"Remember this order\" when ordering triggers to save one.".to_string(),
+                        1 => "1 saved trigger order is used without asking.".to_string(),
+                        n => format!("{n} saved trigger orders are used without asking."),
+                    }))
+                    .child(widgets::button("g-forget-orders", "Forget saved orders", Btn::Secondary, n > 0).when(n > 0, |b| {
+                        b.on_click(cx.listener(|this, _, _, cx| {
+                            this.draft.table.trigger_orders.clear();
+                            cx.notify();
+                        }))
+                    }))
+            })
             .child(toggle("g-same-replacement", "Reuse replacement-effect choices for identical cards", |g| &mut g.use_same_settings_for_replacement_effects, cx))
             .child(toggle("g-grave-order", "Ask for the order cards go to the graveyard", |g| &mut g.ask_move_to_grave_order, cx))
             .child(toggle("g-show-hand", "Allow players and spectators to ask to see your hand", |g| &mut g.allow_request_show_hand_cards, cx))

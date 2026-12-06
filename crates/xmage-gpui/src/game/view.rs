@@ -43,7 +43,7 @@ fn debug_log(line: impl FnOnce() -> String) {
 fn event_name(ev: &Event) -> String {
     match ev {
         Event::Game(g) => format!("{:?}", g).chars().take(60).collect(),
-        Event::Chat { chat_id, .. } => format!("Chat {chat_id}"),
+        Event::Chat { message, .. } => format!("Chat {}", strip_html(&message.message).chars().take(100).collect::<String>()),
         Event::UserRequest(_) => "UserRequest".into(),
         other => format!("{other:?}").chars().take(60).collect(),
     }
@@ -251,6 +251,13 @@ pub struct GameScreen {
     drag: Option<HandDrag>,
     /// `message_id` of the last prompt auto-skipped (once per prompt).
     auto_skipped: i32,
+    /// Ordering triggers: the open prompt's `message_id` and its triggers' ids, first resolves first.
+    trigger_rows: (i32, Vec<Uuid>),
+    /// Save the order when confirming.
+    remember_triggers: bool,
+    /// The order just confirmed (ids, first resolves first): the server asks once per
+    /// trigger, and the rest of the batch is answered from it.
+    trigger_batch: Vec<Uuid>,
 }
 
 /// Which pile of a player's cards.
@@ -353,6 +360,9 @@ impl GameScreen {
             fan_hover: None,
             drag: None,
             auto_skipped: -1,
+            trigger_rows: (-1, vec![]),
+            remember_triggers: false,
+            trigger_batch: vec![],
         }
     }
 
@@ -400,6 +410,147 @@ impl GameScreen {
             debug_log(|| format!("auto-skip prompt {id}"));
             self.answer(a, cx);
         }
+    }
+
+    /// A trigger-order prompt: answer it from the batch just ordered or a saved
+    /// order, else set up the rows for the order panel.
+    fn maybe_order_triggers(&mut self, cx: &mut Context<Self>) {
+        let Some(p) = self.model.state.prompt.as_ref() else { return };
+        if p.kind == PromptKind::Select {
+            // Priority again: the batch is on the stack.
+            self.trigger_batch.clear();
+        }
+        if p.triggers.is_empty() || self.model.is_watching() {
+            return;
+        }
+        let (id, triggers) = (p.message_id, p.triggers.clone());
+        if let Some(t) = gm::pick_trigger(&self.trigger_batch, &triggers, |t| t.id) {
+            debug_log(|| format!("trigger from batch: {t}"));
+            return self.answer(Answer::Click(t), cx);
+        }
+        let saved = crate::settings::shared().get().table.trigger_orders.clone();
+        if let Some(t) = saved.iter().find_map(|o| gm::pick_trigger(o, &triggers, gm::trigger_key)) {
+            self.model.log.push(ChatLine::local(format!("Ordered {} triggers the way you saved (Settings → Game to forget saved orders).", triggers.len())));
+            // The rest of this batch follows the same saved order.
+            let order = saved.iter().find(|o| gm::pick_trigger(o, &triggers, gm::trigger_key).is_some()).cloned().unwrap_or_default();
+            let mut ids: Vec<Uuid> = triggers.iter().map(|t| t.id).collect();
+            ids.sort_by_key(|i| triggers.iter().find(|t| t.id == *i).and_then(|t| order.iter().position(|k| *k == gm::trigger_key(t))));
+            self.trigger_batch = ids;
+            debug_log(|| format!("trigger from saved order: {t}"));
+            return self.answer(Answer::Click(t), cx);
+        }
+        if self.trigger_rows.0 != id {
+            self.trigger_rows = (id, triggers.iter().map(|t| t.id).collect());
+        }
+    }
+
+    /// Move row `i` of the trigger order up (`-1`) or down (`+1`).
+    fn move_trigger(&mut self, i: usize, delta: isize, cx: &mut Context<Self>) {
+        let rows = &mut self.trigger_rows.1;
+        let j = i as isize + delta;
+        if j >= 0 && (j as usize) < rows.len() {
+            rows.swap(i, j as usize);
+            cx.notify();
+        }
+    }
+
+    /// Put the triggers on the stack in the panel's order (and save it if asked).
+    fn confirm_trigger_order(&mut self, cx: &mut Context<Self>) {
+        let Some(p) = self.model.state.prompt.as_ref().filter(|p| !p.triggers.is_empty()) else { return };
+        let ids = self.trigger_rows.1.clone();
+        if self.remember_triggers {
+            let keys: Vec<String> = ids.iter().filter_map(|id| p.triggers.iter().find(|t| t.id == *id)).map(gm::trigger_key).collect();
+            let (_, saved) = crate::settings::shared().update(|s| gm::remember_trigger_order(&mut s.table.trigger_orders, &keys));
+            if let Err(e) = saved {
+                tracing::warn!("saving the trigger order: {e:#}");
+            }
+        }
+        self.trigger_batch = ids.clone();
+        debug_log(|| format!("trigger order confirmed: {ids:?}"));
+        // The one that resolves last goes on the stack first.
+        if let Some(last) = ids.last() {
+            self.answer(Answer::Click(*last), cx);
+        }
+    }
+
+    /// The trigger-order panel for an open PICK_ABILITY prompt: every trigger at
+    /// once, top resolves first, arrows to reorder.
+    fn trigger_modal(&self, cx: &mut Context<Self>) -> Option<AnyElement> {
+        let p = self.model.state.prompt.as_ref().filter(|p| !p.triggers.is_empty() && !self.model.is_watching())?;
+        let n = self.trigger_rows.1.len();
+        let rows: Vec<AnyElement> = self
+            .trigger_rows
+            .1
+            .iter()
+            .enumerate()
+            .filter_map(|(i, id)| p.triggers.iter().find(|t| t.id == *id).map(|t| (i, t)))
+            .map(|(i, t)| {
+                let (w, h) = Size::Small.dims();
+                let face = t.card.as_ref().map(Face::card);
+                let pic: AnyElement = match &face {
+                    Some(f) => self.card_visual(f, w, h, Size::Small, Mark::None).into_any_element(),
+                    None => div().w(px(w)).h(px(h)).rounded(px(5.)).bg(theme::panel_alt()).into_any_element(),
+                };
+                let hover = face.clone();
+                let arrow = |id: String, glyph: &'static str, on: bool, delta: isize, cx: &mut Context<Self>| {
+                    widgets::button(SharedString::from(id), glyph, Btn::Ghost, on).when(on, |b| b.on_click(cx.listener(move |this, _, _, cx| this.move_trigger(i, delta, cx))))
+                };
+                div()
+                    .id(("trigger", i))
+                    .flex()
+                    .flex_row()
+                    .items_center()
+                    .gap_3()
+                    .p_2()
+                    .rounded_lg()
+                    .bg(theme::panel_alt())
+                    .border_1()
+                    .border_color(theme::border())
+                    .when_some(hover, |d, f| d.on_hover(cx.listener(move |this, on: &bool, _, cx| this.set_hover(&f, *on, cx))))
+                    .child(div().w(px(22.)).text_lg().font_weight(FontWeight::EXTRA_BOLD).text_color(theme::accent()).child(format!("{}", i + 1)))
+                    .child(pic)
+                    .child(
+                        div()
+                            .flex_1()
+                            .min_w_0()
+                            .flex()
+                            .flex_col()
+                            .gap_1()
+                            .child(div().text_sm().font_weight(FontWeight::BOLD).text_color(theme::text()).child(t.source.clone()))
+                            .child(div().text_sm().text_color(theme::muted()).child(strip_html(&t.rule))),
+                    )
+                    .child(div().flex().flex_col().gap_1().child(arrow(format!("trig-up-{i}"), "▲", i > 0, -1, cx)).child(arrow(format!("trig-down-{i}"), "▼", i + 1 < n, 1, cx)))
+                    .into_any_element()
+            })
+            .collect();
+        Some(
+            widgets::modal(
+                widgets::card()
+                    .w(tp(620.))
+                    .max_h_full()
+                    .child(widgets::title(
+                        format!("Order {n} triggers"),
+                        "Top resolves first. Move them with the arrows, then put them on the stack.",
+                    ))
+                    .child(widgets::scroll_area("trigger-rows", &self.scrolls[3], div().flex().flex_col().gap_2().children(rows)).max_h(tp(460.)))
+                    .child(
+                        div()
+                            .flex()
+                            .flex_row()
+                            .items_center()
+                            .gap_3()
+                            .child(
+                                widgets::checkbox("trig-remember", "Remember this order for these triggers", self.remember_triggers).on_click(cx.listener(|this, _, _, cx| {
+                                    this.remember_triggers = !this.remember_triggers;
+                                    cx.notify();
+                                })),
+                            )
+                            .child(div().flex_1())
+                            .child(widgets::button("trig-ok", "Put on the stack", Btn::Primary, true).on_click(cx.listener(|this, _, _, cx| this.confirm_trigger_order(cx)))),
+                    ),
+            )
+            .into_any_element(),
+        )
     }
 
     fn open_zone(&mut self, player: Uuid, zone: Zone, cx: &mut Context<Self>) {
@@ -546,6 +697,7 @@ impl GameScreen {
             }
         }
         self.refresh_art(cx);
+        self.maybe_order_triggers(cx);
         self.maybe_auto_skip(cx);
         if let Some((mut policy, until)) = self.autoplay.take() {
             let st = &self.model.state;
@@ -557,7 +709,16 @@ impl GameScreen {
                 "block" => st.view.as_ref().is_none_or(|v| v.combat.iter().all(|g| g.blockers.as_ref().is_none_or(|b| b.entries.0.is_empty()))),
                 _ => false,
             };
-            if (st.turn() < until || combat_wait) && !self.model.is_over() {
+            // `GPUI_AUTOPLAY_STOP_AT_TRIGGERS=1`: leave a trigger-order prompt open;
+            // `=confirm`: confirm the panel's order with "remember" ticked and play on.
+            let trigger_hook = std::env::var("GPUI_AUTOPLAY_STOP_AT_TRIGGERS").ok().filter(|_| st.prompt.as_ref().is_some_and(|p| !p.triggers.is_empty()));
+            if trigger_hook.as_deref() == Some("confirm") {
+                self.remember_triggers = true;
+                self.confirm_trigger_order(cx);
+                self.autoplay = Some((policy, until));
+            } else if trigger_hook.is_some() {
+                self.autoplay = None;
+            } else if (st.turn() < until || combat_wait) && !self.model.is_over() {
                 // In "block" mode, block with the first possible blocker (the policy never blocks).
                 let blocker = (mode == "block").then(|| st.prompt.as_ref().and_then(|p| p.option_uuids(g::option::POSSIBLE_BLOCKERS).first().copied())).flatten();
                 if let Some(a) = blocker.map(Answer::Click).or_else(|| policy.answer(st)) {
@@ -1125,7 +1286,7 @@ impl GameScreen {
                                 .into_any_element(),
                         );
                     }
-                    PromptKind::Target if !p.cards.is_empty() => {
+                    PromptKind::Target if !p.cards.is_empty() && p.triggers.is_empty() => {
                         let clickable: HashSet<Uuid> = st.clickable().into_iter().collect();
                         let faces: Vec<(Face, Mark)> = p.cards.iter().map(|c| (Face::card(c), if clickable.contains(&c.id) { Mark::Clickable } else { Mark::None })).collect();
                         let cards: Vec<AnyElement> = faces.into_iter().map(|(f, m)| self.card_face(f, Size::Small, m, cx)).collect();

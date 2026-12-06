@@ -278,6 +278,32 @@ pub fn auto_skip(st: &GameState) -> Option<Answer> {
     st.playable().is_empty().then_some(Answer::Bool(false))
 }
 
+/// A trigger's identity for remembered orders: where it comes from and what it says.
+pub fn trigger_key(t: &g::TriggerChoice) -> String {
+    format!("{}: {}", t.source, crate::model::strip_html(&t.rule))
+}
+
+/// The trigger to put on the stack next. `order` lists triggers by `key`, the first
+/// resolving first; when it names every open trigger, the one it resolves last goes
+/// on the stack now. `None` when the order doesn't cover them all.
+pub fn pick_trigger<K: PartialEq>(order: &[K], triggers: &[g::TriggerChoice], key: impl Fn(&g::TriggerChoice) -> K) -> Option<Uuid> {
+    let ranks: Option<Vec<usize>> = triggers.iter().map(|t| order.iter().position(|o| *o == key(t))).collect();
+    triggers.iter().zip(ranks?).max_by_key(|(_, r)| *r).map(|(t, _)| t.id)
+}
+
+/// Save `order` (trigger keys, first resolves first) in place of any saved order for the same triggers.
+pub fn remember_trigger_order(saved: &mut Vec<Vec<String>>, order: &[String]) {
+    let mut keys: Vec<String> = Vec::new();
+    for k in order {
+        if !keys.contains(k) {
+            keys.push(k.clone());
+        }
+    }
+    let same = |o: &Vec<String>| o.len() == keys.len() && o.iter().all(|k| keys.contains(k));
+    saved.retain(|o| !same(o));
+    saved.push(keys);
+}
+
 /// What OK (F2 / Enter) sends for a prompt: the left button when it has one,
 /// otherwise the right one. Amount / Choice need their input and return `None`.
 pub fn ok_answer(p: &Prompt) -> Option<Answer> {
@@ -814,6 +840,24 @@ mod tests {
     }
 
     #[test]
+    fn trigger_orders_pick_what_resolves_last() {
+        let t = |n: u128, source: &str| g::TriggerChoice { id: Uuid::from_u128(n), source: source.into(), rule: "When <b>it</b> dies, draw.".into(), card: None };
+        let (a, b, c) = (t(1, "Ana"), t(2, "Bo"), t(3, "Cy"));
+        assert_eq!(trigger_key(&a), "Ana: When it dies, draw.");
+        let order: Vec<String> = [&c, &a, &b].iter().map(|x| trigger_key(x)).collect();
+        // Cy resolves first, Bo last: Bo goes on the stack first.
+        assert_eq!(pick_trigger(&order, &[a.clone(), b.clone(), c.clone()], trigger_key), Some(b.id));
+        assert_eq!(pick_trigger(&order, &[a.clone(), c.clone()], trigger_key), Some(a.id));
+        // A trigger the order doesn't name: ask.
+        assert_eq!(pick_trigger(&order, &[a.clone(), t(4, "Dee")], trigger_key), None);
+        // By id, as within one batch.
+        assert_eq!(pick_trigger(&[c.id, a.id], &[a.clone(), c.clone()], |x| x.id), Some(a.id));
+        let mut saved = vec![vec!["x".to_string()], order.iter().rev().cloned().collect()];
+        remember_trigger_order(&mut saved, &[order[0].clone(), order[0].clone(), order[1].clone(), order[2].clone()]);
+        assert_eq!(saved, vec![vec!["x".to_string()], order]);
+    }
+
+    #[test]
     fn hotkeys_and_symbols() {
         assert_eq!(hotkey("f2"), Some(Hotkey::Ok));
         assert_eq!(hotkey("enter"), Some(Hotkey::Ok));
@@ -844,6 +888,7 @@ mod tests {
             amounts: vec![],
             choice: None,
             abilities: vec![],
+            triggers: vec![],
         })
     }
 

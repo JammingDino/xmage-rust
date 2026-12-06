@@ -28,7 +28,7 @@ pub use xmage_proto::mage::constants::{ManaType, PhaseStep, PlayerAction, TurnPh
 pub use xmage_proto::mage::players::{PlayableObjectStats, PlayableObjectsList};
 pub use xmage_proto::mage::util::MultiAmountMessage;
 pub use xmage_proto::mage::view::{
-    AbilityPickerView, CardView, CardsView, CombatGroupView, CounterView, ExileView, GameClientMessage, GameEndView, GameView,
+    AbilityPickerView, AbilityView, CardView, CardsView, CombatGroupView, CounterView, ExileView, GameClientMessage, GameEndView, GameView,
     ManaPoolView, PermanentView, PlayerView, UserRequestMessage,
 };
 
@@ -118,6 +118,38 @@ pub struct Prompt {
     pub choice: Option<Box<ChoiceImpl>>,
     /// Ability: (ability id, text) in the server's order.
     pub abilities: Vec<(Uuid, String)>,
+    /// Target with `queryType = PICK_ABILITY` ("Pick triggered ability (goes to the
+    /// stack first)"): the triggers to order, one per entry of `cards`.
+    pub triggers: Vec<TriggerChoice>,
+}
+
+/// A triggered ability waiting to go on the stack.
+#[derive(Clone, Debug, Default, PartialEq)]
+pub struct TriggerChoice {
+    /// What to send (`send_uuid`) to put it on the stack next.
+    pub id: Uuid,
+    /// The card or permanent it comes from.
+    pub source: String,
+    /// Its rules text (may hold HTML-ish markup).
+    pub rule: String,
+    pub card: Option<CardView>,
+}
+
+/// The triggers of a PICK_ABILITY target prompt: its `cardsView1` holds
+/// `AbilityView`s, which carry the source's name and card (lost when read as `CardView`s).
+fn trigger_choices(data: &Value) -> Vec<TriggerChoice> {
+    let Some(cards) = data.as_object().and_then(|o| o.get("cardsView1")).and_then(Value::as_object) else { return vec![] };
+    let Ok(entries) = xmage_proto::support::map_super_entries::<Uuid, AbilityView>(cards) else { return vec![] };
+    entries
+        .0
+        .into_iter()
+        .map(|(id, a)| TriggerChoice {
+            id,
+            source: if a.source_name.is_empty() { a.name.clone() } else { a.source_name.clone() },
+            rule: a.rules.first().cloned().unwrap_or_default(),
+            card: a.source_card.map(|c| *c),
+        })
+        .collect()
 }
 
 impl Prompt {
@@ -136,6 +168,7 @@ impl Prompt {
             amounts: vec![],
             choice: None,
             abilities: vec![],
+            triggers: vec![],
         }
     }
 
@@ -272,7 +305,10 @@ pub fn decode_game_callback(method: &crate::ClientCallbackMethod, game_id: Uuid,
     use crate::ClientCallbackMethod as M;
     let prompt = |kind: PromptKind| -> Result<GameEvent> {
         let m = gcm(data)?;
-        let p = Prompt::from_message(kind, message_id, &m);
+        let mut p = Prompt::from_message(kind, message_id, &m);
+        if kind == PromptKind::Target && p.option(option::QUERY_TYPE).and_then(Value::as_enum) == Some("PICK_ABILITY") {
+            p.triggers = trigger_choices(data);
+        }
         Ok(GameEvent::Prompt { game_id, view: m.game_view, prompt: Box::new(p) })
     };
     Some(match method {

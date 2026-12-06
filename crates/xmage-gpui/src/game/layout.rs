@@ -85,6 +85,7 @@ impl Render for GameScreen {
             .when(!arrows.is_empty(), |d| d.child(super::super::combat::overlay(self.spots.clone(), arrows, theme::error(), theme::accent())))
             .children(self.dragged_card())
             .children(self.zone_modal(&clickable, cx))
+            .children(self.trigger_modal(cx))
             .children(self.request_modal(cx))
     }
 }

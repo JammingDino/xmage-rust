@@ -271,6 +271,10 @@ pub struct TableSettings {
     pub hand_scale: f32,
     /// Game sounds (the Java client's `sounds/*.wav`).
     pub sounds: bool,
+    /// Remembered trigger orders: each a list of trigger keys ("Source: rules
+    /// text"), first resolves first. A set of triggers all named by one order is
+    /// put on the stack without asking.
+    pub trigger_orders: Vec<Vec<String>>,
 }
 
 pub const CARD_SCALE_RANGE: (f32, f32) = (0.6, 1.6);
@@ -286,6 +290,7 @@ impl Default for TableSettings {
             card_scale: 1.0,
             hand_scale: 1.0,
             sounds: true,
+            trigger_orders: vec![],
         }
     }
 }
@@ -931,7 +936,7 @@ mod tests {
         }
         let mut s = ClientSettings::default();
         s.appearance.theme = Theme::Arena;
-        s.table = TableSettings { layout: TableLayout::Arena, hand: HandStyle::Arena, pass_buttons: PassButtons::Floating, auto_skip: true, log_collapsed: None, card_scale: 1.2, hand_scale: 0.8, sounds: false };
+        s.table = TableSettings { layout: TableLayout::Arena, hand: HandStyle::Arena, pass_buttons: PassButtons::Floating, auto_skip: true, log_collapsed: None, card_scale: 1.2, hand_scale: 0.8, sounds: false, trigger_orders: vec![vec!["A: x".into(), "B: y".into()]] };
         let back = ClientSettings::parse(&s.to_toml().unwrap()).unwrap();
         assert_eq!(back.appearance.theme, Theme::Arena);
         assert_eq!(back.table, s.table);
