@@ -1,7 +1,8 @@
 //! Your hand: the flat row (default) or the opt-in Arena fan
 //! (`rust/design/arena-hand.md`).
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
+use std::time::Instant;
 
 use gpui::{div, prelude::*, px, AnyElement, Context, FontWeight, MouseButton, MouseDownEvent, SharedString, Window};
 use uuid::Uuid;
@@ -72,10 +73,12 @@ impl GameScreen {
             .into_any_element()
     }
 
-    /// The Arena fan: overlapping cards on an arc, ~60% showing at rest. The
-    /// hovered card lifts, grows ×1.35 and is drawn over the rest; its
-    /// neighbours step aside. Hover belongs to each card's visible slice, so
-    /// the lifted card never steals it. Click plays; so does dragging a card up.
+    /// The Arena fan: overlapping cards on an arc, ~60% showing at rest, edge
+    /// cards a little smaller and shaded as if the hand curved away. The hovered
+    /// card lifts, grows ×1.35 and is drawn over the rest; its neighbours step
+    /// aside. Every move eases (see [`FanAnim`]): new cards slide in from the
+    /// right, played ones float up and fade. Hover belongs to each card's visible
+    /// slice, so the lifted card never steals it. Click plays; so does dragging a card up.
     pub(super) fn hand_fan(&self, clickable: &HashSet<Uuid>, window: &mut Window, cx: &mut Context<Self>) -> AnyElement {
         let (faces, backs) = self.hand_faces();
         let n = faces.len() + backs;
@@ -91,31 +94,51 @@ impl GameScreen {
         let mid = (n as f32 - 1.) / 2.;
         let dragging = self.drag.filter(|d| d.active).map(|d| d.id);
         let hover = if watching { None } else { self.fan_hover.filter(|_| dragging.is_none()) };
-        let hover_i = hover.and_then(|h| faces.iter().position(|f| f.id == h));
+        // Screenshot hook: `GPUI_FAN_HOVER=N` lifts the Nth card.
+        let forced = std::env::var("GPUI_FAN_HOVER").ok().and_then(|n| n.parse::<usize>().ok()).filter(|n| *n < faces.len());
+        let hover_i = hover.and_then(|h| faces.iter().position(|f| f.id == h)).or(forced);
 
-        // Where each card sits (relative to the fan's left edge), neighbours
-        // of the hovered card pushed aside by 12 px.
-        let x_of = |i: usize| {
-            let base = i as f32 * step;
-            match hover_i {
-                Some(h) if i < h => base - 12.,
-                Some(h) if i > h => base + 12.,
-                _ => base,
+        // Where each card wants to be: on the arc, smaller toward the ends, the
+        // hovered one lifted and big, its neighbours pushed aside.
+        let target = |i: usize| -> Pose {
+            let k = i as f32 - mid;
+            let base = i as f32 * step
+                + match hover_i {
+                    Some(h) if i < h => -18.,
+                    Some(h) if i > h => 18.,
+                    _ => 0.,
+                };
+            if Some(i) == hover_i {
+                let s = 1.35;
+                return Pose { x: base - cw * (s - 1.) / 2., y: 8. - ch * 0.4 - ch * (s - 1.), s, a: 1., shade: 0. };
             }
+            let s = 1. - (k.abs() * 0.025).min(0.12);
+            // The dragged card follows the pointer instead (and fades back in if dropped on the hand).
+            let a = if dragging.is_some() && faces.get(i).map(|f| f.id) == dragging { 0. } else { 1. };
+            Pose { x: base + cw * (1. - s) / 2., y: 8. + fan_drop(k) + ch * (1. - s), s, a, shade: (k.abs() * 0.05).min(0.25) }
         };
-        let top_of = |i: usize| 8. + fan_drop(i as f32 - mid);
+        let targets: Vec<(Face, Pose)> = faces.iter().enumerate().map(|(i, f)| (f.clone(), target(i))).collect();
+        let spawn = Pose { x: total + cw * 0.5, y: 8. + ch * 0.5, s: 0.9, a: 0., shade: 0. };
+        let (poses, ghosts, moving) = self.fan_anim.borrow_mut().step(&targets, spawn, dragging);
+        if moving {
+            window.request_animation_frame();
+        }
 
         let mut layer: Vec<AnyElement> = Vec::new();
-        for (i, f) in faces.iter().enumerate() {
-            if Some(i) == hover_i || Some(f.id) == dragging {
-                continue;
-            }
+        // Lifted card last, so it draws over its neighbours.
+        let order: Vec<usize> = (0..faces.len()).filter(|i| Some(*i) != hover_i).chain(hover_i).collect();
+        for i in order {
+            let f = &faces[i];
             let mark = if watching { Mark::None } else { self.mark_of(f.id, clickable) };
-            layer.push(div().absolute().left(px(x_of(i))).top(px(top_of(i))).child(self.card_visual(f, cw, ch, Size::Fan, mark)).into_any_element());
+            layer.push(self.fan_card(f, poses[i], cw, ch, mark, Some(i) == hover_i));
+        }
+        for (f, p) in &ghosts {
+            layer.push(self.fan_card(f, *p, cw, ch, Mark::None, false));
         }
         for b in 0..backs {
             let i = faces.len() + b;
-            layer.push(div().absolute().left(px(x_of(i))).top(px(top_of(i))).child(Self::back_card(cw, ch)).into_any_element());
+            let p = target(i);
+            layer.push(div().absolute().left(px(p.x)).top(px(p.y)).child(Self::back_card(cw * p.s, ch * p.s)).into_any_element());
         }
         // Hit strips: each card owns the slice up to the next card's left edge.
         if !watching {
@@ -156,15 +179,6 @@ impl GameScreen {
                 );
             }
         }
-        // The lifted card, drawn last and without listeners.
-        if let Some(i) = hover_i {
-            let f = &faces[i];
-            let (lw, lh) = (cw * 1.35, ch * 1.35);
-            let left = x_of(i) - (lw - cw) / 2.;
-            let top = 8. - ch * 0.4 - (lh - ch);
-            let mark = self.mark_of(f.id, clickable);
-            layer.push(div().absolute().left(px(left)).top(px(top)).child(self.card_visual(f, lw, lh, Size::Fan, mark)).into_any_element());
-        }
 
         div()
             .relative()
@@ -191,11 +205,129 @@ impl GameScreen {
             )
             .into_any_element()
     }
+
+    /// One fan card at `p`: a dark edge for thickness, a shadow that deepens as it
+    /// lifts, a gloss across the top and shading toward the ends of the arc.
+    fn fan_card(&self, f: &Face, p: Pose, cw: f32, ch: f32, mark: Mark, lifted: bool) -> AnyElement {
+        let (w, h) = (cw * p.s, ch * p.s);
+        let lift = ((p.s - 1.) / 0.35).clamp(0., 1.);
+        let shadow = gpui::BoxShadow {
+            color: gpui::hsla(0., 0., 0., 0.45 + 0.2 * lift),
+            offset: gpui::point(px(0.), px(4. + 14. * lift)),
+            blur_radius: px(8. + 22. * lift),
+            spread_radius: px(0.),
+        };
+        let gloss = gpui::linear_gradient(
+            160.,
+            gpui::linear_color_stop(gpui::hsla(0., 0., 1., if lifted { 0.22 } else { 0.14 }), 0.),
+            gpui::linear_color_stop(gpui::hsla(0., 0., 1., 0.), 0.42),
+        );
+        div()
+            .absolute()
+            .left(px(p.x))
+            .top(px(p.y))
+            .w(px(w))
+            .h(px(h))
+            .opacity(p.a)
+            // Card edge: a sliver of dark card stock below and to the right.
+            .child(div().absolute().left(px(1.5)).top(px(2.5)).w(px(w)).h(px(h)).rounded(px(5.)).bg(gpui::rgb(0x07080b)).shadow(vec![shadow]))
+            .child(
+                self.card_visual(f, w, h, Size::Fan, mark)
+                    .child(div().absolute().inset_0().rounded(px(5.)).bg(gloss))
+                    .when(p.shade > 0.01, |d| d.child(div().absolute().inset_0().rounded(px(5.)).bg(gpui::hsla(0.62, 0.3, 0.05, p.shade)))),
+            )
+            .into_any_element()
+    }
+}
+
+/// Where a fan card is drawn: left edge and top (inside the fan box), size
+/// factor, opacity and shading.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub(super) struct Pose {
+    x: f32,
+    y: f32,
+    s: f32,
+    a: f32,
+    shade: f32,
+}
+
+impl Pose {
+    /// Move `t` (0..1) of the way to `to`; true while still visibly apart.
+    fn ease(&mut self, to: Pose, t: f32) -> bool {
+        for (a, b) in [(&mut self.x, to.x), (&mut self.y, to.y), (&mut self.s, to.s), (&mut self.a, to.a), (&mut self.shade, to.shade)] {
+            *a += (b - *a) * t;
+        }
+        let apart = (self.x - to.x).abs() > 0.5 || (self.y - to.y).abs() > 0.5 || (self.s - to.s).abs() > 0.003 || (self.a - to.a).abs() > 0.01 || (self.shade - to.shade).abs() > 0.01;
+        if !apart {
+            *self = to;
+        }
+        apart
+    }
+}
+
+/// The fan's motion: each card eases toward where the layout wants it (about
+/// 0.2 s to settle). Kept in a `RefCell` because rendering only has `&self`.
+#[derive(Default)]
+pub(super) struct FanAnim {
+    cards: HashMap<Uuid, (Face, Pose)>,
+    /// Cards that just left the hand: they float up and fade.
+    ghosts: Vec<(Face, Pose)>,
+    last: Option<Instant>,
+}
+
+impl FanAnim {
+    /// Advance to now. Returns each card's pose (same order as `targets`), the
+    /// fading ghosts, and whether anything still moves (ask for another frame).
+    fn step(&mut self, targets: &[(Face, Pose)], spawn: Pose, dragging: Option<Uuid>) -> (Vec<Pose>, Vec<(Face, Pose)>, bool) {
+        let now = Instant::now();
+        let dt = self.last.map_or(0., |l| now.duration_since(l).as_secs_f32()).min(0.05);
+        self.last = Some(now);
+        let t = 1. - (-dt * 16.).exp();
+        // Gone from the hand: float up from where it was (not when it was dragged out to play).
+        let gone: Vec<Uuid> = self.cards.keys().filter(|id| !targets.iter().any(|(f, _)| f.id == **id)).copied().collect();
+        for id in gone {
+            if let Some((f, p)) = self.cards.remove(&id) {
+                if Some(id) != dragging && p.a > 0.5 {
+                    self.ghosts.push((f, p));
+                }
+            }
+        }
+        let mut moving = false;
+        let poses = targets
+            .iter()
+            .map(|(f, to)| {
+                let (_, p) = self.cards.entry(f.id).or_insert_with(|| (f.clone(), Pose { y: to.y + spawn.y, ..spawn }));
+                moving |= p.ease(*to, t);
+                *p
+            })
+            .collect();
+        for (_, p) in &mut self.ghosts {
+            let to = Pose { y: p.y - 140., a: 0., s: p.s * 1.08, ..*p };
+            p.ease(to, t * 0.6);
+        }
+        self.ghosts.retain(|(_, p)| p.a > 0.03);
+        moving |= !self.ghosts.is_empty();
+        (poses, self.ghosts.clone(), moving)
+    }
 }
 
 #[cfg(test)]
 mod tests {
     use super::fan_step;
+
+    #[test]
+    fn poses_ease_and_settle() {
+        let mut p = super::Pose { x: 0., y: 0., s: 1., a: 0., shade: 0. };
+        let to = super::Pose { x: 100., y: -20., s: 1.35, a: 1., shade: 0. };
+        assert!(p.ease(to, 0.5));
+        assert_eq!(p.x, 50.);
+        let mut frames = 0;
+        while p.ease(to, 0.5) {
+            frames += 1;
+        }
+        assert!(frames < 12, "settles: {frames}");
+        assert_eq!(p, to, "snaps exactly once close");
+    }
 
     #[test]
     fn fan_step_overlaps_big_hands_but_keeps_a_name_strip() {

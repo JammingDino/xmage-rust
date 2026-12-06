@@ -249,6 +249,8 @@ pub struct GameScreen {
     fan_hover: Option<Uuid>,
     /// Arena fan: a card being dragged up to play.
     drag: Option<HandDrag>,
+    /// Arena fan: where each card is drawn as it eases into place.
+    fan_anim: std::cell::RefCell<hand::FanAnim>,
     /// `message_id` of the last prompt auto-skipped (once per prompt).
     auto_skipped: i32,
     /// Ordering triggers: the open prompt's `message_id` and its triggers' ids, first resolves first.
@@ -359,6 +361,7 @@ impl GameScreen {
             arena_focus: None,
             fan_hover: None,
             drag: None,
+            fan_anim: Default::default(),
             auto_skipped: -1,
             trigger_rows: (-1, vec![]),
             remember_triggers: false,
